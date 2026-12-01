@@ -8,6 +8,9 @@ const {
   UNAVAILABLE_AFTER_FAILURES,
   MAX_BACKOFF_SECONDS,
   detectTransitions,
+  meterRose,
+  isDelivering,
+  withDeliveryEvidence,
   nextSessionEnergy,
   needsLiveConsumption,
   nextLiveConsumptionState,
@@ -207,4 +210,99 @@ test('an error survives a poll that omitted the field, so recovery still fires',
 
   // Steg 2: laderen melder faktisk at feilen er borte. Nå skal den fyre.
   assert.ok(detectTransitions(previous, recovered).some((e) => e.id === 'defa_error_cleared'));
+});
+
+// --- Plug & Charge: lading som ikke er registrert pa brukeren ------------
+//
+// Gjenskaper diagnoserapporten fra 30.11.2026. Tesla lader pa 11 kW, men
+// CloudCharge melder chargingState=idle og okt=0 fordi laderen startet selv
+// med Plug & Charge. /charging/start svarte 403 femten ganger. Det eneste
+// beviset pa at det lades er livstidsmaleren: 6260.6 -> 6261.8 kWh.
+
+const plugAndCharge = (meter) => toCapabilityValues({
+  ocpp: { status: 'OCCUPIED', chargingState: null, version: 'OCPP16' },
+  errorCode: 'NoError',
+  meterValue: meter,
+  transactionMeterValue: 0,
+  powerConsumption: 0,
+});
+
+test('a Plug & Charge session reads as plugged in, not charging, on its own', () => {
+  // Utgangspunktet: dette er akkurat det brukeren sa.
+  const v = plugAndCharge(6261.8);
+  assert.strictEqual(v.evcharger_charging_state, 'plugged_in');
+  assert.strictEqual(v.evcharger_charging, false);
+  assert.strictEqual(v.defa_session_energy, 0);
+  assert.strictEqual(v.measure_power, 0);
+});
+
+test('a rising lifetime meter is treated as charging', () => {
+  const før = plugAndCharge(6260.6);
+  const nå = plugAndCharge(6261.8);
+
+  assert.ok(meterRose(før, nå), 'maleren steg, sa laderen leverer');
+
+  const rettet = withDeliveryEvidence(nå, true);
+  assert.strictEqual(rettet.evcharger_charging_state, 'plugged_in_charging');
+  assert.strictEqual(rettet.evcharger_charging, true);
+
+  // Og det er nettopp dette som bryter sirkelen: na ber appen om live-forbruk.
+  assert.ok(needsLiveConsumption(false, rettet));
+  assert.ok(!needsLiveConsumption(false, nå), 'uten beviset skjer ingenting');
+});
+
+test('the raw CloudCharge fields are left alone', () => {
+  // defa_status og defa_charging_state skal fortsatt vise hva skyen svarte.
+  // Mister man det, mister man sporet av at okten ikke er brukerens.
+  const rettet = withDeliveryEvidence(plugAndCharge(6261.8), true);
+  assert.strictEqual(rettet.defa_status, 'occupied');
+  assert.strictEqual(rettet.defa_charging_state, 'idle');
+  assert.strictEqual(rettet.defa_session_energy, 0);
+});
+
+test('a flat or falling meter is not charging', () => {
+  const a = plugAndCharge(6261.8);
+  assert.ok(!meterRose(a, a), 'uendret maler');
+  assert.ok(!meterRose(a, plugAndCharge(6260.6)), 'maleren falt, f.eks. bytte');
+  assert.ok(!meterRose(null, a), 'forste avlesning har ingenting a sammenligne med');
+});
+
+test('the delivery window rides out a meter that only moves every few polls', () => {
+  // Maleren har en desimal. Ved 10 sekunders polling star den stille pa de
+  // fleste rundene selv under full lading, og uten vinduet ville tilstanden
+  // blafret og fyrt triggere hver gang.
+  const nå = Date.now();
+  const v = plugAndCharge(6261.8);
+
+  assert.ok(isDelivering(nå - 30 * 1000, nå, v), 'steg for 30 sekunder siden');
+  assert.ok(isDelivering(nå - 9 * 60 * 1000, nå, v), 'steg for ni minutter siden');
+  assert.ok(!isDelivering(nå - 11 * 60 * 1000, nå, v), 'elleve minutter er for lenge');
+  assert.ok(!isDelivering(0, nå, v), 'maleren har aldri steget');
+});
+
+test('an unplugged charger is never delivering, whatever the meter did', () => {
+  const frakoblet = toCapabilityValues({
+    ocpp: { status: 'AVAILABLE', chargingState: null },
+    errorCode: 'NoError',
+    meterValue: 6261.8,
+    transactionMeterValue: 0,
+    powerConsumption: 0,
+  });
+
+  assert.strictEqual(frakoblet.evcharger_charging_state, 'plugged_out');
+  assert.ok(!isDelivering(Date.now(), Date.now(), frakoblet));
+  assert.strictEqual(withDeliveryEvidence(frakoblet, true), frakoblet, 'skal stå urørt');
+});
+
+test('charging the app already recognises is left exactly as it was', () => {
+  const lader = toCapabilityValues({
+    ocpp: { status: 'CHARGING', chargingState: 'Charging' },
+    errorCode: 'NoError',
+    meterValue: 6261.8,
+    transactionMeterValue: 3.2,
+    powerConsumption: 11.0,
+  });
+
+  assert.strictEqual(withDeliveryEvidence(lader, true), lader, 'ingen endring');
+  assert.strictEqual(lader.measure_power, 11000);
 });

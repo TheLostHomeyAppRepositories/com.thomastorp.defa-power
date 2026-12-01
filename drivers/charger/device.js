@@ -17,6 +17,9 @@ const {
   chargeOfflineFromConfig,
 } = require('../../lib/clu-current');
 const {
+  meterRose,
+  isDelivering,
+  withDeliveryEvidence,
   detectTransitions,
   nextSessionEnergy,
   needsLiveConsumption,
@@ -52,6 +55,9 @@ class DefaChargerDevice extends Homey.Device {
     this._previous = null;
     this._lastSessionEnergy = 0;
     this._liveConsumptionStarted = false;
+    // Når livstidsmåleren sist steg. Eneste uavhengige bevis på at laderen
+    // leverer når økten ikke er registrert på brukeren.
+    this._lastMeterRiseAt = 0;
     this._consecutiveFailures = 0;
     this._polling = false;
     this._nextPollAt = 0;
@@ -189,7 +195,22 @@ class DefaChargerDevice extends Homey.Device {
         throw new Error(`CloudCharge svarte 200 uten brukbare data (${typeof data})`);
       }
 
-      const values = toCapabilityValues(data);
+      const raw = toCapabilityValues(data);
+
+      // Livstidsmåleren avgjør når de øktbaserte feltene er tomme. Se
+      // lib/device-transitions.js for hvorfor dette er nødvendig.
+      if (meterRose(this._previous, raw)) this._lastMeterRiseAt = Date.now();
+      if (!isPluggedIn(raw)) this._lastMeterRiseAt = 0;
+
+      const delivering = isDelivering(this._lastMeterRiseAt, Date.now(), raw);
+      const values = withDeliveryEvidence(raw, delivering);
+
+      if (delivering && !isCharging(raw)) {
+        this.log(
+          'Måleren stiger mens CloudCharge melder '
+          + `${raw.defa_charging_state}: regner det som lading`,
+        );
+      }
 
       await this.applyValues(values);
       this._consecutiveFailures = 0;
