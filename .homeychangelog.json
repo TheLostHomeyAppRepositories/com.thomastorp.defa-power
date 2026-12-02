@@ -1,4 +1,8 @@
 {
+  "1.1.12": {
+    "en": "Fixes a fault in 1.1.11 that stopped the app reading the charger at all. Every read failed, so the charger turned unavailable, and the numbers left on screen were the old ones. That could look like a charging session that was not actually running.",
+    "no": "Retter en feil i 1.1.11 som gjorde at appen ikke klarte å lese laderen i det hele tatt. Hver lesing feilet, så laderen ble utilgjengelig, og tallene som sto igjen på skjermen var de gamle. Det kunne se ut som en ladeøkt som ikke var i gang."
+  },
   "1.1.11": {
     "en": "Two things. The charging current can now go down to 6 A: the charger's own total-current field stops at 7 A, so below that the app sets the per-outlet limit instead, which the charger allows down to 6. Useful when charging from solar, and the limit your electrician set is never raised. And charging started by the charger itself, through Plug & Charge, is now recognised. CloudCharge does not report such a session as yours, so the app showed 0 W and \"connected\" while the car was charging; it now reads the charger's own lifetime meter instead.",
     "no": "To ting. Ladestrømmen kan nå settes helt ned til 6 A: laderens eget felt for total strøm stopper på 7 A, så under det settes grensen per uttak i stedet, som laderen tillater ned til 6. Nyttig når du lader fra solceller, og grensen elektrikeren har satt heves aldri. Og lading som laderen starter selv, gjennom Plug & Charge, gjenkjennes nå. CloudCharge melder ikke en slik økt som din, så appen viste 0 W og «tilkoblet» mens bilen ladet; den leser nå laderens egen livstidsmåler i stedet."

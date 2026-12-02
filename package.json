@@ -1,6 +1,6 @@
 {
   "name": "com.thomastorp.defa-power",
-  "version": "1.1.11",
+  "version": "1.1.12",
   "private": true,
   "description": "Homey Pro app for a DEFA Power charger over the CloudCharge API",
   "main": "app.js",

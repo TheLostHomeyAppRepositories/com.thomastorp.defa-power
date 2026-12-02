@@ -4,6 +4,7 @@ const Homey = require('homey');
 const {
   toCapabilityValues,
   isCharging,
+  isPluggedIn,
   isOperationalData,
   currentAlternatives,
   currentFromChargePoint,
