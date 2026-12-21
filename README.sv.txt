@@ -1,0 +1,3 @@
+Se vad din DEFA-laddare gör och styr den från Homey. Aktuell laddeffekt, energi för sessionen och för laddarens hela livstid samt tillståndet för kabeln och bilen, allt som vanliga Homey-värden att bygga Flows på. Starta och stoppa laddningen, slå om eco-läget, ladda nu i stället för att vänta på det smarta schemat, och starta om laddaren när den behöver det.
+
+Det finns mer om du låter appen prata med laddaren på ditt eget nätverk. Då kan du också ställa in laddströmmen från ett Flow, så att laddningen följer ditt elpris eller drar ner när resten av huset drar mycket, och du får brytare för Plug & Charge och offline-laddning. Appen loggar in med ditt eget DEFA-konto och är inte gjord av DEFA.

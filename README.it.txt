@@ -1,0 +1,3 @@
+Guarda cosa sta facendo la tua stazione DEFA e controllala da Homey. Potenza di carica in tempo reale, energia della sessione e dell'intera vita della stazione, stato del cavo e dell'auto: tutto come normali valori Homey su cui costruire Flow. Avvia e ferma la carica, cambia la modalità eco, carica subito invece di attendere la pianificazione intelligente e riavvia la stazione quando serve.
+
+C'è di più se lasci che l'app parli con la stazione sulla tua rete. Puoi allora impostare la corrente di carica da un Flow, così la carica segue il prezzo dell'energia o si riduce quando il resto della casa consuma molto, e ottieni interruttori per Plug & Charge e carica offline. L'app accede con il tuo account DEFA e non è realizzata da DEFA.

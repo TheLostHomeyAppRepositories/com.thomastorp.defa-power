@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Geen fout"
+  },
+  "errors": {
+    "session_expired": "De CloudCharge-aanmelding is niet meer geldig. Meld je opnieuw aan bij de app-instellingen, dan komt de lader vanzelf terug.",
+    "unreachable": "CloudCharge is niet bereikbaar.",
+    "missing_alias": "Voor dit apparaat is geen alias opgeslagen, dus laden kan niet worden gestart of gestopt. Verwijder het en voeg het opnieuw toe.",
+    "local_disabled": "Lokale stroomregeling is niet ingesteld. Schakel die in bij de apparaatinstellingen en vul het IP-adres en de pincode van de lader in.",
+    "stop_forbidden": "CloudCharge weigert te stoppen. Meestal betekent dit dat er geen laadsessie loopt; controleer of de lader als beschikbaar wordt weergegeven. Staat er een auto aangesloten die laadt, dan is de sessie mogelijk zonder autorisatie gestart doordat Plug & Charge aan staat, en telt hij niet als die van jou.",
+    "current_out_of_range": "De laadstroom moet voor deze installatie tussen __min__ en __max__ A liggen.",
+    "current_not_integer": "De laadstroom moet een heel aantal ampère zijn.",
+    "clu_incomplete_config": "Kon geen volledige configuratie van de lader lezen, dus er is niets gewijzigd. Probeer het zo meteen opnieuw.",
+    "clu_config_changed": "De installatie-instellingen op de lader zijn gewijzigd sinds het apparaat is toegevoegd, daarom is het schrijven uit voorzorg geannuleerd. Verwijder het apparaat en voeg het opnieuw toe als de wijziging bedoeld was.",
+    "clu_ambiguous_connector": "De lader heeft meerdere laadpunten en de app kan niet bepalen welk punt bij dit apparaat hoort.",
+    "clu_bad_pin": "De lader heeft de pincode niet geaccepteerd. Controleer de pincode van de configurator bij de apparaatinstellingen.",
+    "clu_unreachable": "De lader is niet bereikbaar op je lokale netwerk. Controleer het IP-adres bij de apparaatinstellingen.",
+    "start_forbidden": "CloudCharge heeft het starten van het laden geweigerd. Staat er een auto aangesloten die al laadt, dan is de sessie waarschijnlijk door de lader zelf gestart via Plug & Charge; CloudCharge telt hem dan niet als die van jou en laat je hem niet overnemen. Controleer anders of de lader met je account is gedeeld en of de auto is aangesloten.",
+    "eco_read_failed": "Kon de huidige eco-modusconfiguratie niet van CloudCharge lezen, dus er is niets gewijzigd. Probeer het zo meteen opnieuw.",
+    "clu_refused": "De lader heeft het verzoek geweigerd. Probeer het zo meteen opnieuw en controleer de pincode van de configurator als het blijft gebeuren.",
+    "clu_write_uncertain": "De lader heeft niet op tijd geantwoord, dus het is onduidelijk of de wijziging is doorgevoerd. Controleer de lader voordat je het opnieuw probeert; de app herhaalt het schrijven niet uit zichzelf."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Voer een geldig mobiel nummer in, inclusief landcode.",
+      "invalid_code": "Die code is niet geaccepteerd. Controleer de cijfers of vraag een nieuwe code aan.",
+      "no_login_attempt": "Voor dit nummer staat geen code open. Vraag een nieuwe aan.",
+      "invalid_dev_token": "CloudCharge heeft de identiteit van de app geweigerd.",
+      "unauthorized": "CloudCharge heeft de aanmelding geweigerd.",
+      "no_phone": "Begin opnieuw en voer eerst je mobiele nummer in.",
+      "all_paired": "Alle laders van dit account zijn al aan Homey toegevoegd. Kwam je hier om opnieuw aan te melden, dan is dat gelukt; de lader komt vanzelf terug."
+    }
+  }
+}

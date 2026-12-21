@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.defa-power",
-  "version": "1.1.12",
+  "version": "1.1.13",
   "compatibility": ">=12.4.5",
   "sdk": 3,
   "platforms": [
@@ -8,11 +8,33 @@
   ],
   "name": {
     "en": "DEFA Power",
-    "no": "DEFA Power"
+    "no": "DEFA Power",
+    "nl": "DEFA Power",
+    "de": "DEFA Power",
+    "fr": "DEFA Power",
+    "it": "DEFA Power",
+    "sv": "DEFA Power",
+    "es": "DEFA Power",
+    "da": "DEFA Power",
+    "ru": "DEFA Power",
+    "pl": "DEFA Power",
+    "ko": "DEFA Power",
+    "ar": "DEFA Power"
   },
   "description": {
     "en": "Your DEFA charger, on your terms.",
-    "no": "DEFA-laderen din, på dine premisser."
+    "no": "DEFA-laderen din, på dine premisser.",
+    "nl": "Jouw DEFA-lader, op jouw voorwaarden.",
+    "de": "Deine DEFA-Wallbox, nach deinen Regeln.",
+    "fr": "Votre borne DEFA, selon vos règles.",
+    "it": "La tua stazione DEFA, alle tue condizioni.",
+    "sv": "Din DEFA-laddare, på dina villkor.",
+    "es": "Tu cargador DEFA, según tus condiciones.",
+    "da": "Din DEFA-lader, på dine betingelser.",
+    "ru": "Ваша зарядная станция DEFA, на ваших условиях.",
+    "pl": "Twoja ładowarka DEFA, na twoich zasadach.",
+    "ko": "내 방식대로 쓰는 DEFA 충전기.",
+    "ar": "شاحن DEFA الخاص بك، وفق شروطك."
   },
   "category": [
     "energy"
@@ -46,7 +68,18 @@
       "type": "enum",
       "title": {
         "en": "Charger status",
-        "no": "Laderstatus"
+        "no": "Laderstatus",
+        "nl": "Laderstatus",
+        "de": "Ladestatus",
+        "fr": "État de la borne",
+        "it": "Stato della stazione",
+        "sv": "Laddarstatus",
+        "es": "Estado del cargador",
+        "da": "Laderstatus",
+        "ru": "Состояние станции",
+        "pl": "Stan ładowarki",
+        "ko": "충전기 상태",
+        "ar": "حالة الشاحن"
       },
       "getable": true,
       "setable": false,
@@ -57,105 +90,270 @@
           "id": "available",
           "title": {
             "en": "Available",
-            "no": "Ledig"
+            "no": "Ledig",
+            "nl": "Beschikbaar",
+            "de": "Verfügbar",
+            "fr": "Disponible",
+            "it": "Disponibile",
+            "sv": "Tillgänglig",
+            "es": "Disponible",
+            "da": "Tilgængelig",
+            "ru": "Доступна",
+            "pl": "Dostępna",
+            "ko": "사용 가능",
+            "ar": "متاح"
           }
         },
         {
           "id": "occupied",
           "title": {
             "en": "Occupied",
-            "no": "Opptatt"
+            "no": "Opptatt",
+            "nl": "Bezet",
+            "de": "Belegt",
+            "fr": "Occupée",
+            "it": "Occupata",
+            "sv": "Upptagen",
+            "es": "Ocupado",
+            "da": "Optaget",
+            "ru": "Занята",
+            "pl": "Zajęta",
+            "ko": "사용 중",
+            "ar": "مشغول"
           }
         },
         {
           "id": "preparing",
           "title": {
             "en": "Preparing",
-            "no": "Forbereder"
+            "no": "Forbereder",
+            "nl": "Voorbereiden",
+            "de": "Wird vorbereitet",
+            "fr": "Préparation",
+            "it": "In preparazione",
+            "sv": "Förbereder",
+            "es": "Preparando",
+            "da": "Forbereder",
+            "ru": "Подготовка",
+            "pl": "Przygotowanie",
+            "ko": "준비 중",
+            "ar": "قيد التحضير"
           }
         },
         {
           "id": "charging",
           "title": {
             "en": "Charging",
-            "no": "Lader"
+            "no": "Lader",
+            "nl": "Laden",
+            "de": "Lädt",
+            "fr": "En charge",
+            "it": "In carica",
+            "sv": "Laddar",
+            "es": "Cargando",
+            "da": "Oplader",
+            "ru": "Зарядка",
+            "pl": "Ładowanie",
+            "ko": "충전 중",
+            "ar": "جارٍ الشحن"
           }
         },
         {
           "id": "suspended_ev",
           "title": {
             "en": "Paused by the car",
-            "no": "Pauset av bilen"
+            "no": "Pauset av bilen",
+            "nl": "Gepauzeerd door de auto",
+            "de": "Vom Fahrzeug pausiert",
+            "fr": "Interrompue par la voiture",
+            "it": "In pausa dall'auto",
+            "sv": "Pausad av bilen",
+            "es": "Pausado por el coche",
+            "da": "Sat på pause af bilen",
+            "ru": "Приостановлено автомобилем",
+            "pl": "Wstrzymane przez samochód",
+            "ko": "차량에 의해 일시정지",
+            "ar": "متوقف مؤقتًا من السيارة"
           }
         },
         {
           "id": "suspended_evse",
           "title": {
             "en": "Paused by the charger",
-            "no": "Pauset av laderen"
+            "no": "Pauset av laderen",
+            "nl": "Gepauzeerd door de lader",
+            "de": "Von der Wallbox pausiert",
+            "fr": "Interrompue par la borne",
+            "it": "In pausa dalla stazione",
+            "sv": "Pausad av laddaren",
+            "es": "Pausado por el cargador",
+            "da": "Sat på pause af laderen",
+            "ru": "Приостановлено станцией",
+            "pl": "Wstrzymane przez ładowarkę",
+            "ko": "충전기에 의해 일시정지",
+            "ar": "متوقف مؤقتًا من الشاحن"
           }
         },
         {
           "id": "finishing",
           "title": {
             "en": "Finishing",
-            "no": "Avslutter"
+            "no": "Avslutter",
+            "nl": "Afronden",
+            "de": "Wird beendet",
+            "fr": "Fin de charge",
+            "it": "In conclusione",
+            "sv": "Avslutar",
+            "es": "Finalizando",
+            "da": "Afslutter",
+            "ru": "Завершение",
+            "pl": "Kończenie",
+            "ko": "종료 중",
+            "ar": "قيد الإنهاء"
           }
         },
         {
           "id": "faulted",
           "title": {
             "en": "Fault",
-            "no": "Feil"
+            "no": "Feil",
+            "nl": "Storing",
+            "de": "Störung",
+            "fr": "Défaut",
+            "it": "Guasto",
+            "sv": "Fel",
+            "es": "Avería",
+            "da": "Fejl",
+            "ru": "Неисправность",
+            "pl": "Usterka",
+            "ko": "고장",
+            "ar": "عطل"
           }
         },
         {
           "id": "unavailable",
           "title": {
             "en": "Unavailable",
-            "no": "Utilgjengelig"
+            "no": "Utilgjengelig",
+            "nl": "Niet beschikbaar",
+            "de": "Nicht verfügbar",
+            "fr": "Indisponible",
+            "it": "Non disponibile",
+            "sv": "Otillgänglig",
+            "es": "No disponible",
+            "da": "Utilgængelig",
+            "ru": "Недоступна",
+            "pl": "Niedostępna",
+            "ko": "사용 불가",
+            "ar": "غير متاح"
           }
         },
         {
           "id": "reserved",
           "title": {
             "en": "Reserved",
-            "no": "Reservert"
+            "no": "Reservert",
+            "nl": "Gereserveerd",
+            "de": "Reserviert",
+            "fr": "Réservée",
+            "it": "Riservata",
+            "sv": "Reserverad",
+            "es": "Reservado",
+            "da": "Reserveret",
+            "ru": "Зарезервирована",
+            "pl": "Zarezerwowana",
+            "ko": "예약됨",
+            "ar": "محجوز"
           }
         },
         {
           "id": "restarting",
           "title": {
             "en": "Restarting",
-            "no": "Starter på nytt"
+            "no": "Starter på nytt",
+            "nl": "Opnieuw opstarten",
+            "de": "Startet neu",
+            "fr": "Redémarrage",
+            "it": "Riavvio",
+            "sv": "Startar om",
+            "es": "Reiniciando",
+            "da": "Genstarter",
+            "ru": "Перезапуск",
+            "pl": "Ponowne uruchamianie",
+            "ko": "재시작 중",
+            "ar": "جارٍ إعادة التشغيل"
           }
         },
         {
           "id": "facility_finishing",
           "title": {
             "en": "Facility finishing",
-            "no": "Anlegget avslutter"
+            "no": "Anlegget avslutter",
+            "nl": "Afronden door de installatie",
+            "de": "Abschluss durch die Anlage",
+            "fr": "Fin de charge par l'installation",
+            "it": "Conclusione da impianto",
+            "sv": "Avslutas av anläggningen",
+            "es": "Finalizando por la instalación",
+            "da": "Afsluttes af anlægget",
+            "ru": "Завершение со стороны объекта",
+            "pl": "Kończenie przez instalację",
+            "ko": "설비 측 종료 중",
+            "ar": "إنهاء من جانب المنشأة"
           }
         },
         {
           "id": "idle",
           "title": {
             "en": "Idle",
-            "no": "Inaktiv"
+            "no": "Inaktiv",
+            "nl": "Inactief",
+            "de": "Bereit",
+            "fr": "Inactive",
+            "it": "Inattiva",
+            "sv": "Vilande",
+            "es": "Inactivo",
+            "da": "Inaktiv",
+            "ru": "Простой",
+            "pl": "Bezczynna",
+            "ko": "대기",
+            "ar": "خامل"
           }
         },
         {
           "id": "ev_connected",
           "title": {
             "en": "Car connected",
-            "no": "Bil tilkoblet"
+            "no": "Bil tilkoblet",
+            "nl": "Auto aangesloten",
+            "de": "Fahrzeug verbunden",
+            "fr": "Voiture branchée",
+            "it": "Auto collegata",
+            "sv": "Bil ansluten",
+            "es": "Coche conectado",
+            "da": "Bil tilsluttet",
+            "ru": "Автомобиль подключён",
+            "pl": "Samochód podłączony",
+            "ko": "차량 연결됨",
+            "ar": "السيارة موصولة"
           }
         },
         {
           "id": "unknown",
           "title": {
             "en": "Unknown",
-            "no": "Ukjent"
+            "no": "Ukjent",
+            "nl": "Onbekend",
+            "de": "Unbekannt",
+            "fr": "Inconnu",
+            "it": "Sconosciuto",
+            "sv": "Okänd",
+            "es": "Desconocido",
+            "da": "Ukendt",
+            "ru": "Неизвестно",
+            "pl": "Nieznany",
+            "ko": "알 수 없음",
+            "ar": "غير معروف"
           }
         }
       ]
@@ -164,7 +362,18 @@
       "type": "enum",
       "title": {
         "en": "Charging state",
-        "no": "Ladetilstand"
+        "no": "Ladetilstand",
+        "nl": "Laadstatus",
+        "de": "Ladezustand",
+        "fr": "État de charge",
+        "it": "Stato di carica",
+        "sv": "Laddningsstatus",
+        "es": "Estado de carga",
+        "da": "Opladningstilstand",
+        "ru": "Состояние зарядки",
+        "pl": "Stan ładowania",
+        "ko": "충전 상태",
+        "ar": "حالة الشحن"
       },
       "getable": true,
       "setable": false,
@@ -175,42 +384,108 @@
           "id": "idle",
           "title": {
             "en": "Idle",
-            "no": "Inaktiv"
+            "no": "Inaktiv",
+            "nl": "Inactief",
+            "de": "Bereit",
+            "fr": "Inactive",
+            "it": "Inattiva",
+            "sv": "Vilande",
+            "es": "Inactivo",
+            "da": "Inaktiv",
+            "ru": "Простой",
+            "pl": "Bezczynna",
+            "ko": "대기",
+            "ar": "خامل"
           }
         },
         {
           "id": "ev_connected",
           "title": {
             "en": "Car connected",
-            "no": "Bil tilkoblet"
+            "no": "Bil tilkoblet",
+            "nl": "Auto aangesloten",
+            "de": "Fahrzeug verbunden",
+            "fr": "Voiture branchée",
+            "it": "Auto collegata",
+            "sv": "Bil ansluten",
+            "es": "Coche conectado",
+            "da": "Bil tilsluttet",
+            "ru": "Автомобиль подключён",
+            "pl": "Samochód podłączony",
+            "ko": "차량 연결됨",
+            "ar": "السيارة موصولة"
           }
         },
         {
           "id": "charging",
           "title": {
             "en": "Charging",
-            "no": "Lader"
+            "no": "Lader",
+            "nl": "Laden",
+            "de": "Lädt",
+            "fr": "En charge",
+            "it": "In carica",
+            "sv": "Laddar",
+            "es": "Cargando",
+            "da": "Oplader",
+            "ru": "Зарядка",
+            "pl": "Ładowanie",
+            "ko": "충전 중",
+            "ar": "جارٍ الشحن"
           }
         },
         {
           "id": "suspended_ev",
           "title": {
             "en": "Paused by the car",
-            "no": "Pauset av bilen"
+            "no": "Pauset av bilen",
+            "nl": "Gepauzeerd door de auto",
+            "de": "Vom Fahrzeug pausiert",
+            "fr": "Interrompue par la voiture",
+            "it": "In pausa dall'auto",
+            "sv": "Pausad av bilen",
+            "es": "Pausado por el coche",
+            "da": "Sat på pause af bilen",
+            "ru": "Приостановлено автомобилем",
+            "pl": "Wstrzymane przez samochód",
+            "ko": "차량에 의해 일시정지",
+            "ar": "متوقف مؤقتًا من السيارة"
           }
         },
         {
           "id": "suspended_evse",
           "title": {
             "en": "Paused by the charger",
-            "no": "Pauset av laderen"
+            "no": "Pauset av laderen",
+            "nl": "Gepauzeerd door de lader",
+            "de": "Von der Wallbox pausiert",
+            "fr": "Interrompue par la borne",
+            "it": "In pausa dalla stazione",
+            "sv": "Pausad av laddaren",
+            "es": "Pausado por el cargador",
+            "da": "Sat på pause af laderen",
+            "ru": "Приостановлено станцией",
+            "pl": "Wstrzymane przez ładowarkę",
+            "ko": "충전기에 의해 일시정지",
+            "ar": "متوقف مؤقتًا من الشاحن"
           }
         },
         {
           "id": "unrecognized",
           "title": {
             "en": "Unrecognized",
-            "no": "Ukjent tilstand"
+            "no": "Ukjent tilstand",
+            "nl": "Niet herkend",
+            "de": "Nicht erkannt",
+            "fr": "Non reconnu",
+            "it": "Non riconosciuto",
+            "sv": "Okänt värde",
+            "es": "No reconocido",
+            "da": "Ikke genkendt",
+            "ru": "Не распознано",
+            "pl": "Nierozpoznany",
+            "ko": "인식되지 않음",
+            "ar": "غير معروف"
           }
         }
       ]
@@ -219,7 +494,18 @@
       "type": "number",
       "title": {
         "en": "This session",
-        "no": "Denne økten"
+        "no": "Denne økten",
+        "nl": "Deze sessie",
+        "de": "Diese Ladung",
+        "fr": "Cette session",
+        "it": "Questa sessione",
+        "sv": "Denna session",
+        "es": "Esta sesión",
+        "da": "Denne session",
+        "ru": "Текущая сессия",
+        "pl": "Ta sesja",
+        "ko": "이번 세션",
+        "ar": "هذه الجلسة"
       },
       "getable": true,
       "setable": false,
@@ -228,7 +514,18 @@
       "icon": "/assets/capability-icons/session.svg",
       "units": {
         "en": "kWh",
-        "no": "kWh"
+        "no": "kWh",
+        "nl": "kWh",
+        "de": "kWh",
+        "fr": "kWh",
+        "it": "kWh",
+        "sv": "kWh",
+        "es": "kWh",
+        "da": "kWh",
+        "ru": "kWh",
+        "pl": "kWh",
+        "ko": "kWh",
+        "ar": "kWh"
       },
       "min": 0,
       "decimals": 2
@@ -237,7 +534,18 @@
       "type": "string",
       "title": {
         "en": "Error code",
-        "no": "Feilkode"
+        "no": "Feilkode",
+        "nl": "Foutcode",
+        "de": "Fehlercode",
+        "fr": "Code d'erreur",
+        "it": "Codice di errore",
+        "sv": "Felkod",
+        "es": "Código de error",
+        "da": "Fejlkode",
+        "ru": "Код ошибки",
+        "pl": "Kod błędu",
+        "ko": "오류 코드",
+        "ar": "رمز الخطأ"
       },
       "getable": true,
       "setable": false,
@@ -248,7 +556,18 @@
       "type": "string",
       "title": {
         "en": "Last update",
-        "no": "Siste oppdatering"
+        "no": "Siste oppdatering",
+        "nl": "Laatste update",
+        "de": "Letzte Aktualisierung",
+        "fr": "Dernière mise à jour",
+        "it": "Ultimo aggiornamento",
+        "sv": "Senast uppdaterad",
+        "es": "Última actualización",
+        "da": "Sidst opdateret",
+        "ru": "Последнее обновление",
+        "pl": "Ostatnia aktualizacja",
+        "ko": "마지막 업데이트",
+        "ar": "آخر تحديث"
       },
       "getable": true,
       "setable": false,
@@ -259,7 +578,18 @@
       "type": "boolean",
       "title": {
         "en": "Eco mode",
-        "no": "Eco-modus"
+        "no": "Eco-modus",
+        "nl": "Eco-modus",
+        "de": "Eco-Modus",
+        "fr": "Mode éco",
+        "it": "Modalità eco",
+        "sv": "Eco-läge",
+        "es": "Modo eco",
+        "da": "Eco-tilstand",
+        "ru": "Эко-режим",
+        "pl": "Tryb eco",
+        "ko": "에코 모드",
+        "ar": "وضع الاقتصاد"
       },
       "getable": true,
       "setable": true,
@@ -270,7 +600,18 @@
       "type": "boolean",
       "title": {
         "en": "Charge now",
-        "no": "Lad nå"
+        "no": "Lad nå",
+        "nl": "Nu laden",
+        "de": "Jetzt laden",
+        "fr": "Charger maintenant",
+        "it": "Carica ora",
+        "sv": "Ladda nu",
+        "es": "Cargar ahora",
+        "da": "Oplad nu",
+        "ru": "Зарядить сейчас",
+        "pl": "Ładuj teraz",
+        "ko": "지금 충전",
+        "ar": "اشحن الآن"
       },
       "getable": false,
       "setable": true,
@@ -281,7 +622,18 @@
       "type": "boolean",
       "title": {
         "en": "Restart charger",
-        "no": "Restart laderen"
+        "no": "Restart laderen",
+        "nl": "Lader herstarten",
+        "de": "Wallbox neu starten",
+        "fr": "Redémarrer la borne",
+        "it": "Riavvia la stazione",
+        "sv": "Starta om laddaren",
+        "es": "Reiniciar el cargador",
+        "da": "Genstart laderen",
+        "ru": "Перезапустить станцию",
+        "pl": "Uruchom ponownie ładowarkę",
+        "ko": "충전기 재시작",
+        "ar": "إعادة تشغيل الشاحن"
       },
       "getable": false,
       "setable": true,
@@ -292,7 +644,18 @@
       "type": "boolean",
       "title": {
         "en": "Refresh now",
-        "no": "Oppdater nå"
+        "no": "Oppdater nå",
+        "nl": "Nu verversen",
+        "de": "Jetzt aktualisieren",
+        "fr": "Actualiser maintenant",
+        "it": "Aggiorna ora",
+        "sv": "Uppdatera nu",
+        "es": "Actualizar ahora",
+        "da": "Opdater nu",
+        "ru": "Обновить сейчас",
+        "pl": "Odśwież teraz",
+        "ko": "지금 새로 고침",
+        "ar": "تحديث الآن"
       },
       "getable": false,
       "setable": true,
@@ -303,7 +666,18 @@
       "type": "number",
       "title": {
         "en": "Charging current",
-        "no": "Ladestrøm"
+        "no": "Ladestrøm",
+        "nl": "Laadstroom",
+        "de": "Ladestrom",
+        "fr": "Courant de charge",
+        "it": "Corrente di carica",
+        "sv": "Laddström",
+        "es": "Corriente de carga",
+        "da": "Ladestrøm",
+        "ru": "Ток зарядки",
+        "pl": "Prąd ładowania",
+        "ko": "충전 전류",
+        "ar": "تيار الشحن"
       },
       "getable": true,
       "setable": true,
@@ -313,7 +687,18 @@
       "icon": "/assets/capability-icons/current.svg",
       "units": {
         "en": "A",
-        "no": "A"
+        "no": "A",
+        "nl": "A",
+        "de": "A",
+        "fr": "A",
+        "it": "A",
+        "sv": "A",
+        "es": "A",
+        "da": "A",
+        "ru": "A",
+        "pl": "A",
+        "ko": "A",
+        "ar": "A"
       },
       "min": 6,
       "max": 32,
@@ -324,18 +709,51 @@
       "type": "boolean",
       "title": {
         "en": "Plug & Charge",
-        "no": "Plug & Charge"
+        "no": "Plug & Charge",
+        "nl": "Plug & Charge",
+        "de": "Plug & Charge",
+        "fr": "Plug & Charge",
+        "it": "Plug & Charge",
+        "sv": "Plug & Charge",
+        "es": "Plug & Charge",
+        "da": "Plug & Charge",
+        "ru": "Plug & Charge",
+        "pl": "Plug & Charge",
+        "ko": "Plug & Charge",
+        "ar": "Plug & Charge"
       },
       "getable": true,
       "setable": true,
       "insights": true,
       "insightsTitleTrue": {
         "en": "Plug & Charge enabled",
-        "no": "Plug & Charge slått på"
+        "no": "Plug & Charge slått på",
+        "nl": "Plug & Charge ingeschakeld",
+        "de": "Plug & Charge aktiviert",
+        "fr": "Plug & Charge activé",
+        "it": "Plug & Charge attivo",
+        "sv": "Plug & Charge på",
+        "es": "Plug & Charge activado",
+        "da": "Plug & Charge slået til",
+        "ru": "Plug & Charge включён",
+        "pl": "Plug & Charge włączone",
+        "ko": "Plug & Charge 켜짐",
+        "ar": "تم تفعيل Plug & Charge"
       },
       "insightsTitleFalse": {
         "en": "Plug & Charge disabled",
-        "no": "Plug & Charge slått av"
+        "no": "Plug & Charge slått av",
+        "nl": "Plug & Charge uitgeschakeld",
+        "de": "Plug & Charge deaktiviert",
+        "fr": "Plug & Charge désactivé",
+        "it": "Plug & Charge disattivo",
+        "sv": "Plug & Charge av",
+        "es": "Plug & Charge desactivado",
+        "da": "Plug & Charge slået fra",
+        "ru": "Plug & Charge выключен",
+        "pl": "Plug & Charge wyłączone",
+        "ko": "Plug & Charge 꺼짐",
+        "ar": "تم تعطيل Plug & Charge"
       },
       "uiComponent": "toggle",
       "icon": "/assets/capability-icons/plug.svg"
@@ -344,7 +762,18 @@
       "type": "boolean",
       "title": {
         "en": "Charge offline",
-        "no": "Lad offline"
+        "no": "Lad offline",
+        "nl": "Offline laden",
+        "de": "Offline laden",
+        "fr": "Charge hors ligne",
+        "it": "Carica offline",
+        "sv": "Ladda offline",
+        "es": "Carga sin conexión",
+        "da": "Oplad offline",
+        "ru": "Зарядка офлайн",
+        "pl": "Ładowanie offline",
+        "ko": "오프라인 충전",
+        "ar": "الشحن دون اتصال"
       },
       "getable": true,
       "setable": true,
@@ -381,7 +810,18 @@
         "id": "defa_charging_started",
         "title": {
           "en": "Charging starts",
-          "no": "Ladingen starter"
+          "no": "Ladingen starter",
+          "nl": "Het laden begint",
+          "de": "Der Ladevorgang beginnt",
+          "fr": "La charge démarre",
+          "it": "La carica inizia",
+          "sv": "Laddningen startar",
+          "es": "Comienza la carga",
+          "da": "Opladningen starter",
+          "ru": "Зарядка началась",
+          "pl": "Ładowanie się rozpoczyna",
+          "ko": "충전이 시작됨",
+          "ar": "يبدأ الشحن"
         },
         "deprecated": true,
         "args": [
@@ -396,11 +836,33 @@
         "id": "defa_charging_stopped",
         "title": {
           "en": "A charging session ends",
-          "no": "En ladeøkt avsluttes"
+          "no": "En ladeøkt avsluttes",
+          "nl": "Een laadsessie eindigt",
+          "de": "Ein Ladevorgang endet",
+          "fr": "Une session de charge se termine",
+          "it": "Una sessione di carica termina",
+          "sv": "En laddningssession avslutas",
+          "es": "Termina una sesión de carga",
+          "da": "En opladningssession slutter",
+          "ru": "Сессия зарядки завершилась",
+          "pl": "Sesja ładowania się kończy",
+          "ko": "충전 세션이 종료됨",
+          "ar": "تنتهي جلسة شحن"
         },
         "hint": {
           "en": "Also gives you the energy used during the session that just ended.",
-          "no": "Gir deg også energien som gikk med i økten som nettopp ble avsluttet."
+          "no": "Gir deg også energien som gikk med i økten som nettopp ble avsluttet.",
+          "nl": "Geeft ook de energie die tijdens de zojuist beëindigde sessie is gebruikt.",
+          "de": "Liefert außerdem die Energie, die während der eben beendeten Ladung verbraucht wurde.",
+          "fr": "Fournit aussi l'énergie consommée pendant la session qui vient de se terminer.",
+          "it": "Fornisce anche l'energia usata durante la sessione appena conclusa.",
+          "sv": "Ger även energin som användes under sessionen som just avslutades.",
+          "es": "También indica la energía consumida durante la sesión que acaba de terminar.",
+          "da": "Giver også energien, der blev brugt under den session, der lige er slut.",
+          "ru": "Также сообщает энергию, израсходованную за только что завершённую сессию.",
+          "pl": "Podaje również energię zużytą podczas właśnie zakończonej sesji.",
+          "ko": "방금 끝난 세션에서 사용한 에너지도 함께 알려줍니다.",
+          "ar": "يوفّر أيضًا الطاقة المستهلكة خلال الجلسة التي انتهت للتو."
         },
         "args": [
           {
@@ -415,7 +877,18 @@
             "type": "number",
             "title": {
               "en": "Session energy",
-              "no": "Energi denne økten"
+              "no": "Energi denne økten",
+              "nl": "Energie deze sessie",
+              "de": "Energie dieser Ladung",
+              "fr": "Énergie de la session",
+              "it": "Energia della sessione",
+              "sv": "Energi för sessionen",
+              "es": "Energía de la sesión",
+              "da": "Energi for sessionen",
+              "ru": "Энергия за сессию",
+              "pl": "Energia sesji",
+              "ko": "세션 에너지",
+              "ar": "طاقة الجلسة"
             },
             "example": 12.4
           }
@@ -425,7 +898,18 @@
         "id": "defa_car_connected",
         "title": {
           "en": "A car is plugged in",
-          "no": "En bil kobles til"
+          "no": "En bil kobles til",
+          "nl": "Er wordt een auto aangesloten",
+          "de": "Ein Fahrzeug wird angeschlossen",
+          "fr": "Une voiture est branchée",
+          "it": "Un'auto viene collegata",
+          "sv": "En bil ansluts",
+          "es": "Se conecta un coche",
+          "da": "En bil tilsluttes",
+          "ru": "Автомобиль подключён",
+          "pl": "Samochód zostaje podłączony",
+          "ko": "차량이 연결됨",
+          "ar": "يتم توصيل سيارة"
         },
         "args": [
           {
@@ -439,7 +923,18 @@
         "id": "defa_car_disconnected",
         "title": {
           "en": "The car is unplugged",
-          "no": "Bilen kobles fra"
+          "no": "Bilen kobles fra",
+          "nl": "De auto wordt losgekoppeld",
+          "de": "Das Fahrzeug wird getrennt",
+          "fr": "La voiture est débranchée",
+          "it": "L'auto viene scollegata",
+          "sv": "Bilen kopplas bort",
+          "es": "Se desconecta el coche",
+          "da": "Bilen frakobles",
+          "ru": "Автомобиль отключён",
+          "pl": "Samochód zostaje odłączony",
+          "ko": "차량 연결이 해제됨",
+          "ar": "يتم فصل السيارة"
         },
         "args": [
           {
@@ -453,7 +948,18 @@
         "id": "defa_status_changed",
         "title": {
           "en": "The charger status changes",
-          "no": "Laderstatusen endres"
+          "no": "Laderstatusen endres",
+          "nl": "De laderstatus verandert",
+          "de": "Der Ladestatus ändert sich",
+          "fr": "L'état de la borne change",
+          "it": "Lo stato della stazione cambia",
+          "sv": "Laddarens status ändras",
+          "es": "Cambia el estado del cargador",
+          "da": "Laderens status ændres",
+          "ru": "Состояние станции изменилось",
+          "pl": "Zmienia się stan ładowarki",
+          "ko": "충전기 상태가 바뀜",
+          "ar": "تتغيّر حالة الشاحن"
         },
         "args": [
           {
@@ -468,7 +974,18 @@
             "type": "string",
             "title": {
               "en": "Status",
-              "no": "Status"
+              "no": "Status",
+              "nl": "Status",
+              "de": "Status",
+              "fr": "État",
+              "it": "Stato",
+              "sv": "Status",
+              "es": "Estado",
+              "da": "Status",
+              "ru": "Состояние",
+              "pl": "Stan",
+              "ko": "상태",
+              "ar": "الحالة"
             },
             "example": "charging"
           }
@@ -478,7 +995,18 @@
         "id": "defa_error_occurred",
         "title": {
           "en": "The charger reports an error",
-          "no": "Laderen melder en feil"
+          "no": "Laderen melder en feil",
+          "nl": "De lader meldt een fout",
+          "de": "Die Wallbox meldet einen Fehler",
+          "fr": "La borne signale une erreur",
+          "it": "La stazione segnala un errore",
+          "sv": "Laddaren rapporterar ett fel",
+          "es": "El cargador informa de un error",
+          "da": "Laderen melder en fejl",
+          "ru": "Станция сообщает об ошибке",
+          "pl": "Ładowarka zgłasza błąd",
+          "ko": "충전기가 오류를 보고함",
+          "ar": "يُبلِّغ الشاحن عن خطأ"
         },
         "args": [
           {
@@ -493,7 +1021,18 @@
             "type": "string",
             "title": {
               "en": "Error code",
-              "no": "Feilkode"
+              "no": "Feilkode",
+              "nl": "Foutcode",
+              "de": "Fehlercode",
+              "fr": "Code d'erreur",
+              "it": "Codice di errore",
+              "sv": "Felkod",
+              "es": "Código de error",
+              "da": "Fejlkode",
+              "ru": "Код ошибки",
+              "pl": "Kod błędu",
+              "ko": "오류 코드",
+              "ar": "رمز الخطأ"
             },
             "example": "GroundFailure"
           }
@@ -503,7 +1042,18 @@
         "id": "defa_error_cleared",
         "title": {
           "en": "The error is cleared",
-          "no": "Feilen er borte"
+          "no": "Feilen er borte",
+          "nl": "De fout is verdwenen",
+          "de": "Der Fehler ist behoben",
+          "fr": "L'erreur a disparu",
+          "it": "L'errore è rientrato",
+          "sv": "Felet är borta",
+          "es": "El error ha desaparecido",
+          "da": "Fejlen er væk",
+          "ru": "Ошибка устранена",
+          "pl": "Błąd zniknął",
+          "ko": "오류가 해제됨",
+          "ar": "تمّ زوال الخطأ"
         },
         "args": [
           {
@@ -517,11 +1067,33 @@
         "id": "defa_eco_mode_changed",
         "title": {
           "en": "Eco mode is turned on or off",
-          "no": "Eco-modus slås på eller av"
+          "no": "Eco-modus slås på eller av",
+          "nl": "Eco-modus wordt in- of uitgeschakeld",
+          "de": "Eco-Modus wird ein- oder ausgeschaltet",
+          "fr": "Le mode éco est activé ou désactivé",
+          "it": "La modalità eco viene attivata o disattivata",
+          "sv": "Eco-läget slås på eller av",
+          "es": "El modo eco se activa o se desactiva",
+          "da": "Eco-tilstand slås til eller fra",
+          "ru": "Эко-режим включён или выключен",
+          "pl": "Tryb eco zostaje włączony lub wyłączony",
+          "ko": "에코 모드가 켜지거나 꺼짐",
+          "ar": "يتم تفعيل وضع الاقتصاد أو تعطيله"
         },
         "hint": {
           "en": "Also fires when eco mode is changed from the DEFA app or the charger itself.",
-          "no": "Fyrer også når eco-modus endres fra DEFA-appen eller laderen selv."
+          "no": "Fyrer også når eco-modus endres fra DEFA-appen eller laderen selv.",
+          "nl": "Wordt ook geactiveerd als de eco-modus via de DEFA-app of de lader zelf wordt gewijzigd.",
+          "de": "Wird auch ausgelöst, wenn der Eco-Modus über die DEFA-App oder an der Wallbox selbst geändert wird.",
+          "fr": "Se déclenche aussi lorsque le mode éco est modifié depuis l'application DEFA ou sur la borne elle-même.",
+          "it": "Si attiva anche quando la modalità eco viene cambiata dall'app DEFA o dalla stazione stessa.",
+          "sv": "Utlöses även när eco-läget ändras från DEFA-appen eller laddaren själv.",
+          "es": "También se activa cuando el modo eco se cambia desde la app de DEFA o en el propio cargador.",
+          "da": "Udløses også, når eco-tilstand ændres fra DEFA-appen eller laderen selv.",
+          "ru": "Срабатывает и тогда, когда эко-режим меняют из приложения DEFA или на самой станции.",
+          "pl": "Uruchamia się również, gdy tryb eco zostanie zmieniony w aplikacji DEFA lub na samej ładowarce.",
+          "ko": "DEFA 앱이나 충전기에서 직접 에코 모드를 바꿔도 실행됩니다.",
+          "ar": "يعمل أيضًا عند تغيير وضع الاقتصاد من تطبيق DEFA أو من الشاحن نفسه."
         },
         "args": [
           {
@@ -536,7 +1108,18 @@
             "type": "boolean",
             "title": {
               "en": "Turned on",
-              "no": "Slått på"
+              "no": "Slått på",
+              "nl": "Ingeschakeld",
+              "de": "Eingeschaltet",
+              "fr": "Activé",
+              "it": "Attivato",
+              "sv": "Påslagen",
+              "es": "Activado",
+              "da": "Slået til",
+              "ru": "Включено",
+              "pl": "Włączone",
+              "ko": "켜짐",
+              "ar": "مُفعَّل"
             },
             "example": true
           }
@@ -546,11 +1129,33 @@
         "id": "defa_plug_and_charge_changed",
         "title": {
           "en": "Plug & Charge is turned on or off",
-          "no": "Plug & Charge slås på eller av"
+          "no": "Plug & Charge slås på eller av",
+          "nl": "Plug & Charge wordt in- of uitgeschakeld",
+          "de": "Plug & Charge wird ein- oder ausgeschaltet",
+          "fr": "Plug & Charge est activé ou désactivé",
+          "it": "Plug & Charge viene attivato o disattivato",
+          "sv": "Plug & Charge slås på eller av",
+          "es": "Plug & Charge se activa o se desactiva",
+          "da": "Plug & Charge slås til eller fra",
+          "ru": "Plug & Charge включён или выключен",
+          "pl": "Plug & Charge zostaje włączone lub wyłączone",
+          "ko": "Plug & Charge가 켜지거나 꺼짐",
+          "ar": "يتم تفعيل Plug & Charge أو تعطيله"
         },
         "hint": {
           "en": "Also fires when the setting is changed outside Homey. With Plug & Charge on, anyone who plugs in can charge without authorisation.",
-          "no": "Fyrer også når innstillingen endres utenfor Homey. Med Plug & Charge på kan hvem som helst som plugger seg inn lade uten autorisasjon."
+          "no": "Fyrer også når innstillingen endres utenfor Homey. Med Plug & Charge på kan hvem som helst som plugger seg inn lade uten autorisasjon.",
+          "nl": "Wordt ook geactiveerd als de instelling buiten Homey wordt gewijzigd. Met Plug & Charge aan kan iedereen die aansluit laden zonder autorisatie.",
+          "de": "Wird auch ausgelöst, wenn die Einstellung außerhalb von Homey geändert wird. Bei aktivem Plug & Charge kann jede Person, die ansteckt, ohne Autorisierung laden.",
+          "fr": "Se déclenche aussi lorsque le réglage est modifié en dehors de Homey. Avec Plug & Charge activé, quiconque branche un câble peut charger sans autorisation.",
+          "it": "Si attiva anche quando l'impostazione viene cambiata fuori da Homey. Con Plug & Charge attivo, chiunque colleghi un cavo può caricare senza autorizzazione.",
+          "sv": "Utlöses även när inställningen ändras utanför Homey. Med Plug & Charge på kan vem som helst som ansluter ladda utan behörighet.",
+          "es": "También se activa cuando el ajuste se cambia fuera de Homey. Con Plug & Charge activado, cualquiera que conecte un cable puede cargar sin autorización.",
+          "da": "Udløses også, når indstillingen ændres uden for Homey. Med Plug & Charge slået til kan enhver, der tilslutter, oplade uden godkendelse.",
+          "ru": "Срабатывает и тогда, когда настройку меняют вне Homey. При включённом Plug & Charge любой, кто подключится, сможет заряжать без авторизации.",
+          "pl": "Uruchamia się również, gdy ustawienie zostanie zmienione poza Homey. Przy włączonym Plug & Charge każdy, kto podłączy kabel, może ładować bez autoryzacji.",
+          "ko": "Homey 밖에서 설정을 바꿔도 실행됩니다. Plug & Charge가 켜져 있으면 케이블을 꽂는 누구나 인증 없이 충전할 수 있습니다.",
+          "ar": "يعمل أيضًا عند تغيير الإعداد من خارج Homey. مع تفعيل Plug & Charge، يمكن لأي شخص يوصّل الكابل أن يشحن دون تصريح."
         },
         "args": [
           {
@@ -565,7 +1170,18 @@
             "type": "boolean",
             "title": {
               "en": "Turned on",
-              "no": "Slått på"
+              "no": "Slått på",
+              "nl": "Ingeschakeld",
+              "de": "Eingeschaltet",
+              "fr": "Activé",
+              "it": "Attivato",
+              "sv": "Påslagen",
+              "es": "Activado",
+              "da": "Slået til",
+              "ru": "Включено",
+              "pl": "Włączone",
+              "ko": "켜짐",
+              "ar": "مُفعَّل"
             },
             "example": true
           }
@@ -575,7 +1191,18 @@
         "id": "defa_charge_offline_changed",
         "title": {
           "en": "Offline charging is turned on or off",
-          "no": "Offline-lading slås på eller av"
+          "no": "Offline-lading slås på eller av",
+          "nl": "Offline laden wordt in- of uitgeschakeld",
+          "de": "Offline-Laden wird ein- oder ausgeschaltet",
+          "fr": "La charge hors ligne est activée ou désactivée",
+          "it": "La carica offline viene attivata o disattivata",
+          "sv": "Offline-laddning slås på eller av",
+          "es": "La carga sin conexión se activa o se desactiva",
+          "da": "Offline-opladning slås til eller fra",
+          "ru": "Зарядка офлайн включена или выключена",
+          "pl": "Ładowanie offline zostaje włączone lub wyłączone",
+          "ko": "오프라인 충전이 켜지거나 꺼짐",
+          "ar": "يتم تفعيل الشحن دون اتصال أو تعطيله"
         },
         "args": [
           {
@@ -590,7 +1217,18 @@
             "type": "boolean",
             "title": {
               "en": "Turned on",
-              "no": "Slått på"
+              "no": "Slått på",
+              "nl": "Ingeschakeld",
+              "de": "Eingeschaltet",
+              "fr": "Activé",
+              "it": "Attivato",
+              "sv": "Påslagen",
+              "es": "Activado",
+              "da": "Slået til",
+              "ru": "Включено",
+              "pl": "Włączone",
+              "ko": "켜짐",
+              "ar": "مُفعَّل"
             },
             "example": true
           }
@@ -602,7 +1240,18 @@
         "id": "defa_condition_charging",
         "title": {
           "en": "The charger !{{is|isn't}} charging",
-          "no": "Laderen !{{lader|lader ikke}}"
+          "no": "Laderen !{{lader|lader ikke}}",
+          "nl": "De lader is !{{wel|niet}} aan het laden",
+          "de": "Die Wallbox lädt !{{|nicht}}",
+          "fr": "La borne !{{est|n'est pas}} en charge",
+          "it": "La stazione !{{sta|non sta}} caricando",
+          "sv": "Laddaren laddar !{{|inte}}",
+          "es": "El cargador !{{está|no está}} cargando",
+          "da": "Laderen oplader !{{|ikke}}",
+          "ru": "Станция !{{заряжает|не заряжает}}",
+          "pl": "Ładowarka !{{ładuje|nie ładuje}}",
+          "ko": "충전기가 충전 중!{{임|이 아님}}",
+          "ar": "الشاحن !{{يشحن|لا يشحن}}"
         },
         "deprecated": true,
         "args": [
@@ -617,7 +1266,18 @@
         "id": "defa_condition_car_connected",
         "title": {
           "en": "A car !{{is|isn't}} plugged in",
-          "no": "En bil !{{er|er ikke}} tilkoblet"
+          "no": "En bil !{{er|er ikke}} tilkoblet",
+          "nl": "Er is !{{wel|geen}} auto aangesloten",
+          "de": "Ein Fahrzeug ist !{{|nicht}} angeschlossen",
+          "fr": "Une voiture !{{est|n'est pas}} branchée",
+          "it": "Un'auto !{{è|non è}} collegata",
+          "sv": "En bil är !{{|inte}} ansluten",
+          "es": "Hay un coche conectado: !{{sí|no}}",
+          "da": "En bil er !{{|ikke}} tilsluttet",
+          "ru": "Автомобиль !{{подключён|не подключён}}",
+          "pl": "Samochód !{{jest|nie jest}} podłączony",
+          "ko": "차량이 연결되어 !{{있음|있지 않음}}",
+          "ar": "السيارة !{{موصولة|غير موصولة}}"
         },
         "args": [
           {
@@ -631,7 +1291,18 @@
         "id": "defa_condition_eco_mode",
         "title": {
           "en": "Eco mode !{{is|isn't}} active",
-          "no": "Eco-modus !{{er|er ikke}} aktiv"
+          "no": "Eco-modus !{{er|er ikke}} aktiv",
+          "nl": "Eco-modus is !{{wel|niet}} actief",
+          "de": "Der Eco-Modus ist !{{|nicht}} aktiv",
+          "fr": "Le mode éco !{{est|n'est pas}} actif",
+          "it": "La modalità eco !{{è|non è}} attiva",
+          "sv": "Eco-läget är !{{|inte}} aktivt",
+          "es": "El modo eco !{{está|no está}} activo",
+          "da": "Eco-tilstand er !{{|ikke}} aktiv",
+          "ru": "Эко-режим !{{активен|не активен}}",
+          "pl": "Tryb eco !{{jest|nie jest}} aktywny",
+          "ko": "에코 모드가 활성화되어 !{{있음|있지 않음}}",
+          "ar": "وضع الاقتصاد !{{مُفعَّل|غير مُفعَّل}}"
         },
         "args": [
           {
@@ -645,7 +1316,18 @@
         "id": "defa_condition_plug_and_charge",
         "title": {
           "en": "Plug & Charge !{{is|isn't}} enabled",
-          "no": "Plug & Charge !{{er|er ikke}} slått på"
+          "no": "Plug & Charge !{{er|er ikke}} slått på",
+          "nl": "Plug & Charge is !{{wel|niet}} ingeschakeld",
+          "de": "Plug & Charge ist !{{|nicht}} aktiviert",
+          "fr": "Plug & Charge !{{est|n'est pas}} activé",
+          "it": "Plug & Charge !{{è|non è}} attivo",
+          "sv": "Plug & Charge är !{{|inte}} påslaget",
+          "es": "Plug & Charge !{{está|no está}} activado",
+          "da": "Plug & Charge er !{{|ikke}} slået til",
+          "ru": "Plug & Charge !{{включён|не включён}}",
+          "pl": "Plug & Charge !{{jest|nie jest}} włączone",
+          "ko": "Plug & Charge가 켜져 !{{있음|있지 않음}}",
+          "ar": "Plug & Charge !{{مُفعَّل|غير مُفعَّل}}"
         },
         "args": [
           {
@@ -659,7 +1341,18 @@
         "id": "defa_condition_charge_offline",
         "title": {
           "en": "Offline charging !{{is|isn't}} enabled",
-          "no": "Offline-lading !{{er|er ikke}} slått på"
+          "no": "Offline-lading !{{er|er ikke}} slått på",
+          "nl": "Offline laden is !{{wel|niet}} ingeschakeld",
+          "de": "Offline-Laden ist !{{|nicht}} aktiviert",
+          "fr": "La charge hors ligne !{{est|n'est pas}} activée",
+          "it": "La carica offline !{{è|non è}} attiva",
+          "sv": "Offline-laddning är !{{|inte}} påslagen",
+          "es": "La carga sin conexión !{{está|no está}} activada",
+          "da": "Offline-opladning er !{{|ikke}} slået til",
+          "ru": "Зарядка офлайн !{{включена|не включена}}",
+          "pl": "Ładowanie offline !{{jest|nie jest}} włączone",
+          "ko": "오프라인 충전이 켜져 !{{있음|있지 않음}}",
+          "ar": "الشحن دون اتصال !{{مُفعَّل|غير مُفعَّل}}"
         },
         "args": [
           {
@@ -673,7 +1366,18 @@
         "id": "defa_condition_error",
         "title": {
           "en": "The charger !{{has|hasn't}} an error",
-          "no": "Laderen !{{har|har ikke}} en feil"
+          "no": "Laderen !{{har|har ikke}} en feil",
+          "nl": "De lader heeft !{{wel|geen}} fout",
+          "de": "Die Wallbox hat !{{einen|keinen}} Fehler",
+          "fr": "La borne !{{a|n'a pas}} une erreur",
+          "it": "La stazione !{{ha|non ha}} un errore",
+          "sv": "Laddaren har !{{ett|inget}} fel",
+          "es": "El cargador !{{tiene|no tiene}} un error",
+          "da": "Laderen har !{{en|ingen}} fejl",
+          "ru": "У станции !{{есть ошибка|нет ошибки}}",
+          "pl": "Ładowarka !{{ma|nie ma}} błąd",
+          "ko": "충전기에 오류가 !{{있음|없음}}",
+          "ar": "الشاحن !{{به|ليس به}} خطأ"
         },
         "args": [
           {
@@ -689,7 +1393,18 @@
         "id": "defa_action_start",
         "title": {
           "en": "Start charging",
-          "no": "Start lading"
+          "no": "Start lading",
+          "nl": "Laden starten",
+          "de": "Laden starten",
+          "fr": "Démarrer la charge",
+          "it": "Avvia la carica",
+          "sv": "Starta laddning",
+          "es": "Iniciar la carga",
+          "da": "Start opladning",
+          "ru": "Начать зарядку",
+          "pl": "Rozpocznij ładowanie",
+          "ko": "충전 시작",
+          "ar": "ابدأ الشحن"
         },
         "deprecated": true,
         "args": [
@@ -704,7 +1419,18 @@
         "id": "defa_action_stop",
         "title": {
           "en": "Stop charging",
-          "no": "Stopp lading"
+          "no": "Stopp lading",
+          "nl": "Laden stoppen",
+          "de": "Laden stoppen",
+          "fr": "Arrêter la charge",
+          "it": "Ferma la carica",
+          "sv": "Stoppa laddning",
+          "es": "Detener la carga",
+          "da": "Stop opladning",
+          "ru": "Остановить зарядку",
+          "pl": "Zatrzymaj ładowanie",
+          "ko": "충전 중지",
+          "ar": "أوقف الشحن"
         },
         "deprecated": true,
         "args": [
@@ -719,11 +1445,33 @@
         "id": "defa_action_set_eco_mode",
         "title": {
           "en": "Turn eco mode on or off",
-          "no": "Slå eco-modus på eller av"
+          "no": "Slå eco-modus på eller av",
+          "nl": "Eco-modus in- of uitschakelen",
+          "de": "Eco-Modus ein- oder ausschalten",
+          "fr": "Activer ou désactiver le mode éco",
+          "it": "Attiva o disattiva la modalità eco",
+          "sv": "Slå på eller av eco-läget",
+          "es": "Activar o desactivar el modo eco",
+          "da": "Slå eco-tilstand til eller fra",
+          "ru": "Включить или выключить эко-режим",
+          "pl": "Włącz lub wyłącz tryb eco",
+          "ko": "에코 모드 켜기 또는 끄기",
+          "ar": "تفعيل وضع الاقتصاد أو تعطيله"
         },
         "titleFormatted": {
           "en": "Turn eco mode [[mode]]",
-          "no": "Slå eco-modus [[mode]]"
+          "no": "Slå eco-modus [[mode]]",
+          "nl": "Eco-modus [[mode]]zetten",
+          "de": "Eco-Modus [[mode]]schalten",
+          "fr": "Mode éco : [[mode]]",
+          "it": "Modalità eco: [[mode]]",
+          "sv": "Slå [[mode]] eco-läget",
+          "es": "Modo eco: [[mode]]",
+          "da": "Slå eco-tilstand [[mode]]",
+          "ru": "Эко-режим: [[mode]]",
+          "pl": "Tryb eco: [[mode]]",
+          "ko": "에코 모드 [[mode]]",
+          "ar": "وضع الاقتصاد: [[mode]]"
         },
         "args": [
           {
@@ -739,20 +1487,53 @@
                 "id": "on",
                 "label": {
                   "en": "on",
-                  "no": "på"
+                  "no": "på",
+                  "nl": "aan",
+                  "de": "ein",
+                  "fr": "activé",
+                  "it": "attiva",
+                  "sv": "på",
+                  "es": "activado",
+                  "da": "til",
+                  "ru": "вкл.",
+                  "pl": "wł.",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
                 }
               },
               {
                 "id": "off",
                 "label": {
                   "en": "off",
-                  "no": "av"
+                  "no": "av",
+                  "nl": "uit",
+                  "de": "aus",
+                  "fr": "désactivé",
+                  "it": "disattiva",
+                  "sv": "av",
+                  "es": "desactivado",
+                  "da": "fra",
+                  "ru": "выкл.",
+                  "pl": "wył.",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
                 }
               }
             ],
             "title": {
               "en": "State",
-              "no": "Tilstand"
+              "no": "Tilstand",
+              "nl": "Stand",
+              "de": "Zustand",
+              "fr": "État",
+              "it": "Stato",
+              "sv": "Läge",
+              "es": "Estado",
+              "da": "Tilstand",
+              "ru": "Состояние",
+              "pl": "Stan",
+              "ko": "상태",
+              "ar": "الحالة"
             }
           }
         ]
@@ -761,11 +1542,33 @@
         "id": "defa_action_override_schedule",
         "title": {
           "en": "Charge now, ignoring smart charging",
-          "no": "Lad nå, overstyr smartlading"
+          "no": "Lad nå, overstyr smartlading",
+          "nl": "Nu laden, slim laden negeren",
+          "de": "Jetzt laden und smartes Laden übergehen",
+          "fr": "Charger maintenant en ignorant la charge intelligente",
+          "it": "Carica ora, ignorando la ricarica intelligente",
+          "sv": "Ladda nu och förbigå smart laddning",
+          "es": "Cargar ahora, omitiendo la carga inteligente",
+          "da": "Oplad nu, og se bort fra smart opladning",
+          "ru": "Зарядить сейчас, игнорируя умную зарядку",
+          "pl": "Ładuj teraz, pomijając inteligentne ładowanie",
+          "ko": "스마트 충전을 무시하고 지금 충전",
+          "ar": "اشحن الآن متجاوزًا الشحن الذكي"
         },
         "hint": {
           "en": "Overrides the smart charging schedule so the car charges now instead of waiting for the planned hours. The schedule itself is kept and takes effect again for the next session.",
-          "no": "Overstyrer smartladingsplanen slik at bilen lader nå i stedet for å vente på de planlagte timene. Selve planen beholdes og gjelder igjen for neste ladeøkt."
+          "no": "Overstyrer smartladingsplanen slik at bilen lader nå i stedet for å vente på de planlagte timene. Selve planen beholdes og gjelder igjen for neste ladeøkt.",
+          "nl": "Negeert het schema voor slim laden, zodat de auto nu laadt in plaats van te wachten op de geplande uren. Het schema blijft bestaan en geldt weer voor de volgende sessie.",
+          "de": "Übergeht den Zeitplan für smartes Laden, sodass das Fahrzeug jetzt lädt statt auf die geplanten Stunden zu warten. Der Zeitplan bleibt erhalten und gilt wieder für die nächste Ladung.",
+          "fr": "Ignore la planification de charge intelligente pour que la voiture charge maintenant au lieu d'attendre les heures prévues. La planification est conservée et s'applique de nouveau à la session suivante.",
+          "it": "Ignora la pianificazione della ricarica intelligente, così l'auto carica subito invece di attendere le ore previste. La pianificazione resta e torna valida per la sessione successiva.",
+          "sv": "Förbigår schemat för smart laddning så att bilen laddar nu i stället för att vänta på de planerade timmarna. Schemat behålls och gäller igen vid nästa session.",
+          "es": "Omite la programación de carga inteligente para que el coche cargue ahora en lugar de esperar a las horas previstas. La programación se conserva y vuelve a aplicarse en la siguiente sesión.",
+          "da": "Ser bort fra tidsplanen for smart opladning, så bilen oplader nu i stedet for at vente på de planlagte timer. Tidsplanen bevares og gælder igen ved næste session.",
+          "ru": "Обходит расписание умной зарядки, чтобы автомобиль заряжался сейчас, а не ждал запланированных часов. Само расписание сохраняется и снова действует для следующей сессии.",
+          "pl": "Pomija harmonogram inteligentnego ładowania, więc samochód ładuje się teraz zamiast czekać na zaplanowane godziny. Harmonogram pozostaje i znów obowiązuje przy następnej sesji.",
+          "ko": "스마트 충전 일정을 무시하고 예정된 시간을 기다리지 않고 지금 충전합니다. 일정 자체는 그대로 남아 다음 세션부터 다시 적용됩니다.",
+          "ar": "يتجاوز جدول الشحن الذكي فتشحن السيارة الآن بدل انتظار الساعات المخطَّطة. يبقى الجدول كما هو ويسري من جديد في الجلسة التالية."
         },
         "args": [
           {
@@ -779,15 +1582,48 @@
         "id": "defa_action_reset",
         "title": {
           "en": "Restart the charger",
-          "no": "Start laderen på nytt"
+          "no": "Start laderen på nytt",
+          "nl": "De lader herstarten",
+          "de": "Die Wallbox neu starten",
+          "fr": "Redémarrer la borne",
+          "it": "Riavvia la stazione",
+          "sv": "Starta om laddaren",
+          "es": "Reiniciar el cargador",
+          "da": "Genstart laderen",
+          "ru": "Перезапустить станцию",
+          "pl": "Uruchom ponownie ładowarkę",
+          "ko": "충전기 재시작",
+          "ar": "إعادة تشغيل الشاحن"
         },
         "titleFormatted": {
           "en": "Restart the charger with a [[type]] reset",
-          "no": "Start laderen på nytt med [[type]] omstart"
+          "no": "Start laderen på nytt med [[type]] omstart",
+          "nl": "De lader herstarten met een [[type]] reset",
+          "de": "Die Wallbox mit einem [[type]]en Neustart neu starten",
+          "fr": "Redémarrer la borne avec une réinitialisation [[type]]",
+          "it": "Riavvia la stazione con un riavvio [[type]]",
+          "sv": "Starta om laddaren med en [[type]] omstart",
+          "es": "Reiniciar el cargador con un reinicio [[type]]",
+          "da": "Genstart laderen med en [[type]] genstart",
+          "ru": "Перезапустить станцию: [[type]] перезапуск",
+          "pl": "Uruchom ponownie ładowarkę: restart [[type]]",
+          "ko": "[[type]] 재시작으로 충전기 재시작",
+          "ar": "إعادة تشغيل الشاحن بإعادة تعيين [[type]]"
         },
         "hint": {
           "en": "A soft reset restarts the charger's software and ends an ongoing charging session cleanly first. A hard reset reboots the charger as if the power had been cut, without ending the session cleanly. Use soft unless the charger has stopped responding.",
-          "no": "Myk omstart starter laderens programvare på nytt og avslutter en pågående ladeøkt ryddig først. Hard omstart starter laderen på nytt som ved strømbrudd, uten å avslutte økten ryddig. Bruk myk med mindre laderen har sluttet å svare."
+          "no": "Myk omstart starter laderens programvare på nytt og avslutter en pågående ladeøkt ryddig først. Hard omstart starter laderen på nytt som ved strømbrudd, uten å avslutte økten ryddig. Bruk myk med mindre laderen har sluttet å svare.",
+          "nl": "Een zachte reset herstart de software van de lader en beëindigt een lopende laadsessie eerst netjes. Een harde reset start de lader opnieuw op alsof de stroom is weggevallen, zonder de sessie netjes af te sluiten. Gebruik zacht, tenzij de lader niet meer reageert.",
+          "de": "Ein weicher Neustart startet die Software der Wallbox neu und beendet eine laufende Ladung zuvor sauber. Ein harter Neustart startet die Wallbox so, als wäre der Strom weggefallen, ohne die Ladung sauber zu beenden. Nimm weich, außer die Wallbox reagiert nicht mehr.",
+          "fr": "Une réinitialisation logicielle redémarre le logiciel de la borne et termine proprement une session en cours. Une réinitialisation matérielle redémarre la borne comme si le courant avait été coupé, sans terminer la session proprement. Utilisez la logicielle, sauf si la borne ne répond plus.",
+          "it": "Un riavvio software riavvia il programma della stazione e chiude prima in modo pulito la sessione in corso. Un riavvio hardware riavvia la stazione come se fosse mancata la corrente, senza chiudere la sessione in modo pulito. Usa il software, a meno che la stazione non risponda più.",
+          "sv": "En mjuk omstart startar om laddarens programvara och avslutar först en pågående session snyggt. En hård omstart startar om laddaren som om strömmen brutits, utan att avsluta sessionen snyggt. Använd mjuk om inte laddaren har slutat svara.",
+          "es": "Un reinicio suave reinicia el software del cargador y antes finaliza de forma limpia la sesión en curso. Un reinicio duro reinicia el cargador como si se hubiera cortado la corriente, sin cerrar la sesión limpiamente. Usa el suave salvo que el cargador haya dejado de responder.",
+          "da": "En blød genstart genstarter laderens software og afslutter først en igangværende session pænt. En hård genstart genstarter laderen, som om strømmen var afbrudt, uden at afslutte sessionen pænt. Brug blød, medmindre laderen er holdt op med at svare.",
+          "ru": "Программный перезапуск перезагружает ПО станции и сначала корректно завершает идущую сессию. Аппаратный перезапуск перезагружает станцию так, будто отключили питание, без корректного завершения сессии. Используйте программный, если станция не перестала отвечать.",
+          "pl": "Miękki restart ponownie uruchamia oprogramowanie ładowarki i najpierw poprawnie kończy trwającą sesję. Twardy restart uruchamia ładowarkę tak, jakby odcięto zasilanie, bez poprawnego zakończenia sesji. Używaj miękkiego, chyba że ładowarka przestała odpowiadać.",
+          "ko": "소프트 재시작은 충전기 소프트웨어를 다시 시작하며, 진행 중인 세션을 먼저 정상적으로 종료합니다. 하드 재시작은 전원이 끊긴 것처럼 충전기를 다시 켜며 세션을 정상 종료하지 않습니다. 충전기가 응답하지 않는 경우가 아니라면 소프트를 쓰세요.",
+          "ar": "إعادة التعيين الناعمة تعيد تشغيل برنامج الشاحن وتُنهي أولًا أي جلسة جارية بشكل سليم. أما القاسية فتعيد تشغيل الشاحن كأن التيار قُطع، دون إنهاء الجلسة بشكل سليم. استخدم الناعمة ما لم يتوقف الشاحن عن الاستجابة."
         },
         "args": [
           {
@@ -803,20 +1639,53 @@
                 "id": "soft",
                 "label": {
                   "en": "soft",
-                  "no": "myk"
+                  "no": "myk",
+                  "nl": "zacht",
+                  "de": "weich",
+                  "fr": "logicielle",
+                  "it": "software",
+                  "sv": "mjuk",
+                  "es": "suave",
+                  "da": "blød",
+                  "ru": "программный",
+                  "pl": "miękki",
+                  "ko": "소프트",
+                  "ar": "ناعمة"
                 }
               },
               {
                 "id": "hard",
                 "label": {
                   "en": "hard",
-                  "no": "hard"
+                  "no": "hard",
+                  "nl": "hard",
+                  "de": "hart",
+                  "fr": "matérielle",
+                  "it": "hardware",
+                  "sv": "hård",
+                  "es": "duro",
+                  "da": "hård",
+                  "ru": "аппаратный",
+                  "pl": "twardy",
+                  "ko": "하드",
+                  "ar": "قاسية"
                 }
               }
             ],
             "title": {
               "en": "Reset type",
-              "no": "Type restart"
+              "no": "Type restart",
+              "nl": "Type herstart",
+              "de": "Neustart-Art",
+              "fr": "Type de redémarrage",
+              "it": "Tipo di riavvio",
+              "sv": "Typ av omstart",
+              "es": "Tipo de reinicio",
+              "da": "Genstartstype",
+              "ru": "Тип перезапуска",
+              "pl": "Rodzaj restartu",
+              "ko": "재시작 유형",
+              "ar": "نوع إعادة التشغيل"
             }
           }
         ]
@@ -825,11 +1694,33 @@
         "id": "defa_action_refresh",
         "title": {
           "en": "Refresh the charger data",
-          "no": "Oppdater laderdata"
+          "no": "Oppdater laderdata",
+          "nl": "De ladergegevens verversen",
+          "de": "Die Daten der Wallbox aktualisieren",
+          "fr": "Actualiser les données de la borne",
+          "it": "Aggiorna i dati della stazione",
+          "sv": "Uppdatera laddarens data",
+          "es": "Actualizar los datos del cargador",
+          "da": "Opdater laderens data",
+          "ru": "Обновить данные станции",
+          "pl": "Odśwież dane ładowarki",
+          "ko": "충전기 데이터 새로 고침",
+          "ar": "تحديث بيانات الشاحن"
         },
         "hint": {
           "en": "The data refreshes on its own. Use this to fetch the status right away, for example at the start of a Flow that acts on it.",
-          "no": "Dataene oppdateres av seg selv. Bruk denne for å hente status med én gang, for eksempel i starten av en Flow som handler på den."
+          "no": "Dataene oppdateres av seg selv. Bruk denne for å hente status med én gang, for eksempel i starten av en Flow som handler på den.",
+          "nl": "De gegevens worden vanzelf ververst. Gebruik dit om de status meteen op te halen, bijvoorbeeld aan het begin van een Flow die erop reageert.",
+          "de": "Die Daten werden von selbst aktualisiert. Nutze dies, um den Status sofort abzurufen, etwa am Anfang eines Flows, der darauf reagiert.",
+          "fr": "Les données s'actualisent d'elles-mêmes. Utilisez ceci pour récupérer l'état immédiatement, par exemple au début d'un Flow qui s'en sert.",
+          "it": "I dati si aggiornano da soli. Usa questa azione per leggere subito lo stato, per esempio all'inizio di un Flow che vi si basa.",
+          "sv": "Datan uppdateras av sig själv. Använd detta för att hämta statusen direkt, till exempel i början av ett Flow som utgår från den.",
+          "es": "Los datos se actualizan solos. Usa esto para obtener el estado al instante, por ejemplo al principio de un Flow que depende de él.",
+          "da": "Dataene opdateres af sig selv. Brug dette for at hente status med det samme, for eksempel i starten af et Flow, der bygger på den.",
+          "ru": "Данные обновляются сами. Используйте это, чтобы получить состояние сразу, например в начале Flow, который на него опирается.",
+          "pl": "Dane odświeżają się same. Użyj tego, aby pobrać stan od razu, na przykład na początku Flow, który z niego korzysta.",
+          "ko": "데이터는 자동으로 갱신됩니다. 상태를 즉시 가져오고 싶을 때, 예를 들어 그 값을 쓰는 Flow의 맨 앞에서 사용하세요.",
+          "ar": "تُحدَّث البيانات تلقائيًا. استخدم هذا لجلب الحالة فورًا، مثلًا في بداية Flow يعتمد عليها."
         },
         "args": [
           {
@@ -843,11 +1734,33 @@
         "id": "defa_action_set_current",
         "title": {
           "en": "Set the charging current",
-          "no": "Sett ladestrømmen"
+          "no": "Sett ladestrømmen",
+          "nl": "De laadstroom instellen",
+          "de": "Den Ladestrom einstellen",
+          "fr": "Régler le courant de charge",
+          "it": "Imposta la corrente di carica",
+          "sv": "Ställ in laddströmmen",
+          "es": "Ajustar la corriente de carga",
+          "da": "Indstil ladestrømmen",
+          "ru": "Задать ток зарядки",
+          "pl": "Ustaw prąd ładowania",
+          "ko": "충전 전류 설정",
+          "ar": "ضبط تيار الشحن"
         },
         "titleFormatted": {
           "en": "Set the charging current to [[amps]] A",
-          "no": "Sett ladestrømmen til [[amps]] A"
+          "no": "Sett ladestrømmen til [[amps]] A",
+          "nl": "De laadstroom instellen op [[amps]] A",
+          "de": "Den Ladestrom auf [[amps]] A einstellen",
+          "fr": "Régler le courant de charge sur [[amps]] A",
+          "it": "Imposta la corrente di carica a [[amps]] A",
+          "sv": "Ställ in laddströmmen på [[amps]] A",
+          "es": "Ajustar la corriente de carga a [[amps]] A",
+          "da": "Indstil ladestrømmen til [[amps]] A",
+          "ru": "Задать ток зарядки [[amps]] А",
+          "pl": "Ustaw prąd ładowania na [[amps]] A",
+          "ko": "충전 전류를 [[amps]] A로 설정",
+          "ar": "ضبط تيار الشحن على [[amps]] أمبير"
         },
         "args": [
           {
@@ -863,11 +1776,33 @@
             "step": 1,
             "placeholder": {
               "en": "Amps",
-              "no": "Ampere"
+              "no": "Ampere",
+              "nl": "Ampère",
+              "de": "Ampere",
+              "fr": "Ampères",
+              "it": "Ampere",
+              "sv": "Ampere",
+              "es": "Amperios",
+              "da": "Ampere",
+              "ru": "Амперы",
+              "pl": "Ampery",
+              "ko": "암페어",
+              "ar": "أمبير"
             },
             "title": {
               "en": "Current",
-              "no": "Ladestrøm"
+              "no": "Ladestrøm",
+              "nl": "Stroom",
+              "de": "Strom",
+              "fr": "Courant",
+              "it": "Corrente",
+              "sv": "Ström",
+              "es": "Corriente",
+              "da": "Strøm",
+              "ru": "Ток",
+              "pl": "Prąd",
+              "ko": "전류",
+              "ar": "التيار"
             }
           }
         ]
@@ -876,15 +1811,48 @@
         "id": "defa_action_set_plug_and_charge",
         "title": {
           "en": "Turn Plug & Charge on or off",
-          "no": "Slå Plug & Charge på eller av"
+          "no": "Slå Plug & Charge på eller av",
+          "nl": "Plug & Charge in- of uitschakelen",
+          "de": "Plug & Charge ein- oder ausschalten",
+          "fr": "Activer ou désactiver Plug & Charge",
+          "it": "Attiva o disattiva Plug & Charge",
+          "sv": "Slå på eller av Plug & Charge",
+          "es": "Activar o desactivar Plug & Charge",
+          "da": "Slå Plug & Charge til eller fra",
+          "ru": "Включить или выключить Plug & Charge",
+          "pl": "Włącz lub wyłącz Plug & Charge",
+          "ko": "Plug & Charge 켜기 또는 끄기",
+          "ar": "تفعيل Plug & Charge أو تعطيله"
         },
         "titleFormatted": {
           "en": "Turn Plug & Charge [[mode]]",
-          "no": "Slå Plug & Charge [[mode]]"
+          "no": "Slå Plug & Charge [[mode]]",
+          "nl": "Plug & Charge [[mode]]zetten",
+          "de": "Plug & Charge [[mode]]schalten",
+          "fr": "Plug & Charge : [[mode]]",
+          "it": "Plug & Charge: [[mode]]",
+          "sv": "Slå [[mode]] Plug & Charge",
+          "es": "Plug & Charge: [[mode]]",
+          "da": "Slå Plug & Charge [[mode]]",
+          "ru": "Plug & Charge: [[mode]]",
+          "pl": "Plug & Charge: [[mode]]",
+          "ko": "Plug & Charge [[mode]]",
+          "ar": "Plug & Charge: [[mode]]"
         },
         "hint": {
           "en": "On: charging starts as soon as a cable is connected, with no RFID tag or app needed. Anyone who plugs in charges on your electricity. Off: charging must be authorised first.",
-          "no": "På: lading starter så snart kabelen kobles til, uten RFID-brikke eller app. Hvem som helst som plugger seg inn, lader på strømmen din. Av: lading må autoriseres først."
+          "no": "På: lading starter så snart kabelen kobles til, uten RFID-brikke eller app. Hvem som helst som plugger seg inn, lader på strømmen din. Av: lading må autoriseres først.",
+          "nl": "Aan: het laden begint zodra een kabel is aangesloten, zonder RFID-tag of app. Iedereen die aansluit laadt op jouw stroom. Uit: het laden moet eerst worden geautoriseerd.",
+          "de": "Ein: Das Laden beginnt, sobald ein Kabel angeschlossen ist, ohne RFID-Karte oder App. Jede Person, die ansteckt, lädt auf deinen Strom. Aus: Das Laden muss zuerst autorisiert werden.",
+          "fr": "Activé : la charge démarre dès qu'un câble est branché, sans badge RFID ni application. Quiconque branche charge sur votre électricité. Désactivé : la charge doit d'abord être autorisée.",
+          "it": "Attivo: la carica parte appena si collega un cavo, senza tessera RFID né app. Chiunque colleghi un cavo carica con la tua elettricità. Disattivo: la carica va prima autorizzata.",
+          "sv": "På: laddningen startar så snart en kabel ansluts, utan RFID-bricka eller app. Vem som helst som ansluter laddar på din el. Av: laddningen måste godkännas först.",
+          "es": "Activado: la carga empieza en cuanto se conecta un cable, sin etiqueta RFID ni app. Cualquiera que conecte carga con tu electricidad. Desactivado: la carga debe autorizarse primero.",
+          "da": "Til: opladningen starter, så snart et kabel tilsluttes, uden RFID-brik eller app. Enhver, der tilslutter, oplader på din strøm. Fra: opladningen skal godkendes først.",
+          "ru": "Вкл.: зарядка начинается сразу после подключения кабеля, без RFID-метки и приложения. Любой, кто подключится, заряжает за ваш счёт. Выкл.: зарядку нужно сначала авторизовать.",
+          "pl": "Wł.: ładowanie rusza, gdy tylko podłączysz kabel, bez karty RFID ani aplikacji. Każdy, kto podłączy kabel, ładuje na twój prąd. Wył.: ładowanie trzeba najpierw autoryzować.",
+          "ko": "켜기: 케이블을 꽂는 즉시 충전이 시작되며 RFID 태그나 앱이 필요 없습니다. 꽂는 사람 누구나 내 전기로 충전합니다. 끄기: 충전하려면 먼저 인증해야 합니다.",
+          "ar": "تشغيل: يبدأ الشحن بمجرد توصيل الكابل، دون بطاقة RFID أو تطبيق. وأي شخص يوصّل الكابل يشحن على حساب كهربائك. إيقاف: يجب التصريح بالشحن أولًا."
         },
         "args": [
           {
@@ -900,20 +1868,53 @@
                 "id": "on",
                 "label": {
                   "en": "on",
-                  "no": "på"
+                  "no": "på",
+                  "nl": "aan",
+                  "de": "ein",
+                  "fr": "activé",
+                  "it": "attiva",
+                  "sv": "på",
+                  "es": "activado",
+                  "da": "til",
+                  "ru": "вкл.",
+                  "pl": "wł.",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
                 }
               },
               {
                 "id": "off",
                 "label": {
                   "en": "off",
-                  "no": "av"
+                  "no": "av",
+                  "nl": "uit",
+                  "de": "aus",
+                  "fr": "désactivé",
+                  "it": "disattiva",
+                  "sv": "av",
+                  "es": "desactivado",
+                  "da": "fra",
+                  "ru": "выкл.",
+                  "pl": "wył.",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
                 }
               }
             ],
             "title": {
               "en": "State",
-              "no": "Tilstand"
+              "no": "Tilstand",
+              "nl": "Stand",
+              "de": "Zustand",
+              "fr": "État",
+              "it": "Stato",
+              "sv": "Läge",
+              "es": "Estado",
+              "da": "Tilstand",
+              "ru": "Состояние",
+              "pl": "Stan",
+              "ko": "상태",
+              "ar": "الحالة"
             }
           }
         ]
@@ -922,15 +1923,48 @@
         "id": "defa_action_set_charge_offline",
         "title": {
           "en": "Turn offline charging on or off",
-          "no": "Slå offline-lading på eller av"
+          "no": "Slå offline-lading på eller av",
+          "nl": "Offline laden in- of uitschakelen",
+          "de": "Offline-Laden ein- oder ausschalten",
+          "fr": "Activer ou désactiver la charge hors ligne",
+          "it": "Attiva o disattiva la carica offline",
+          "sv": "Slå på eller av offline-laddning",
+          "es": "Activar o desactivar la carga sin conexión",
+          "da": "Slå offline-opladning til eller fra",
+          "ru": "Включить или выключить зарядку офлайн",
+          "pl": "Włącz lub wyłącz ładowanie offline",
+          "ko": "오프라인 충전 켜기 또는 끄기",
+          "ar": "تفعيل الشحن دون اتصال أو تعطيله"
         },
         "titleFormatted": {
           "en": "Turn offline charging [[mode]]",
-          "no": "Slå offline-lading [[mode]]"
+          "no": "Slå offline-lading [[mode]]",
+          "nl": "Offline laden [[mode]]zetten",
+          "de": "Offline-Laden [[mode]]schalten",
+          "fr": "Charge hors ligne : [[mode]]",
+          "it": "Carica offline: [[mode]]",
+          "sv": "Slå [[mode]] offline-laddning",
+          "es": "Carga sin conexión: [[mode]]",
+          "da": "Slå offline-opladning [[mode]]",
+          "ru": "Зарядка офлайн: [[mode]]",
+          "pl": "Ładowanie offline: [[mode]]",
+          "ko": "오프라인 충전 [[mode]]",
+          "ar": "الشحن دون اتصال: [[mode]]"
         },
         "hint": {
           "en": "If the charger loses its internet connection it turns on Plug & Charge by itself, so charging still works while it is offline. Anyone who plugs in can then charge without authorisation until the connection is back.",
-          "no": "Mister laderen internettforbindelsen, slår den på Plug & Charge av seg selv, slik at lading fortsatt virker mens den er offline. Hvem som helst som plugger seg inn kan da lade uten autorisasjon til forbindelsen er tilbake."
+          "no": "Mister laderen internettforbindelsen, slår den på Plug & Charge av seg selv, slik at lading fortsatt virker mens den er offline. Hvem som helst som plugger seg inn kan da lade uten autorisasjon til forbindelsen er tilbake.",
+          "nl": "Als de lader zijn internetverbinding verliest, schakelt hij zelf Plug & Charge in, zodat laden ook offline werkt. Iedereen die dan aansluit, kan laden zonder autorisatie totdat de verbinding terug is.",
+          "de": "Verliert die Wallbox die Internetverbindung, aktiviert sie Plug & Charge selbst, damit das Laden auch offline funktioniert. Jede Person, die dann ansteckt, kann ohne Autorisierung laden, bis die Verbindung zurück ist.",
+          "fr": "Si la borne perd sa connexion Internet, elle active Plug & Charge d'elle-même, pour que la charge fonctionne encore hors ligne. Quiconque branche un câble peut alors charger sans autorisation jusqu'au retour de la connexion.",
+          "it": "Se la stazione perde la connessione a Internet, attiva Plug & Charge da sola, così la carica funziona anche offline. Chiunque colleghi un cavo può allora caricare senza autorizzazione finché la connessione non torna.",
+          "sv": "Om laddaren tappar internetanslutningen slår den själv på Plug & Charge, så att laddning fungerar även offline. Vem som helst som då ansluter kan ladda utan behörighet tills anslutningen är tillbaka.",
+          "es": "Si el cargador pierde la conexión a Internet, activa Plug & Charge por su cuenta, de modo que la carga siga funcionando sin conexión. Cualquiera que conecte un cable puede entonces cargar sin autorización hasta que vuelva la conexión.",
+          "da": "Hvis laderen mister internetforbindelsen, slår den selv Plug & Charge til, så opladning stadig virker offline. Enhver, der så tilslutter, kan oplade uden godkendelse, indtil forbindelsen er tilbage.",
+          "ru": "Если станция теряет интернет, она сама включает Plug & Charge, чтобы зарядка работала и офлайн. Тогда любой, кто подключится, сможет заряжать без авторизации, пока связь не вернётся.",
+          "pl": "Jeśli ładowarka straci połączenie z internetem, sama włącza Plug & Charge, aby ładowanie działało również offline. Każdy, kto wtedy podłączy kabel, może ładować bez autoryzacji, dopóki połączenie nie wróci.",
+          "ko": "충전기가 인터넷 연결을 잃으면 스스로 Plug & Charge를 켜서 오프라인에서도 충전이 되게 합니다. 그동안에는 케이블을 꽂는 누구나 연결이 복구될 때까지 인증 없이 충전할 수 있습니다.",
+          "ar": "إذا فقد الشاحن اتصاله بالإنترنت فإنه يُفعِّل Plug & Charge تلقائيًا كي يظل الشحن ممكنًا دون اتصال. عندها يستطيع أي شخص يوصّل الكابل أن يشحن دون تصريح حتى يعود الاتصال."
         },
         "args": [
           {
@@ -946,20 +1980,53 @@
                 "id": "on",
                 "label": {
                   "en": "on",
-                  "no": "på"
+                  "no": "på",
+                  "nl": "aan",
+                  "de": "ein",
+                  "fr": "activé",
+                  "it": "attiva",
+                  "sv": "på",
+                  "es": "activado",
+                  "da": "til",
+                  "ru": "вкл.",
+                  "pl": "wł.",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
                 }
               },
               {
                 "id": "off",
                 "label": {
                   "en": "off",
-                  "no": "av"
+                  "no": "av",
+                  "nl": "uit",
+                  "de": "aus",
+                  "fr": "désactivé",
+                  "it": "disattiva",
+                  "sv": "av",
+                  "es": "desactivado",
+                  "da": "fra",
+                  "ru": "выкл.",
+                  "pl": "wył.",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
                 }
               }
             ],
             "title": {
               "en": "State",
-              "no": "Tilstand"
+              "no": "Tilstand",
+              "nl": "Stand",
+              "de": "Zustand",
+              "fr": "État",
+              "it": "Stato",
+              "sv": "Läge",
+              "es": "Estado",
+              "da": "Tilstand",
+              "ru": "Состояние",
+              "pl": "Stan",
+              "ko": "상태",
+              "ar": "الحالة"
             }
           }
         ]
@@ -978,7 +2045,18 @@
       ],
       "name": {
         "en": "DEFA Power charger",
-        "no": "DEFA Power-lader"
+        "no": "DEFA Power-lader",
+        "nl": "DEFA Power-lader",
+        "de": "DEFA Power Wallbox",
+        "fr": "Borne DEFA Power",
+        "it": "Stazione DEFA Power",
+        "sv": "DEFA Power-laddare",
+        "es": "Cargador DEFA Power",
+        "da": "DEFA Power-lader",
+        "ru": "Зарядная станция DEFA Power",
+        "pl": "Ładowarka DEFA Power",
+        "ko": "DEFA Power 충전기",
+        "ar": "شاحن DEFA Power"
       },
       "class": "evcharger",
       "energy": {
@@ -1004,19 +2082,52 @@
         "evcharger_charging": {
           "title": {
             "en": "Charging",
-            "no": "Lading"
+            "no": "Lading",
+            "nl": "Laden",
+            "de": "Lädt",
+            "fr": "En charge",
+            "it": "In carica",
+            "sv": "Laddar",
+            "es": "Cargando",
+            "da": "Oplader",
+            "ru": "Зарядка",
+            "pl": "Ładowanie",
+            "ko": "충전 중",
+            "ar": "جارٍ الشحن"
           }
         },
         "meter_power": {
           "title": {
             "en": "Total energy",
-            "no": "Total energi"
+            "no": "Total energi",
+            "nl": "Totale energie",
+            "de": "Gesamtenergie",
+            "fr": "Énergie totale",
+            "it": "Energia totale",
+            "sv": "Total energi",
+            "es": "Energía total",
+            "da": "Samlet energi",
+            "ru": "Всего энергии",
+            "pl": "Energia łącznie",
+            "ko": "총 에너지",
+            "ar": "إجمالي الطاقة"
           }
         },
         "defa_session_energy": {
           "title": {
             "en": "This session",
-            "no": "Denne økten"
+            "no": "Denne økten",
+            "nl": "Deze sessie",
+            "de": "Diese Ladung",
+            "fr": "Cette session",
+            "it": "Questa sessione",
+            "sv": "Denna session",
+            "es": "Esta sesión",
+            "da": "Denne session",
+            "ru": "Текущая сессия",
+            "pl": "Ta sesja",
+            "ko": "이번 세션",
+            "ar": "هذه الجلسة"
           }
         },
         "defa_button_reset": {
@@ -1032,11 +2143,33 @@
           "type": "number",
           "label": {
             "en": "Refresh interval when idle",
-            "no": "Oppdateringsintervall når laderen er ledig"
+            "no": "Oppdateringsintervall når laderen er ledig",
+            "nl": "Verversinterval bij inactiviteit",
+            "de": "Aktualisierungsintervall im Leerlauf",
+            "fr": "Intervalle d'actualisation au repos",
+            "it": "Intervallo di aggiornamento a riposo",
+            "sv": "Uppdateringsintervall i vila",
+            "es": "Intervalo de actualización en reposo",
+            "da": "Opdateringsinterval i hvile",
+            "ru": "Интервал обновления в простое",
+            "pl": "Odstęp odświeżania w bezczynności",
+            "ko": "대기 시 갱신 주기",
+            "ar": "فترة التحديث عند الخمول"
           },
           "hint": {
             "en": "CloudCharge rate limits per token, so keep this comfortably above a few seconds.",
-            "no": "CloudCharge rate-limiter per token, så hold denne godt over noen få sekunder."
+            "no": "CloudCharge rate-limiter per token, så hold denne godt over noen få sekunder.",
+            "nl": "CloudCharge beperkt het aantal aanvragen per token, houd dit dus ruim boven een paar seconden.",
+            "de": "CloudCharge begrenzt die Anfragen pro Token, halte diesen Wert daher deutlich über ein paar Sekunden.",
+            "fr": "CloudCharge limite le nombre de requêtes par jeton : gardez cette valeur nettement au-dessus de quelques secondes.",
+            "it": "CloudCharge limita le richieste per token, quindi tieni questo valore ben sopra pochi secondi.",
+            "sv": "CloudCharge begränsar antalet anrop per token, så håll det här tryggt över några sekunder.",
+            "es": "CloudCharge limita las peticiones por token, así que mantén este valor holgadamente por encima de unos pocos segundos.",
+            "da": "CloudCharge begrænser antallet af kald pr. token, så hold denne værdi godt over nogle få sekunder.",
+            "ru": "CloudCharge ограничивает число запросов на токен, поэтому держите это значение заметно выше нескольких секунд.",
+            "pl": "CloudCharge ogranicza liczbę zapytań na token, więc trzymaj tę wartość wyraźnie powyżej kilku sekund.",
+            "ko": "CloudCharge는 토큰별로 요청 수를 제한하므로 이 값을 몇 초보다 넉넉히 크게 두세요.",
+            "ar": "يحدّ CloudCharge من عدد الطلبات لكل رمز، لذا أبقِ هذه القيمة أعلى بكثير من بضع ثوانٍ."
           },
           "value": 60,
           "min": 30,
@@ -1044,7 +2177,18 @@
           "step": 10,
           "units": {
             "en": "seconds",
-            "no": "sekunder"
+            "no": "sekunder",
+            "nl": "seconden",
+            "de": "Sekunden",
+            "fr": "secondes",
+            "it": "secondi",
+            "sv": "sekunder",
+            "es": "segundos",
+            "da": "sekunder",
+            "ru": "секунд",
+            "pl": "sekundy",
+            "ko": "초",
+            "ar": "ثانية"
           }
         },
         {
@@ -1052,11 +2196,33 @@
           "type": "number",
           "label": {
             "en": "Refresh interval while charging",
-            "no": "Oppdateringsintervall under lading"
+            "no": "Oppdateringsintervall under lading",
+            "nl": "Verversinterval tijdens het laden",
+            "de": "Aktualisierungsintervall beim Laden",
+            "fr": "Intervalle d'actualisation pendant la charge",
+            "it": "Intervallo di aggiornamento durante la carica",
+            "sv": "Uppdateringsintervall under laddning",
+            "es": "Intervalo de actualización durante la carga",
+            "da": "Opdateringsinterval under opladning",
+            "ru": "Интервал обновления во время зарядки",
+            "pl": "Odstęp odświeżania podczas ładowania",
+            "ko": "충전 중 갱신 주기",
+            "ar": "فترة التحديث أثناء الشحن"
           },
           "hint": {
             "en": "Used only while a session is running, so power readings stay current.",
-            "no": "Brukes bare mens en ladeøkt pågår, slik at effekten holdes oppdatert."
+            "no": "Brukes bare mens en ladeøkt pågår, slik at effekten holdes oppdatert.",
+            "nl": "Wordt alleen gebruikt tijdens een lopende sessie, zodat de vermogensmetingen actueel blijven.",
+            "de": "Gilt nur während einer laufenden Ladung, damit die Leistungswerte aktuell bleiben.",
+            "fr": "Utilisé uniquement pendant une session en cours, pour que les valeurs de puissance restent à jour.",
+            "it": "Usato solo durante una sessione in corso, così le letture di potenza restano aggiornate.",
+            "sv": "Används bara under en pågående session, så att effektvärdena hålls aktuella.",
+            "es": "Solo se usa mientras hay una sesión en curso, para que las lecturas de potencia estén al día.",
+            "da": "Bruges kun under en igangværende session, så effektmålingerne er aktuelle.",
+            "ru": "Применяется только во время идущей сессии, чтобы показания мощности были свежими.",
+            "pl": "Używany tylko podczas trwającej sesji, aby odczyty mocy były aktualne.",
+            "ko": "세션이 진행 중일 때만 사용되어 전력 값이 최신으로 유지됩니다.",
+            "ar": "يُستخدم فقط أثناء جلسة جارية كي تبقى قراءات القدرة محدَّثة."
           },
           "value": 10,
           "min": 5,
@@ -1064,7 +2230,18 @@
           "step": 5,
           "units": {
             "en": "seconds",
-            "no": "sekunder"
+            "no": "sekunder",
+            "nl": "seconden",
+            "de": "Sekunden",
+            "fr": "secondes",
+            "it": "secondi",
+            "sv": "sekunder",
+            "es": "segundos",
+            "da": "sekunder",
+            "ru": "секунд",
+            "pl": "sekundy",
+            "ko": "초",
+            "ar": "ثانية"
           }
         },
         {
@@ -1072,11 +2249,33 @@
           "type": "checkbox",
           "label": {
             "en": "Control the charging current locally",
-            "no": "Styr ladestrømmen lokalt"
+            "no": "Styr ladestrømmen lokalt",
+            "nl": "De laadstroom lokaal regelen",
+            "de": "Den Ladestrom lokal steuern",
+            "fr": "Piloter le courant de charge en local",
+            "it": "Controlla la corrente di carica in locale",
+            "sv": "Styr laddströmmen lokalt",
+            "es": "Controlar la corriente de carga localmente",
+            "da": "Styr ladestrømmen lokalt",
+            "ru": "Управлять током зарядки локально",
+            "pl": "Steruj prądem ładowania lokalnie",
+            "ko": "충전 전류를 로컬에서 제어",
+            "ar": "التحكّم في تيار الشحن محليًا"
           },
           "hint": {
             "en": "CloudCharge cannot set a current limit on this charger, but the charger's own configurator can. This writes to the commissioning settings on the charger itself, so use it for a few changes a day — not for continuous load balancing. Only the current is changed; every other installation parameter is read and written back unchanged.",
-            "no": "CloudCharge kan ikke sette strømgrense på denne laderen, men laderens egen konfigurator kan. Dette skriver til idriftsettelsesinnstillingene på selve laderen, så bruk det til noen få endringer om dagen — ikke til kontinuerlig lastbalansering. Kun strømmen endres; alle andre installasjonsparametere leses og skrives tilbake uendret."
+            "no": "CloudCharge kan ikke sette strømgrense på denne laderen, men laderens egen konfigurator kan. Dette skriver til idriftsettelsesinnstillingene på selve laderen, så bruk det til noen få endringer om dagen — ikke til kontinuerlig lastbalansering. Kun strømmen endres; alle andre installasjonsparametere leses og skrives tilbake uendret.",
+            "nl": "CloudCharge kan op deze lader geen stroomgrens instellen, de eigen configurator van de lader wel. Dit schrijft naar de inbedrijfstellingsinstellingen op de lader zelf, dus gebruik het voor een paar wijzigingen per dag, niet voor doorlopende lastverdeling. Alleen de stroom wordt gewijzigd; elke andere installatieparameter wordt gelezen en ongewijzigd teruggeschreven.",
+            "de": "CloudCharge kann an dieser Wallbox keine Strombegrenzung setzen, der eigene Konfigurator der Wallbox dagegen schon. Dies schreibt in die Inbetriebnahme-Einstellungen der Wallbox selbst, nutze es also für einige Änderungen pro Tag, nicht für laufendes Lastmanagement. Geändert wird nur der Strom; jeder andere Installationsparameter wird gelesen und unverändert zurückgeschrieben.",
+            "fr": "CloudCharge ne peut pas fixer de limite de courant sur cette borne, contrairement au configurateur propre à la borne. Cette option écrit dans les réglages de mise en service de la borne elle-même : utilisez-la pour quelques changements par jour, pas pour un équilibrage de charge continu. Seul le courant est modifié ; tous les autres paramètres d'installation sont lus puis réécrits à l'identique.",
+            "it": "CloudCharge non può impostare un limite di corrente su questa stazione, mentre il configuratore della stazione sì. Questa opzione scrive nelle impostazioni di messa in servizio della stazione stessa, quindi usala per qualche modifica al giorno, non per un bilanciamento del carico continuo. Viene cambiata solo la corrente; ogni altro parametro d'installazione viene letto e riscritto invariato.",
+            "sv": "CloudCharge kan inte sätta en strömgräns på den här laddaren, men laddarens egen konfigurator kan. Detta skriver till driftsättningsinställningarna i laddaren själv, så använd det för några ändringar per dag, inte för löpande lastbalansering. Bara strömmen ändras; alla andra installationsparametrar läses och skrivs tillbaka oförändrade.",
+            "es": "CloudCharge no puede fijar un límite de corriente en este cargador, pero el configurador propio del cargador sí. Esto escribe en los ajustes de puesta en marcha del propio cargador, así que úsalo para unos pocos cambios al día, no para un reparto de carga continuo. Solo se cambia la corriente; el resto de parámetros de instalación se leen y se vuelven a escribir sin cambios.",
+            "da": "CloudCharge kan ikke sætte en strømgrænse på denne lader, men laderens egen konfigurator kan. Dette skriver til idriftsættelsesindstillingerne i laderen selv, så brug det til nogle få ændringer om dagen, ikke til løbende lastbalancering. Kun strømmen ændres; alle andre installationsparametre læses og skrives tilbage uændret.",
+            "ru": "CloudCharge не может задать предел тока на этой станции, а её собственный конфигуратор может. Это пишет в пусконаладочные настройки самой станции, поэтому используйте пару изменений в день, а не постоянную балансировку нагрузки. Меняется только ток; все остальные параметры установки читаются и записываются обратно без изменений.",
+            "pl": "CloudCharge nie potrafi ustawić limitu prądu na tej ładowarce, ale jej własny konfigurator tak. To zapisuje do ustawień uruchomieniowych w samej ładowarce, więc używaj do kilku zmian dziennie, nie do ciągłego równoważenia obciążenia. Zmieniany jest tylko prąd; każdy inny parametr instalacyjny jest odczytywany i zapisywany z powrotem bez zmian.",
+            "ko": "CloudCharge는 이 충전기에 전류 제한을 설정할 수 없지만 충전기 자체 구성기는 가능합니다. 이 기능은 충전기의 시운전 설정에 직접 쓰므로, 하루에 몇 번 정도의 변경에만 쓰고 상시 부하 분산에는 쓰지 마세요. 전류만 바뀌며, 그 밖의 모든 설치 파라미터는 읽어서 그대로 다시 씁니다.",
+            "ar": "لا يستطيع CloudCharge ضبط حدّ للتيار على هذا الشاحن، لكن أداة الإعداد الخاصة بالشاحن تستطيع ذلك. يكتب هذا في إعدادات التشغيل داخل الشاحن نفسه، فاستخدمه لبضعة تغييرات في اليوم لا لموازنة حمل مستمرة. يُغيَّر التيار وحده؛ أما بقية معاملات التركيب فتُقرأ وتُعاد كتابتها دون تغيير."
           },
           "value": false
         },
@@ -1085,11 +2284,33 @@
           "type": "text",
           "label": {
             "en": "Charger IP address",
-            "no": "Laderens IP-adresse"
+            "no": "Laderens IP-adresse",
+            "nl": "IP-adres van de lader",
+            "de": "IP-Adresse der Wallbox",
+            "fr": "Adresse IP de la borne",
+            "it": "Indirizzo IP della stazione",
+            "sv": "Laddarens IP-adress",
+            "es": "Dirección IP del cargador",
+            "da": "Laderens IP-adresse",
+            "ru": "IP-адрес станции",
+            "pl": "Adres IP ładowarki",
+            "ko": "충전기 IP 주소",
+            "ar": "عنوان IP للشاحن"
           },
           "hint": {
             "en": "The address of the charger's own web interface on your network. Give it a fixed IP or a DHCP reservation so it does not move.",
-            "no": "Adressen til laderens eget webgrensesnitt på nettverket ditt. Gi den fast IP eller en DHCP-reservasjon så den ikke flytter seg."
+            "no": "Adressen til laderens eget webgrensesnitt på nettverket ditt. Gi den fast IP eller en DHCP-reservasjon så den ikke flytter seg.",
+            "nl": "Het adres van de eigen webinterface van de lader op je netwerk. Geef hem een vast IP-adres of een DHCP-reservering zodat het niet verandert.",
+            "de": "Die Adresse der eigenen Weboberfläche der Wallbox in deinem Netzwerk. Vergib eine feste IP oder eine DHCP-Reservierung, damit sie sich nicht ändert.",
+            "fr": "L'adresse de l'interface web propre à la borne sur votre réseau. Attribuez-lui une IP fixe ou une réservation DHCP pour qu'elle ne change pas.",
+            "it": "L'indirizzo dell'interfaccia web della stazione sulla tua rete. Assegnale un IP fisso o una prenotazione DHCP così non cambia.",
+            "sv": "Adressen till laddarens eget webbgränssnitt i ditt nätverk. Ge den en fast IP eller en DHCP-reservation så att den inte flyttar sig.",
+            "es": "La dirección de la interfaz web propia del cargador en tu red. Asígnale una IP fija o una reserva DHCP para que no cambie.",
+            "da": "Adressen på laderens egen webgrænseflade på dit netværk. Giv den en fast IP eller en DHCP-reservation, så den ikke flytter sig.",
+            "ru": "Адрес собственного веб-интерфейса станции в вашей сети. Задайте фиксированный IP или резервацию DHCP, чтобы он не менялся.",
+            "pl": "Adres własnego interfejsu webowego ładowarki w twojej sieci. Nadaj jej stałe IP lub rezerwację DHCP, żeby się nie zmieniał.",
+            "ko": "네트워크상에서 충전기 자체 웹 인터페이스의 주소입니다. 주소가 바뀌지 않도록 고정 IP나 DHCP 예약을 설정하세요.",
+            "ar": "عنوان واجهة الويب الخاصة بالشاحن داخل شبكتك. امنحه عنوان IP ثابتًا أو حجزًا في DHCP كي لا يتغيّر."
           },
           "value": ""
         },
@@ -1098,11 +2319,33 @@
           "type": "password",
           "label": {
             "en": "Configurator PIN",
-            "no": "PIN for konfiguratoren"
+            "no": "PIN for konfiguratoren",
+            "nl": "Pincode van de configurator",
+            "de": "PIN des Konfigurators",
+            "fr": "Code PIN du configurateur",
+            "it": "PIN del configuratore",
+            "sv": "PIN-kod för konfiguratorn",
+            "es": "PIN del configurador",
+            "da": "PIN-kode til konfiguratoren",
+            "ru": "PIN конфигуратора",
+            "pl": "PIN konfiguratora",
+            "ko": "구성기 PIN",
+            "ar": "رمز PIN لأداة الإعداد"
           },
           "hint": {
             "en": "The PIN you use to open the CLU configurator on the charger.",
-            "no": "PIN-koden du bruker for å åpne CLU-konfiguratoren på laderen."
+            "no": "PIN-koden du bruker for å åpne CLU-konfiguratoren på laderen.",
+            "nl": "De pincode waarmee je de CLU-configurator op de lader opent.",
+            "de": "Die PIN, mit der du den CLU-Konfigurator an der Wallbox öffnest.",
+            "fr": "Le code PIN que vous utilisez pour ouvrir le configurateur CLU sur la borne.",
+            "it": "Il PIN con cui apri il configuratore CLU sulla stazione.",
+            "sv": "PIN-koden du använder för att öppna CLU-konfiguratorn på laddaren.",
+            "es": "El PIN con el que abres el configurador CLU en el cargador.",
+            "da": "Den PIN-kode, du bruger til at åbne CLU-konfiguratoren på laderen.",
+            "ru": "PIN, которым вы открываете конфигуратор CLU на станции.",
+            "pl": "PIN, którym otwierasz konfigurator CLU na ładowarce.",
+            "ko": "충전기의 CLU 구성기를 열 때 사용하는 PIN입니다.",
+            "ar": "رمز PIN الذي تستخدمه لفتح أداة إعداد CLU على الشاحن."
           },
           "value": ""
         },
@@ -1111,11 +2354,33 @@
           "type": "label",
           "label": {
             "en": "Connector ID",
-            "no": "Connector-ID"
+            "no": "Connector-ID",
+            "nl": "Connector-ID",
+            "de": "Connector-ID",
+            "fr": "Identifiant du connecteur",
+            "it": "ID del connettore",
+            "sv": "Connector-ID",
+            "es": "ID del conector",
+            "da": "Connector-ID",
+            "ru": "Идентификатор коннектора",
+            "pl": "Identyfikator złącza",
+            "ko": "커넥터 ID",
+            "ar": "معرّف الموصّل"
           },
           "hint": {
             "en": "Used for status, eco mode and restart calls.",
-            "no": "Brukes til status-, eco-modus- og restart-kall."
+            "no": "Brukes til status-, eco-modus- og restart-kall.",
+            "nl": "Wordt gebruikt voor status, eco-modus en herstartopdrachten.",
+            "de": "Wird für Status, Eco-Modus und Neustart verwendet.",
+            "fr": "Utilisé pour l'état, le mode éco et les redémarrages.",
+            "it": "Usato per stato, modalità eco e riavvii.",
+            "sv": "Används för status, eco-läge och omstarter.",
+            "es": "Se usa para el estado, el modo eco y los reinicios.",
+            "da": "Bruges til status, eco-tilstand og genstarter.",
+            "ru": "Используется для состояния, эко-режима и перезапусков.",
+            "pl": "Używany do stanu, trybu eco i restartów.",
+            "ko": "상태, 에코 모드, 재시작 요청에 사용됩니다.",
+            "ar": "يُستخدم للحالة ووضع الاقتصاد وعمليات إعادة التشغيل."
           },
           "value": ""
         },
@@ -1124,11 +2389,33 @@
           "type": "label",
           "label": {
             "en": "Alias",
-            "no": "Alias"
+            "no": "Alias",
+            "nl": "Alias",
+            "de": "Alias",
+            "fr": "Alias",
+            "it": "Alias",
+            "sv": "Alias",
+            "es": "Alias",
+            "da": "Alias",
+            "ru": "Псевдоним",
+            "pl": "Alias",
+            "ko": "별칭",
+            "ar": "الاسم البديل"
           },
           "hint": {
             "en": "Used for start and stop. This is a different identifier from the connector ID.",
-            "no": "Brukes til start og stopp. Dette er en annen identifikator enn connector-ID-en."
+            "no": "Brukes til start og stopp. Dette er en annen identifikator enn connector-ID-en.",
+            "nl": "Wordt gebruikt voor starten en stoppen. Dit is een ander kenmerk dan het connector-ID.",
+            "de": "Wird für Start und Stopp verwendet. Das ist eine andere Kennung als die Connector-ID.",
+            "fr": "Utilisé pour le démarrage et l'arrêt. C'est un identifiant différent de celui du connecteur.",
+            "it": "Usato per avvio e arresto. È un identificativo diverso dall'ID del connettore.",
+            "sv": "Används för start och stopp. Detta är en annan identifierare än connector-ID.",
+            "es": "Se usa para iniciar y detener. Es un identificador distinto del ID del conector.",
+            "da": "Bruges til start og stop. Det er en anden identifikator end connector-ID.",
+            "ru": "Используется для запуска и остановки. Это другой идентификатор, не тот, что у коннектора.",
+            "pl": "Używany do uruchamiania i zatrzymywania. To inny identyfikator niż identyfikator złącza.",
+            "ko": "시작과 중지에 사용됩니다. 커넥터 ID와는 다른 식별자입니다.",
+            "ar": "يُستخدم للبدء والإيقاف. وهو معرّف مختلف عن معرّف الموصّل."
           },
           "value": ""
         },
@@ -1137,7 +2424,18 @@
           "type": "label",
           "label": {
             "en": "Serial number",
-            "no": "Serienummer"
+            "no": "Serienummer",
+            "nl": "Serienummer",
+            "de": "Seriennummer",
+            "fr": "Numéro de série",
+            "it": "Numero di serie",
+            "sv": "Serienummer",
+            "es": "Número de serie",
+            "da": "Serienummer",
+            "ru": "Серийный номер",
+            "pl": "Numer seryjny",
+            "ko": "일련번호",
+            "ar": "الرقم التسلسلي"
           },
           "value": ""
         },
@@ -1146,7 +2444,18 @@
           "type": "label",
           "label": {
             "en": "Firmware",
-            "no": "Fastvare"
+            "no": "Fastvare",
+            "nl": "Firmware",
+            "de": "Firmware",
+            "fr": "Micrologiciel",
+            "it": "Firmware",
+            "sv": "Fastprogram",
+            "es": "Firmware",
+            "da": "Firmware",
+            "ru": "Прошивка",
+            "pl": "Oprogramowanie układowe",
+            "ko": "펌웨어",
+            "ar": "البرنامج الثابت"
           },
           "value": ""
         }

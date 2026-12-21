@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Sin errores"
+  },
+  "errors": {
+    "session_expired": "El inicio de sesión de CloudCharge ya no es válido. Vuelve a iniciar sesión en los ajustes de la app y el cargador volverá por sí solo.",
+    "unreachable": "No se puede contactar con CloudCharge.",
+    "missing_alias": "Este dispositivo no tiene alias guardado, por lo que no se puede iniciar ni detener la carga. Elimínalo y vuelve a añadirlo.",
+    "local_disabled": "El control local de la corriente no está configurado. Actívalo en los ajustes del dispositivo e introduce la dirección IP y el PIN del cargador.",
+    "stop_forbidden": "CloudCharge se niega a detener. Normalmente significa que no hay ninguna sesión en curso: comprueba si el cargador aparece como disponible. Si hay un coche conectado y cargando, la sesión pudo iniciarse sin autorización porque Plug & Charge está activado, y entonces no cuenta como tuya.",
+    "current_out_of_range": "La corriente de carga debe estar entre __min__ y __max__ A en esta instalación.",
+    "current_not_integer": "La corriente de carga debe ser un número entero de amperios.",
+    "clu_incomplete_config": "No se pudo leer una configuración completa del cargador, así que no se cambió nada. Inténtalo de nuevo en un momento.",
+    "clu_config_changed": "Los ajustes de instalación del cargador han cambiado desde que se añadió el dispositivo, así que la escritura se canceló por seguridad. Elimina el dispositivo y vuelve a añadirlo si el cambio fue intencionado.",
+    "clu_ambiguous_connector": "El cargador tiene varios puntos de carga y la app no puede saber cuál corresponde a este dispositivo.",
+    "clu_bad_pin": "El cargador no aceptó el PIN. Revisa el PIN del configurador en los ajustes del dispositivo.",
+    "clu_unreachable": "No se puede contactar con el cargador en tu red local. Revisa la dirección IP en los ajustes del dispositivo.",
+    "start_forbidden": "CloudCharge se negó a iniciar la carga. Si hay un coche conectado y ya cargando, lo más probable es que la sesión la haya iniciado el propio cargador mediante Plug & Charge, por lo que CloudCharge no la cuenta como tuya ni te deja tomar el control. Si no, comprueba que el cargador esté compartido con tu cuenta y que el coche esté conectado.",
+    "eco_read_failed": "No se pudo leer de CloudCharge la configuración actual del modo eco, así que no se cambió nada. Inténtalo de nuevo en un momento.",
+    "clu_refused": "El cargador rechazó la petición. Inténtalo de nuevo en un momento y revisa el PIN del configurador si sigue ocurriendo.",
+    "clu_write_uncertain": "El cargador no respondió a tiempo, así que no está claro si el cambio se aplicó. Revisa el cargador antes de volver a intentarlo; la app no repetirá la escritura por su cuenta."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Introduce un número de móvil válido, incluido el prefijo del país.",
+      "invalid_code": "Ese código no se aceptó. Revisa los dígitos o solicita un código nuevo.",
+      "no_login_attempt": "No hay ningún código pendiente para este número. Solicita uno nuevo.",
+      "invalid_dev_token": "CloudCharge rechazó la identidad de la app.",
+      "unauthorized": "CloudCharge rechazó el inicio de sesión.",
+      "no_phone": "Empieza de nuevo e introduce primero tu número de móvil.",
+      "all_paired": "Todos los cargadores de esta cuenta ya se han añadido a Homey. Si has venido aquí para volver a iniciar sesión, ya está hecho: el cargador volverá por sí solo."
+    }
+  }
+}

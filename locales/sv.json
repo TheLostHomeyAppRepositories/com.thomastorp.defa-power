@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Inget fel"
+  },
+  "errors": {
+    "session_expired": "CloudCharge-inloggningen gäller inte längre. Logga in igen i appinställningarna, så kommer laddaren tillbaka av sig själv.",
+    "unreachable": "Kan inte nå CloudCharge.",
+    "missing_alias": "Den här enheten har inget alias sparat, så laddningen kan varken startas eller stoppas. Ta bort den och lägg till den igen.",
+    "local_disabled": "Lokal strömstyrning är inte konfigurerad. Aktivera den i enhetsinställningarna och fyll i laddarens IP-adress och PIN-kod.",
+    "stop_forbidden": "CloudCharge vägrar att stoppa. Oftast betyder det att ingen session pågår; kontrollera om laddaren visas som tillgänglig. Står en bil ansluten och laddar kan sessionen ha startat utan behörighet eftersom Plug & Charge är på, och räknas då inte som din.",
+    "current_out_of_range": "Laddströmmen måste vara mellan __min__ och __max__ A för den här installationen.",
+    "current_not_integer": "Laddströmmen måste vara ett helt antal ampere.",
+    "clu_incomplete_config": "Kunde inte läsa en fullständig konfiguration från laddaren, så inget ändrades. Försök igen om en stund.",
+    "clu_config_changed": "Installationsinställningarna i laddaren har ändrats sedan enheten lades till, så skrivningen avbröts som säkerhetsåtgärd. Ta bort enheten och lägg till den igen om ändringen var avsiktlig.",
+    "clu_ambiguous_connector": "Laddaren har flera laddpunkter och appen kan inte avgöra vilken som hör till den här enheten.",
+    "clu_bad_pin": "Laddaren accepterade inte PIN-koden. Kontrollera konfiguratorns PIN-kod i enhetsinställningarna.",
+    "clu_unreachable": "Laddaren går inte att nå i ditt lokala nätverk. Kontrollera IP-adressen i enhetsinställningarna.",
+    "start_forbidden": "CloudCharge vägrade att starta laddningen. Står en bil ansluten och laddar redan har sessionen med största sannolikhet startats av laddaren själv via Plug & Charge, och då räknas den inte som din och kan inte tas över. Kontrollera annars att laddaren är delad med ditt konto och att bilen är ansluten.",
+    "eco_read_failed": "Kunde inte läsa den aktuella eco-lägeskonfigurationen från CloudCharge, så inget ändrades. Försök igen om en stund.",
+    "clu_refused": "Laddaren avvisade begäran. Försök igen om en stund, och kontrollera konfiguratorns PIN-kod om det fortsätter.",
+    "clu_write_uncertain": "Laddaren svarade inte i tid, så det är oklart om ändringen gick igenom. Kontrollera laddaren innan du försöker igen; appen upprepar inte skrivningen av sig själv."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Ange ett giltigt mobilnummer, inklusive landskod.",
+      "invalid_code": "Koden godtogs inte. Kontrollera siffrorna eller begär en ny kod.",
+      "no_login_attempt": "Ingen kod väntar för det här numret. Begär en ny.",
+      "invalid_dev_token": "CloudCharge avvisade appens identitet.",
+      "unauthorized": "CloudCharge avvisade inloggningen.",
+      "no_phone": "Börja om och ange ditt mobilnummer först.",
+      "all_paired": "Alla laddare på det här kontot är redan tillagda i Homey. Kom du hit för att logga in igen är det klart; laddaren kommer tillbaka av sig själv."
+    }
+  }
+}

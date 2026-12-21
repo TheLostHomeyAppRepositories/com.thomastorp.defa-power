@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Brak błędu"
+  },
+  "errors": {
+    "session_expired": "Logowanie do CloudCharge straciło ważność. Zaloguj się ponownie w ustawieniach aplikacji, a ładowarka wróci sama.",
+    "unreachable": "Brak połączenia z CloudCharge.",
+    "missing_alias": "To urządzenie nie ma zapisanego aliasu, więc nie można rozpocząć ani zatrzymać ładowania. Usuń je i dodaj ponownie.",
+    "local_disabled": "Lokalne sterowanie prądem nie jest skonfigurowane. Włącz je w ustawieniach urządzenia i podaj adres IP oraz PIN ładowarki.",
+    "stop_forbidden": "CloudCharge odmawia zatrzymania. Zwykle oznacza to, że żadna sesja nie trwa; sprawdź, czy ładowarka pokazuje się jako dostępna. Jeśli samochód jest podłączony i ładuje się, sesja mogła ruszyć bez autoryzacji, bo Plug & Charge jest włączone, i wtedy nie liczy się jako twoja.",
+    "current_out_of_range": "Dla tej instalacji prąd ładowania musi mieścić się między __min__ a __max__ A.",
+    "current_not_integer": "Prąd ładowania musi być całkowitą liczbą amperów.",
+    "clu_incomplete_config": "Nie udało się odczytać pełnej konfiguracji z ładowarki, więc nic nie zmieniono. Spróbuj ponownie za chwilę.",
+    "clu_config_changed": "Ustawienia instalacyjne w ładowarce zmieniły się od czasu dodania urządzenia, więc zapis anulowano dla bezpieczeństwa. Usuń urządzenie i dodaj je ponownie, jeśli zmiana była zamierzona.",
+    "clu_ambiguous_connector": "Ładowarka ma kilka punktów ładowania i aplikacja nie potrafi ustalić, który należy do tego urządzenia.",
+    "clu_bad_pin": "Ładowarka nie przyjęła PIN-u. Sprawdź PIN konfiguratora w ustawieniach urządzenia.",
+    "clu_unreachable": "Nie można połączyć się z ładowarką w sieci lokalnej. Sprawdź adres IP w ustawieniach urządzenia.",
+    "start_forbidden": "CloudCharge odmówił rozpoczęcia ładowania. Jeśli samochód jest podłączony i już się ładuje, sesję najpewniej uruchomiła sama ładowarka przez Plug & Charge, więc CloudCharge nie liczy jej jako twojej i nie pozwoli jej przejąć. W przeciwnym razie sprawdź, czy ładowarka jest udostępniona twojemu kontu i czy samochód jest podłączony.",
+    "eco_read_failed": "Nie udało się odczytać z CloudCharge bieżącej konfiguracji trybu eco, więc nic nie zmieniono. Spróbuj ponownie za chwilę.",
+    "clu_refused": "Ładowarka odrzuciła żądanie. Spróbuj ponownie za chwilę, a jeśli to się powtarza, sprawdź PIN konfiguratora.",
+    "clu_write_uncertain": "Ładowarka nie odpowiedziała na czas, więc nie wiadomo, czy zmiana została zastosowana. Sprawdź ładowarkę, zanim spróbujesz ponownie; aplikacja sama nie powtórzy zapisu."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Wpisz prawidłowy numer komórkowy wraz z numerem kierunkowym kraju.",
+      "invalid_code": "Ten kod nie został przyjęty. Sprawdź cyfry lub poproś o nowy kod.",
+      "no_login_attempt": "Dla tego numeru nie oczekuje żaden kod. Poproś o nowy.",
+      "invalid_dev_token": "CloudCharge odrzucił tożsamość aplikacji.",
+      "unauthorized": "CloudCharge odrzucił logowanie.",
+      "no_phone": "Zacznij od nowa i najpierw wpisz swój numer komórkowy.",
+      "all_paired": "Wszystkie ładowarki z tego konta zostały już dodane do Homey. Jeśli przyszedłeś tu, aby zalogować się ponownie, to już gotowe; ładowarka wróci sama."
+    }
+  }
+}

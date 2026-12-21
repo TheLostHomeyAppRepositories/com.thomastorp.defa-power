@@ -1,4 +1,19 @@
 {
+  "1.1.13": {
+    "en": "The app now speaks every language Homey supports, not just English and Norwegian. Flow cards, device settings, the status texts and the error messages are translated throughout.",
+    "no": "Appen snakker nå alle språkene Homey støtter, ikke bare engelsk og norsk. Flow-kort, enhetsinnstillinger, statustekstene og feilmeldingene er oversatt hele veien.",
+    "nl": "De app spreekt nu elke taal die Homey ondersteunt, niet alleen Engels en Noors. Flow-kaarten, apparaatinstellingen, de statusteksten en de foutmeldingen zijn overal vertaald.",
+    "de": "Die App spricht jetzt jede Sprache, die Homey unterstützt, nicht nur Englisch und Norwegisch. Flow-Karten, Geräteeinstellungen, Statustexte und Fehlermeldungen sind durchgehend übersetzt.",
+    "fr": "L'application parle désormais toutes les langues prises en charge par Homey, et plus seulement l'anglais et le norvégien. Cartes de Flow, réglages de l'appareil, textes d'état et messages d'erreur sont traduits de bout en bout.",
+    "it": "L'app ora parla tutte le lingue supportate da Homey, non solo inglese e norvegese. Schede Flow, impostazioni del dispositivo, testi di stato e messaggi di errore sono tradotti ovunque.",
+    "sv": "Appen talar nu alla språk som Homey stöder, inte bara engelska och norska. Flow-kort, enhetsinställningar, statustexter och felmeddelanden är översatta rakt igenom.",
+    "es": "La app ahora habla todos los idiomas que admite Homey, no solo inglés y noruego. Las tarjetas de Flow, los ajustes del dispositivo, los textos de estado y los mensajes de error están traducidos por completo.",
+    "da": "Appen taler nu alle de sprog, Homey understøtter, ikke kun engelsk og norsk. Flow-kort, enhedsindstillinger, statustekster og fejlmeddelelser er oversat hele vejen igennem.",
+    "ru": "Приложение теперь говорит на всех языках, которые поддерживает Homey, а не только на английском и норвежском. Карточки Flow, настройки устройства, тексты состояний и сообщения об ошибках переведены полностью.",
+    "pl": "Aplikacja mówi teraz we wszystkich językach obsługiwanych przez Homey, nie tylko po angielsku i norwesku. Karty Flow, ustawienia urządzenia, teksty stanów i komunikaty o błędach są przetłumaczone w całości.",
+    "ko": "이제 앱이 영어와 노르웨이어뿐 아니라 Homey가 지원하는 모든 언어를 지원합니다. Flow 카드, 장치 설정, 상태 문구, 오류 메시지가 전부 번역되었습니다.",
+    "ar": "صار التطبيق يتحدث جميع اللغات التي يدعمها Homey، لا الإنجليزية والنرويجية فحسب. وتُرجمت بطاقات Flow وإعدادات الجهاز ونصوص الحالة ورسائل الخطأ بالكامل."
+  },
   "1.1.12": {
     "en": "Fixes a fault in 1.1.11 that stopped the app reading the charger at all. Every read failed, so the charger turned unavailable, and the numbers left on screen were the old ones. That could look like a charging session that was not actually running.",
     "no": "Retter en feil i 1.1.11 som gjorde at appen ikke klarte å lese laderen i det hele tatt. Hver lesing feilet, så laderen ble utilgjengelig, og tallene som sto igjen på skjermen var de gamle. Det kunne se ut som en ladeøkt som ikke var i gang."

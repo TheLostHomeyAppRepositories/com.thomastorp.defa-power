@@ -1,0 +1,3 @@
+Zie wat je DEFA-lader doet en bedien hem vanuit Homey. Live laadvermogen, energie voor de sessie en voor de hele levensduur van de lader, en de toestand van de kabel en de auto, allemaal als gewone Homey-waarden waar je Flows op kunt bouwen. Start en stop het laden, schakel de eco-modus, laad nu in plaats van te wachten op het slimme schema, en herstart de lader wanneer dat nodig is.
+
+Er is meer mogelijk als je de app met de lader op je eigen netwerk laat praten. Dan kun je ook de laadstroom vanuit een Flow instellen, zodat het laden je stroomprijs volgt of terugneemt wanneer de rest van het huis veel verbruikt, en krijg je schakelaars voor Plug & Charge en offline laden. De app meldt zich aan met je eigen DEFA-account en is niet gemaakt door DEFA.

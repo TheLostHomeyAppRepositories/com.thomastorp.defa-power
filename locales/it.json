@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Nessun errore"
+  },
+  "errors": {
+    "session_expired": "L'accesso a CloudCharge non è più valido. Accedi di nuovo nelle impostazioni dell'app e la stazione torna da sola.",
+    "unreachable": "CloudCharge non è raggiungibile.",
+    "missing_alias": "Per questo dispositivo non è memorizzato alcun alias, quindi la carica non può essere avviata né fermata. Rimuovilo e aggiungilo di nuovo.",
+    "local_disabled": "Il controllo locale della corrente non è configurato. Attivalo nelle impostazioni del dispositivo e inserisci indirizzo IP e PIN della stazione.",
+    "stop_forbidden": "CloudCharge rifiuta l'arresto. Di solito significa che non c'è alcuna sessione in corso: controlla se la stazione risulta disponibile. Se un'auto è collegata e sta caricando, la sessione potrebbe essere partita senza autorizzazione perché Plug & Charge è attivo, e in tal caso non risulta tua.",
+    "current_out_of_range": "Per questo impianto la corrente di carica deve essere tra __min__ e __max__ A.",
+    "current_not_integer": "La corrente di carica deve essere un numero intero di ampere.",
+    "clu_incomplete_config": "Non è stato possibile leggere una configurazione completa dalla stazione, quindi non è stato cambiato nulla. Riprova tra poco.",
+    "clu_config_changed": "Le impostazioni d'installazione della stazione sono cambiate da quando il dispositivo è stato aggiunto, quindi la scrittura è stata annullata per sicurezza. Rimuovi il dispositivo e aggiungilo di nuovo se la modifica era voluta.",
+    "clu_ambiguous_connector": "La stazione ha più punti di ricarica e l'app non riesce a capire quale appartenga a questo dispositivo.",
+    "clu_bad_pin": "La stazione non ha accettato il PIN. Controlla il PIN del configuratore nelle impostazioni del dispositivo.",
+    "clu_unreachable": "La stazione non è raggiungibile sulla tua rete locale. Controlla l'indirizzo IP nelle impostazioni del dispositivo.",
+    "start_forbidden": "CloudCharge ha rifiutato di avviare la carica. Se un'auto è collegata e sta già caricando, con ogni probabilità la sessione è stata avviata dalla stazione stessa tramite Plug & Charge: CloudCharge non la considera tua e non ti permette di prenderne il controllo. Altrimenti verifica che la stazione sia condivisa con il tuo account e che l'auto sia collegata.",
+    "eco_read_failed": "Non è stato possibile leggere da CloudCharge la configurazione attuale della modalità eco, quindi non è stato cambiato nulla. Riprova tra poco.",
+    "clu_refused": "La stazione ha rifiutato la richiesta. Riprova tra poco e controlla il PIN del configuratore se continua a succedere.",
+    "clu_write_uncertain": "La stazione non ha risposto in tempo, quindi non è chiaro se la modifica sia stata applicata. Controlla la stazione prima di riprovare: l'app non ripete la scrittura da sola."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Inserisci un numero di cellulare valido, prefisso internazionale incluso.",
+      "invalid_code": "Il codice non è stato accettato. Controlla le cifre oppure richiedi un nuovo codice.",
+      "no_login_attempt": "Per questo numero non c'è alcun codice in sospeso. Richiedine uno nuovo.",
+      "invalid_dev_token": "CloudCharge ha rifiutato l'identità dell'app.",
+      "unauthorized": "CloudCharge ha rifiutato l'accesso.",
+      "no_phone": "Ricomincia e inserisci prima il tuo numero di cellulare.",
+      "all_paired": "Tutte le stazioni di questo account sono già state aggiunte a Homey. Se sei qui per accedere di nuovo, è fatto: la stazione torna da sola."
+    }
+  }
+}

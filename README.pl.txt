@@ -1,0 +1,3 @@
+Zobacz, co robi twoja ładowarka DEFA, i steruj nią z Homey. Bieżąca moc ładowania, energia sesji oraz z całego okresu pracy ładowarki, a także stan kabla i samochodu, wszystko jako zwykłe wartości Homey, na których zbudujesz Flow. Uruchamiaj i zatrzymuj ładowanie, przełączaj tryb eco, ładuj teraz zamiast czekać na inteligentny harmonogram i restartuj ładowarkę, gdy tego potrzebuje.
+
+Jest więcej, jeśli pozwolisz aplikacji rozmawiać z ładowarką w twojej własnej sieci. Wtedy ustawisz też prąd ładowania z poziomu Flow, aby ładowanie podążało za ceną prądu albo zmniejszało się, gdy reszta domu pobiera dużo, a do tego dostaniesz przełączniki dla Plug & Charge i ładowania offline. Aplikacja loguje się na twoje własne konto DEFA i nie jest tworzona przez DEFA.

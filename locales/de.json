@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Kein Fehler"
+  },
+  "errors": {
+    "session_expired": "Die CloudCharge-Anmeldung ist nicht mehr gültig. Melde dich in den App-Einstellungen erneut an, dann kommt die Wallbox von selbst zurück.",
+    "unreachable": "CloudCharge ist nicht erreichbar.",
+    "missing_alias": "Für dieses Gerät ist kein Alias gespeichert, daher lässt sich das Laden nicht starten oder stoppen. Entferne es und füge es erneut hinzu.",
+    "local_disabled": "Die lokale Stromsteuerung ist nicht eingerichtet. Aktiviere sie in den Geräteeinstellungen und trage IP-Adresse und PIN der Wallbox ein.",
+    "stop_forbidden": "CloudCharge verweigert das Stoppen. Meist läuft dann gar keine Ladung; prüfe, ob die Wallbox als verfügbar angezeigt wird. Ist ein Fahrzeug angeschlossen und lädt, wurde die Ladung womöglich ohne Autorisierung gestartet, weil Plug & Charge aktiv ist, und gilt dann nicht als deine.",
+    "current_out_of_range": "Der Ladestrom muss für diese Installation zwischen __min__ und __max__ A liegen.",
+    "current_not_integer": "Der Ladestrom muss eine ganze Zahl in Ampere sein.",
+    "clu_incomplete_config": "Es konnte keine vollständige Konfiguration von der Wallbox gelesen werden, daher wurde nichts geändert. Versuche es gleich noch einmal.",
+    "clu_config_changed": "Die Installationseinstellungen der Wallbox haben sich geändert, seit das Gerät hinzugefügt wurde, deshalb wurde der Schreibvorgang vorsichtshalber abgebrochen. Entferne das Gerät und füge es erneut hinzu, wenn die Änderung beabsichtigt war.",
+    "clu_ambiguous_connector": "Die Wallbox hat mehrere Ladepunkte und die App kann nicht erkennen, welcher zu diesem Gerät gehört.",
+    "clu_bad_pin": "Die Wallbox hat die PIN nicht akzeptiert. Prüfe die Konfigurator-PIN in den Geräteeinstellungen.",
+    "clu_unreachable": "Die Wallbox ist in deinem lokalen Netzwerk nicht erreichbar. Prüfe die IP-Adresse in den Geräteeinstellungen.",
+    "start_forbidden": "CloudCharge hat den Start des Ladevorgangs abgelehnt. Ist ein Fahrzeug angeschlossen und lädt bereits, wurde die Ladung höchstwahrscheinlich von der Wallbox selbst über Plug & Charge gestartet; CloudCharge zählt sie dann nicht als deine und lässt dich sie nicht übernehmen. Prüfe sonst, ob die Wallbox mit deinem Konto geteilt ist und das Fahrzeug angeschlossen ist.",
+    "eco_read_failed": "Die aktuelle Eco-Modus-Konfiguration konnte nicht von CloudCharge gelesen werden, daher wurde nichts geändert. Versuche es gleich noch einmal.",
+    "clu_refused": "Die Wallbox hat die Anfrage abgelehnt. Versuche es gleich noch einmal und prüfe die Konfigurator-PIN, wenn es weiterhin auftritt.",
+    "clu_write_uncertain": "Die Wallbox hat nicht rechtzeitig geantwortet, daher ist unklar, ob die Änderung übernommen wurde. Prüfe die Wallbox, bevor du es erneut versuchst; die App wiederholt den Schreibvorgang nicht von selbst."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Gib eine gültige Mobilnummer samt Ländervorwahl ein.",
+      "invalid_code": "Dieser Code wurde nicht akzeptiert. Prüfe die Ziffern oder fordere einen neuen Code an.",
+      "no_login_attempt": "Für diese Nummer steht kein Code aus. Fordere einen neuen an.",
+      "invalid_dev_token": "CloudCharge hat die Identität der App abgelehnt.",
+      "unauthorized": "CloudCharge hat die Anmeldung abgelehnt.",
+      "no_phone": "Fang von vorn an und gib zuerst deine Mobilnummer ein.",
+      "all_paired": "Alle Wallboxen dieses Kontos wurden bereits zu Homey hinzugefügt. Wolltest du dich hier erneut anmelden, ist das erledigt: Die Wallbox kommt von selbst zurück."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": {
+    "no_error": "Aucune erreur"
+  },
+  "errors": {
+    "session_expired": "La connexion CloudCharge n'est plus valide. Reconnectez-vous dans les réglages de l'application et la borne revient d'elle-même.",
+    "unreachable": "CloudCharge est injoignable.",
+    "missing_alias": "Aucun alias n'est enregistré pour cet appareil : impossible de démarrer ou d'arrêter la charge. Supprimez-le puis ajoutez-le de nouveau.",
+    "local_disabled": "Le pilotage local du courant n'est pas configuré. Activez-le dans les réglages de l'appareil et renseignez l'adresse IP et le code PIN de la borne.",
+    "stop_forbidden": "CloudCharge refuse l'arrêt. En général, aucune session n'est en cours : vérifiez si la borne apparaît comme disponible. Si une voiture est branchée et charge, la session a pu démarrer sans autorisation parce que Plug & Charge est activé, auquel cas elle n'est pas comptée comme la vôtre.",
+    "current_out_of_range": "Le courant de charge doit être compris entre __min__ et __max__ A pour cette installation.",
+    "current_not_integer": "Le courant de charge doit être un nombre entier d'ampères.",
+    "clu_incomplete_config": "Impossible de lire une configuration complète depuis la borne : rien n'a été modifié. Réessayez dans un instant.",
+    "clu_config_changed": "Les réglages d'installation de la borne ont changé depuis l'ajout de l'appareil : l'écriture a été annulée par précaution. Supprimez l'appareil et ajoutez-le de nouveau si le changement était voulu.",
+    "clu_ambiguous_connector": "La borne comporte plusieurs points de charge et l'application ne peut pas déterminer lequel correspond à cet appareil.",
+    "clu_bad_pin": "La borne n'a pas accepté le code PIN. Vérifiez le code PIN du configurateur dans les réglages de l'appareil.",
+    "clu_unreachable": "La borne est injoignable sur votre réseau local. Vérifiez l'adresse IP dans les réglages de l'appareil.",
+    "start_forbidden": "CloudCharge a refusé de démarrer la charge. Si une voiture est branchée et charge déjà, la session a très probablement été lancée par la borne elle-même via Plug & Charge : CloudCharge ne la compte pas comme la vôtre et ne vous laisse pas la reprendre. Sinon, vérifiez que la borne est partagée avec votre compte et que la voiture est branchée.",
+    "eco_read_failed": "Impossible de lire la configuration actuelle du mode éco depuis CloudCharge : rien n'a été modifié. Réessayez dans un instant.",
+    "clu_refused": "La borne a refusé la demande. Réessayez dans un instant et vérifiez le code PIN du configurateur si cela persiste.",
+    "clu_write_uncertain": "La borne n'a pas répondu à temps : impossible de savoir si la modification a été appliquée. Vérifiez la borne avant de réessayer ; l'application ne répétera pas l'écriture d'elle-même."
+  },
+  "pair": {
+    "errors": {
+      "invalid_phone": "Saisissez un numéro de mobile valide, indicatif pays compris.",
+      "invalid_code": "Ce code n'a pas été accepté. Vérifiez les chiffres ou demandez un nouveau code.",
+      "no_login_attempt": "Aucun code n'est en attente pour ce numéro. Demandez-en un nouveau.",
+      "invalid_dev_token": "CloudCharge a rejeté l'identité de l'application.",
+      "unauthorized": "CloudCharge a rejeté la connexion.",
+      "no_phone": "Recommencez et saisissez d'abord votre numéro de mobile.",
+      "all_paired": "Toutes les bornes de ce compte sont déjà ajoutées à Homey. Si vous êtes venu ici pour vous reconnecter, c'est fait : la borne revient d'elle-même."
+    }
+  }
+}
