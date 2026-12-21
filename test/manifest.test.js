@@ -125,7 +125,7 @@ test('the locale files have the same keys in both languages', () => {
 
 test('donations are declared the way Homey expects, and nothing is paywalled', () => {
   assert.strictEqual(app.contributing.donate.paypal.username, 'torpthomas');
-  assert.strictEqual(app.contributing.donate.githubSponsors.username, 'torp93');
+  assert.strictEqual(app.contributing.donate.githubSponsors.username, 'thotorp');
   // Homey godtar bare disse fire leverandørene.
   for (const provider of Object.keys(app.contributing.donate)) {
     assert.ok(['paypal', 'githubSponsors', 'bunq', 'patreon'].includes(provider), provider);

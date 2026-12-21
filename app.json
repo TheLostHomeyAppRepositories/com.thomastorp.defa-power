@@ -360,10 +360,10 @@
   "author": {
     "name": "Thomas Torp"
   },
-  "source": "https://github.com/torp93/homey-defa-power",
-  "support": "https://github.com/torp93/homey-defa-power/issues",
+  "source": "https://github.com/thotorp/homey-defa-power",
+  "support": "https://github.com/thotorp/homey-defa-power/issues",
   "bugs": {
-    "url": "https://github.com/torp93/homey-defa-power/issues"
+    "url": "https://github.com/thotorp/homey-defa-power/issues"
   },
   "contributing": {
     "donate": {
@@ -371,7 +371,7 @@
         "username": "torpthomas"
       },
       "githubSponsors": {
-        "username": "torp93"
+        "username": "thotorp"
       }
     }
   },
