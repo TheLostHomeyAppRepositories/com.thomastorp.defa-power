@@ -1267,12 +1267,12 @@
         "title": {
           "en": "A car !{{is|isn't}} plugged in",
           "no": "En bil !{{er|er ikke}} tilkoblet",
-          "nl": "Er is !{{wel|geen}} auto aangesloten",
+          "nl": "Er is !{{wel een|geen}} auto aangesloten",
           "de": "Ein Fahrzeug ist !{{|nicht}} angeschlossen",
           "fr": "Une voiture !{{est|n'est pas}} branchée",
           "it": "Un'auto !{{è|non è}} collegata",
           "sv": "En bil är !{{|inte}} ansluten",
-          "es": "Hay un coche conectado: !{{sí|no}}",
+          "es": "Un coche !{{está|no está}} conectado",
           "da": "En bil er !{{|ikke}} tilsluttet",
           "ru": "Автомобиль !{{подключён|не подключён}}",
           "pl": "Samochód !{{jest|nie jest}} podłączony",
@@ -1365,17 +1365,17 @@
       {
         "id": "defa_condition_error",
         "title": {
-          "en": "The charger !{{has|hasn't}} an error",
-          "no": "Laderen !{{har|har ikke}} en feil",
-          "nl": "De lader heeft !{{wel|geen}} fout",
+          "en": "The charger !{{has an error|doesn't have an error}}",
+          "no": "Laderen !{{har en feil|har ingen feil}}",
+          "nl": "De lader heeft !{{wel een|geen}} fout",
           "de": "Die Wallbox hat !{{einen|keinen}} Fehler",
-          "fr": "La borne !{{a|n'a pas}} une erreur",
-          "it": "La stazione !{{ha|non ha}} un errore",
+          "fr": "La borne !{{a une erreur|n'a pas d'erreur}}",
+          "it": "La stazione !{{ha un errore|non ha errori}}",
           "sv": "Laddaren har !{{ett|inget}} fel",
-          "es": "El cargador !{{tiene|no tiene}} un error",
+          "es": "El cargador !{{tiene un error|no tiene ningún error}}",
           "da": "Laderen har !{{en|ingen}} fejl",
           "ru": "У станции !{{есть ошибка|нет ошибки}}",
-          "pl": "Ładowarka !{{ma|nie ma}} błąd",
+          "pl": "Ładowarka !{{ma błąd|nie ma błędu}}",
           "ko": "충전기에 오류가 !{{있음|없음}}",
           "ar": "الشاحن !{{به|ليس به}} خطأ"
         },
@@ -1463,15 +1463,15 @@
           "no": "Slå eco-modus [[mode]]",
           "nl": "Eco-modus [[mode]]zetten",
           "de": "Eco-Modus [[mode]]schalten",
-          "fr": "Mode éco : [[mode]]",
-          "it": "Modalità eco: [[mode]]",
+          "fr": "[[mode]] le mode éco",
+          "it": "[[mode]] la modalità eco",
           "sv": "Slå [[mode]] eco-läget",
-          "es": "Modo eco: [[mode]]",
+          "es": "[[mode]] el modo eco",
           "da": "Slå eco-tilstand [[mode]]",
-          "ru": "Эко-режим: [[mode]]",
-          "pl": "Tryb eco: [[mode]]",
+          "ru": "[[mode]] эко-режим",
+          "pl": "[[mode]] tryb eco",
           "ko": "에코 모드 [[mode]]",
-          "ar": "وضع الاقتصاد: [[mode]]"
+          "ar": "[[mode]] وضع الاقتصاد"
         },
         "args": [
           {
@@ -1490,15 +1490,15 @@
                   "no": "på",
                   "nl": "aan",
                   "de": "ein",
-                  "fr": "activé",
-                  "it": "attiva",
+                  "fr": "Activer",
+                  "it": "Attiva",
                   "sv": "på",
-                  "es": "activado",
+                  "es": "Activar",
                   "da": "til",
-                  "ru": "вкл.",
-                  "pl": "wł.",
+                  "ru": "Включить",
+                  "pl": "Włącz",
                   "ko": "켜기",
-                  "ar": "تشغيل"
+                  "ar": "تفعيل"
                 }
               },
               {
@@ -1508,15 +1508,15 @@
                   "no": "av",
                   "nl": "uit",
                   "de": "aus",
-                  "fr": "désactivé",
-                  "it": "disattiva",
+                  "fr": "Désactiver",
+                  "it": "Disattiva",
                   "sv": "av",
-                  "es": "desactivado",
+                  "es": "Desactivar",
                   "da": "fra",
-                  "ru": "выкл.",
-                  "pl": "wył.",
+                  "ru": "Выключить",
+                  "pl": "Wyłącz",
                   "ko": "끄기",
-                  "ar": "إيقاف"
+                  "ar": "تعطيل"
                 }
               }
             ],
@@ -1599,16 +1599,16 @@
           "en": "Restart the charger with a [[type]] reset",
           "no": "Start laderen på nytt med [[type]] omstart",
           "nl": "De lader herstarten met een [[type]] reset",
-          "de": "Die Wallbox mit einem [[type]]en Neustart neu starten",
+          "de": "Die Wallbox [[type]] neu starten",
           "fr": "Redémarrer la borne avec une réinitialisation [[type]]",
-          "it": "Riavvia la stazione con un riavvio [[type]]",
-          "sv": "Starta om laddaren med en [[type]] omstart",
-          "es": "Reiniciar el cargador con un reinicio [[type]]",
-          "da": "Genstart laderen med en [[type]] genstart",
-          "ru": "Перезапустить станцию: [[type]] перезапуск",
-          "pl": "Uruchom ponownie ładowarkę: restart [[type]]",
-          "ko": "[[type]] 재시작으로 충전기 재시작",
-          "ar": "إعادة تشغيل الشاحن بإعادة تعيين [[type]]"
+          "it": "Riavvia la stazione in modalità [[type]]",
+          "sv": "Utför en [[type]] omstart av laddaren",
+          "es": "Realizar un reinicio [[type]] del cargador",
+          "da": "Udfør en [[type]] genstart af laderen",
+          "ru": "[[type]] перезапуск станции",
+          "pl": "Wykonaj [[type]] restart ładowarki",
+          "ko": "충전기를 [[type]] 방식으로 재시작",
+          "ar": "إعادة تشغيل الشاحن بطريقة [[type]]"
         },
         "hint": {
           "en": "A soft reset restarts the charger's software and ends an ongoing charging session cleanly first. A hard reset reboots the charger as if the power had been cut, without ending the session cleanly. Use soft unless the charger has stopped responding.",
@@ -1640,14 +1640,14 @@
                 "label": {
                   "en": "soft",
                   "no": "myk",
-                  "nl": "zacht",
+                  "nl": "zachte",
                   "de": "weich",
                   "fr": "logicielle",
                   "it": "software",
                   "sv": "mjuk",
                   "es": "suave",
                   "da": "blød",
-                  "ru": "программный",
+                  "ru": "Программный",
                   "pl": "miękki",
                   "ko": "소프트",
                   "ar": "ناعمة"
@@ -1658,14 +1658,14 @@
                 "label": {
                   "en": "hard",
                   "no": "hard",
-                  "nl": "hard",
+                  "nl": "harde",
                   "de": "hart",
                   "fr": "matérielle",
                   "it": "hardware",
                   "sv": "hård",
                   "es": "duro",
                   "da": "hård",
-                  "ru": "аппаратный",
+                  "ru": "Аппаратный",
                   "pl": "twardy",
                   "ko": "하드",
                   "ar": "قاسية"
@@ -1829,15 +1829,15 @@
           "no": "Slå Plug & Charge [[mode]]",
           "nl": "Plug & Charge [[mode]]zetten",
           "de": "Plug & Charge [[mode]]schalten",
-          "fr": "Plug & Charge : [[mode]]",
-          "it": "Plug & Charge: [[mode]]",
+          "fr": "[[mode]] Plug & Charge",
+          "it": "[[mode]] Plug & Charge",
           "sv": "Slå [[mode]] Plug & Charge",
-          "es": "Plug & Charge: [[mode]]",
+          "es": "[[mode]] Plug & Charge",
           "da": "Slå Plug & Charge [[mode]]",
-          "ru": "Plug & Charge: [[mode]]",
-          "pl": "Plug & Charge: [[mode]]",
+          "ru": "[[mode]] Plug & Charge",
+          "pl": "[[mode]] Plug & Charge",
           "ko": "Plug & Charge [[mode]]",
-          "ar": "Plug & Charge: [[mode]]"
+          "ar": "[[mode]] Plug & Charge"
         },
         "hint": {
           "en": "On: charging starts as soon as a cable is connected, with no RFID tag or app needed. Anyone who plugs in charges on your electricity. Off: charging must be authorised first.",
@@ -1871,15 +1871,15 @@
                   "no": "på",
                   "nl": "aan",
                   "de": "ein",
-                  "fr": "activé",
-                  "it": "attiva",
+                  "fr": "Activer",
+                  "it": "Attiva",
                   "sv": "på",
-                  "es": "activado",
+                  "es": "Activar",
                   "da": "til",
-                  "ru": "вкл.",
-                  "pl": "wł.",
+                  "ru": "Включить",
+                  "pl": "Włącz",
                   "ko": "켜기",
-                  "ar": "تشغيل"
+                  "ar": "تفعيل"
                 }
               },
               {
@@ -1889,15 +1889,15 @@
                   "no": "av",
                   "nl": "uit",
                   "de": "aus",
-                  "fr": "désactivé",
-                  "it": "disattiva",
+                  "fr": "Désactiver",
+                  "it": "Disattiva",
                   "sv": "av",
-                  "es": "desactivado",
+                  "es": "Desactivar",
                   "da": "fra",
-                  "ru": "выкл.",
-                  "pl": "wył.",
+                  "ru": "Выключить",
+                  "pl": "Wyłącz",
                   "ko": "끄기",
-                  "ar": "إيقاف"
+                  "ar": "تعطيل"
                 }
               }
             ],
@@ -1941,15 +1941,15 @@
           "no": "Slå offline-lading [[mode]]",
           "nl": "Offline laden [[mode]]zetten",
           "de": "Offline-Laden [[mode]]schalten",
-          "fr": "Charge hors ligne : [[mode]]",
-          "it": "Carica offline: [[mode]]",
+          "fr": "[[mode]] la charge hors ligne",
+          "it": "[[mode]] la carica offline",
           "sv": "Slå [[mode]] offline-laddning",
-          "es": "Carga sin conexión: [[mode]]",
+          "es": "[[mode]] la carga sin conexión",
           "da": "Slå offline-opladning [[mode]]",
-          "ru": "Зарядка офлайн: [[mode]]",
-          "pl": "Ładowanie offline: [[mode]]",
+          "ru": "[[mode]] зарядку офлайн",
+          "pl": "[[mode]] ładowanie offline",
           "ko": "오프라인 충전 [[mode]]",
-          "ar": "الشحن دون اتصال: [[mode]]"
+          "ar": "[[mode]] الشحن دون اتصال"
         },
         "hint": {
           "en": "If the charger loses its internet connection it turns on Plug & Charge by itself, so charging still works while it is offline. Anyone who plugs in can then charge without authorisation until the connection is back.",
@@ -1983,15 +1983,15 @@
                   "no": "på",
                   "nl": "aan",
                   "de": "ein",
-                  "fr": "activé",
-                  "it": "attiva",
+                  "fr": "Activer",
+                  "it": "Attiva",
                   "sv": "på",
-                  "es": "activado",
+                  "es": "Activar",
                   "da": "til",
-                  "ru": "вкл.",
-                  "pl": "wł.",
+                  "ru": "Включить",
+                  "pl": "Włącz",
                   "ko": "켜기",
-                  "ar": "تشغيل"
+                  "ar": "تفعيل"
                 }
               },
               {
@@ -2001,15 +2001,15 @@
                   "no": "av",
                   "nl": "uit",
                   "de": "aus",
-                  "fr": "désactivé",
-                  "it": "disattiva",
+                  "fr": "Désactiver",
+                  "it": "Disattiva",
                   "sv": "av",
-                  "es": "desactivado",
+                  "es": "Desactivar",
                   "da": "fra",
-                  "ru": "выкл.",
-                  "pl": "wył.",
+                  "ru": "Выключить",
+                  "pl": "Wyłącz",
                   "ko": "끄기",
-                  "ar": "إيقاف"
+                  "ar": "تعطيل"
                 }
               }
             ],
