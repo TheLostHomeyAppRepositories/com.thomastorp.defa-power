@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.defa-power",
-  "version": "1.1.13",
+  "version": "1.1.14",
   "compatibility": ">=12.4.5",
   "sdk": 3,
   "platforms": [
