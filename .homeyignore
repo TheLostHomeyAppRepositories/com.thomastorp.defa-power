@@ -1,0 +1,4 @@
+# Development-only material, no reason to ship it to a Homey.
+test/
+docs/
+README.md

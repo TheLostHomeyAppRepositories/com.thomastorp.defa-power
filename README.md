@@ -11,13 +11,12 @@ CloudCharge service.
 
 ## Install
 
-Test version in the Homey App Store:
-<https://homey.app/en-no/app/com.thomastorp.defa-power/DEFA-Power/test/>
+In the Homey App Store: <https://homey.app/a/com.thomastorp.defa-power/>
 
 ## Screenshots
 
 <p>
-  <a href="docs/screenshots/device.jpg"><img src="docs/screenshots/device.jpg" alt="Device view" width="250"></a>
+  <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="Charger status" width="250"></a>
 </p>
 
 The device with no car connected. Charging current, Plug & Charge and offline
