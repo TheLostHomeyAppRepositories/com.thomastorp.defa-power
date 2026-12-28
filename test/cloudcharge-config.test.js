@@ -25,8 +25,8 @@ const VALID_USER_ID = '00000000-0000-4000-8000-000000000000';
 const VALID_TOKEN = 'exampletoken0123456789xyz';
 
 test('the default devToken is the DEFA Power app', () => {
-  // Bare denne får SMS-koden faktisk levert. CloudCharge-tokenet oppretter en
-  // gyldig loginAttempt, men meldingen kommer aldri fram.
+  // Only this one actually gets the SMS code delivered. The CloudCharge token
+  // creates a valid loginAttempt, but the message never arrives.
   assert.strictEqual(DEFAULT_DEV_TOKEN, DEV_TOKENS.defa_power);
 });
 
@@ -42,7 +42,7 @@ test('normalizePhoneNumber adds the country code to Norwegian mobile numbers', (
 });
 
 test('normalizePhoneNumber leaves other lengths alone', () => {
-  // Et svensk nummer skal ikke få 47 foran seg.
+  // A Swedish number must not get 47 in front.
   assert.strictEqual(normalizePhoneNumber('46701234567'), '46701234567');
   assert.strictEqual(normalizePhoneNumber('22334455'), '22334455');
 });
@@ -55,8 +55,8 @@ test('isValidPhoneNumber rejects obvious nonsense', () => {
 });
 
 test('normalizeSmsCode ignores the Android SMS Retriever hash', () => {
-  // SMS-en er «123456 er bekreftelseskoden din for å logge på DEFA Power.
-  // AbCdEfGhIjK» — limer brukeren inn alt, skal vi fortsatt finne koden.
+  // The SMS is "123456 er bekreftelseskoden din for å logge på DEFA Power.
+  // AbCdEfGhIjK" (Norwegian): if the user pastes all of it, we should still find the code.
   assert.strictEqual(normalizeSmsCode('123456'), '123456');
   assert.strictEqual(normalizeSmsCode(' 123456 '), '123456');
   assert.ok(isValidSmsCode('123456'));
@@ -92,7 +92,7 @@ test('resolveSession reads a stored session', () => {
 });
 
 test('resolveSession ignores a half-written session', () => {
-  // Uten begge deler er headerne ubrukelige, så vi later som ingenting finnes.
+  // Without both parts the headers are useless, so we act as if nothing exists.
   const session = resolveSession(settingsFrom({ [SETTING_USER_ID]: VALID_USER_ID }));
   assert.strictEqual(session.source, 'none');
   assert.strictEqual(session.token, null);

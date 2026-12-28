@@ -22,7 +22,7 @@ const STATUS = [
   { id: 'company', value: 'Eksempel AS' },
 ];
 
-// Etterligner CLU-en: ruter på sti og logger alt som blir sendt.
+// Imitates the CLU: routes on path and logs everything that is sent.
 function stubClu(overrides = {}) {
   const calls = [];
 
@@ -61,7 +61,7 @@ test('authenticate posts the pin and keeps the session cookie', async () => {
   assert.deepStrictEqual(JSON.parse(calls[0].body), { password: '123456' });
   assert.strictEqual(user.name, 'Ola Nordmann');
 
-  // Bare navn=verdi skal gjenbrukes, ikke Path/HttpOnly.
+  // Only name=value should be reused, not Path/HttpOnly.
   await client.setChargeCurrent(16);
   assert.strictEqual(find(calls, 'POST', '/set-homeCLU').headers.Cookie, 'session=abc123');
 });
@@ -90,7 +90,7 @@ test('setChargeCurrent reads first and writes the whole config back', async () =
   const result = await client.setChargeCurrent(10);
 
   assert.deepStrictEqual(result, { changed: true, amps: 10 });
-  assert.ok(find(calls, 'GET', '/get-homeCLU'), 'må lese før den skriver');
+  assert.ok(find(calls, 'GET', '/get-homeCLU'), 'must read before it writes');
 
   const written = JSON.parse(find(calls, 'POST', '/set-homeCLU').body);
   assert.strictEqual(written.settings.maxTotalChargeCurrent, 10);
@@ -112,8 +112,8 @@ test('setChargeCurrent carries the installer identity from the charger', async (
 });
 
 test('setChargeCurrent skips the write when nothing would change', async () => {
-  // Dette er et idriftsettelsesendepunkt, ikke en runtime-knapp. Unødvendige
-  // skrivinger slites på flash og kan avbryte en pågående lading.
+  // This is a commissioning endpoint, not a runtime button. Needless writes
+  // wear the flash and can interrupt an ongoing charge.
   const { client, calls } = stubClu();
   const result = await client.setChargeCurrent(32);
 
@@ -158,11 +158,11 @@ test('changing the pin drops the cached cookie', async () => {
   await client.setChargeCurrent(16);
 
   const auths = calls.filter((call) => call.path === '/auth-user');
-  assert.strictEqual(auths.length, 2, 'må logge inn på nytt etter ny PIN');
+  assert.strictEqual(auths.length, 2, 'must log in again after a new PIN');
   assert.deepStrictEqual(JSON.parse(auths[1].body), { password: '999999' });
 });
 
 test('no host configured fails before any request', async () => {
-  const client = new CluClient({ pin: '123456', request: async () => { throw new Error('skulle ikke kalles'); } });
+  const client = new CluClient({ pin: '123456', request: async () => { throw new Error('should not be called'); } });
   await assert.rejects(() => client.getConfig(), (error) => error.code === 'no_host');
 });

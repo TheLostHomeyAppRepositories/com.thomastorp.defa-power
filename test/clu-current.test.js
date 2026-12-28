@@ -15,7 +15,7 @@ const {
   assertMatchesExpected,
 } = require('../lib/clu-current');
 
-// Faktisk svar fra /get-homeCLU på laderen, 2026-08-09.
+// Actual response from /get-homeCLU on the charger, 2026-08-09.
 const CONFIG = {
   connectors: [
     {
@@ -46,10 +46,10 @@ test('parseFuseSize reads the number out of the label', () => {
 });
 
 test('resolveCurrentLimits is capped by the connector, not just the fuse', () => {
-  // Hovedsikringen er 63 A, men ladepunktet tåler 32 A. Å tilby 63 A i Homey
-  // ville vært en løgn — det gir ingen effekt.
+  // The main fuse is 63 A, but the charge point takes 32 A. Offering 63 A in
+  // Homey would be a lie: it has no effect.
   const limits = resolveCurrentLimits(CONFIG, 32);
-  // Gulvet er 6, ikke 7: under totalfeltets minimum styres connector-feltet.
+  // The floor is 6, not 7: below the total field's minimum the connector field is used.
   assert.strictEqual(limits.min, CONNECTOR_MIN_AMPS);
   assert.strictEqual(limits.max, 32);
   assert.strictEqual(limits.fuse, 63);
@@ -83,9 +83,9 @@ test('isUsableConfig demands the installation parameters', () => {
 });
 
 test('applyCurrent changes only the charging current', () => {
-  // Installasjonsparameterne skal aldri røres. Fra og med 6 A-støtten skrives
-  // connectors[].maxCurrent også — men KUN det feltet; resten av
-  // connector-blokka må stå nøyaktig som den var.
+  // The installation parameters must never be touched. As of the 6 A support,
+  // connectors[].maxCurrent is written too, but ONLY that field; the rest of
+  // the connector block must stay exactly as it was.
   const next = applyCurrent(CONFIG, 10);
 
   assert.strictEqual(next.maxTotalChargeCurrent, 10);
@@ -98,34 +98,34 @@ test('applyCurrent changes only the charging current', () => {
   next.connectors.forEach((connector, i) => {
     const { maxCurrent, ...resten } = connector;
     const { maxCurrent: _, ...forventet } = CONFIG.connectors[i];
-    assert.deepStrictEqual(resten, forventet, 'kun maxCurrent skal endres');
+    assert.deepStrictEqual(resten, forventet, 'only maxCurrent should change');
   });
 });
 
 test('6 A is reached through the connector field, not the total', () => {
-  // Totalfeltet nekter under 7 A. Connector-feltet gar til 6, og effektiv
-  // strom er den laveste av de to — det er hele veien under 7.
+  // The total field refuses below 7 A. The connector field goes to 6, and the
+  // effective current is the lower of the two: that is the whole way below 7.
   const next = applyCurrent(CONFIG, 6, 32);
 
   assert.strictEqual(next.maxTotalChargeCurrent, CONFIG.maxTotalChargeCurrent,
-    'totalfeltet skal sta urort under 7 A');
+    'the total field should stay untouched below 7 A');
   assert.strictEqual(next.connectors[0].maxCurrent, 6);
-  assert.strictEqual(currentFromConfig(next), 6, 'effektiv strom');
+  assert.strictEqual(currentFromConfig(next), 6, 'effective current');
 });
 
 test('going back above 7 A restores the connector ceiling', () => {
-  // Uten dette ville en tidligere 6 A-skriving holdt strommen nede for alltid.
+  // Without this an earlier 6 A write would have kept the current down forever.
   const etter6 = applyCurrent(CONFIG, 6, 32);
   const tilbake = applyCurrent(etter6, 16, 32);
 
   assert.strictEqual(tilbake.maxTotalChargeCurrent, 16);
-  assert.strictEqual(tilbake.connectors[0].maxCurrent, 32, 'taket gjenopprettes');
+  assert.strictEqual(tilbake.connectors[0].maxCurrent, 32, 'the ceiling is restored');
   assert.strictEqual(currentFromConfig(tilbake), 16);
 });
 
 test('the connector field is never raised above the installer ceiling', () => {
-  // Star den pa 16 fordi kabelen taler 16, skal ingen flow kunne gjore den
-  // til 32. Dette er den viktigste vakten i hele 6 A-stotten.
+  // If it is at 16 because the cable takes 16, no Flow must be able to make it
+  // 32. This is the most important guard in the whole 6 A support.
   const kabel = { ...CONFIG, connectors: [{ ...CONFIG.connectors[0], maxCurrent: 16 }] };
 
   assert.throws(() => applyCurrent(kabel, 32, 16), (e) => e.code === 'out_of_range');
@@ -133,8 +133,8 @@ test('the connector field is never raised above the installer ceiling', () => {
   const satt = applyCurrent(kabel, 16, 16);
   assert.strictEqual(satt.connectors[0].maxCurrent, 16);
 
-  // Og selv om taket leses fra en konfigurasjon som alt er senket til 6,
-  // skal det lagrede taket vinne — ikke den senkede verdien.
+  // And even if the ceiling is read from a configuration already lowered to 6,
+  // the stored ceiling must win, not the lowered value.
   const senket = { ...CONFIG, connectors: [{ ...CONFIG.connectors[0], maxCurrent: 6 }] };
   assert.strictEqual(applyCurrent(senket, 16, 16).connectors[0].maxCurrent, 16);
 });
@@ -144,8 +144,8 @@ test('applyCurrent sends a number, matching the configurator', () => {
 });
 
 test('applyCurrent refuses to write an incomplete config', () => {
-  // Dette er vakten som hindrer at en halvlest konfigurasjon skriver bort
-  // nettype eller sikringsstørrelse.
+  // This is the guard that stops a half-read configuration from overwriting the
+  // net type or fuse size.
   assert.throws(
     () => applyCurrent({ maxTotalChargeCurrent: '32' }, 10),
     (error) => error instanceof CluConfigError && error.code === 'incomplete_config',
@@ -188,8 +188,9 @@ test('assertMatchesExpected is a no-op without a baseline', () => {
 });
 
 test('6 A is refused when the ceiling is unknown', () => {
-  // Uten et lagret tak ville 6 A vaert en enveisdor: neste avlesning hadde
-  // lest 6 som det nye taket. Da nekter vi heller, og gulvet er 7 som for.
+  // Without a stored ceiling 6 A would be a one-way door: the next reading would
+  // have seen 6 as the new ceiling. So we refuse instead, and the floor is 7 as
+  // before.
   assert.strictEqual(resolveCurrentLimits(CONFIG).min, TOTAL_MIN_AMPS);
   assert.throws(() => applyCurrent(CONFIG, 6), (e) => e.code === 'out_of_range');
 });

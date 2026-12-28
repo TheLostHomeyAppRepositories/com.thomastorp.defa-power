@@ -48,7 +48,7 @@ test('a single charge point needs no address to be identified', () => {
 });
 
 test('several charge points without an address is refused, not guessed', () => {
-  // Å gjette feil ladepunkt ville slått av autorisasjon på naboens uttak.
+  // Guessing the wrong charge point would turn off authorisation on the neighbour's outlet.
   assert.throws(
     () => resolveConnectorIndex(TWO_CONNECTORS, null),
     (error) => error.code === 'ambiguous_connector',
@@ -63,9 +63,9 @@ test('several charge points without an address is refused, not guessed', () => {
 test('applyPlugAndCharge changes only the addressed connector', () => {
   const next = applyPlugAndCharge(TWO_CONNECTORS, 2, true);
 
-  assert.strictEqual(next.connectors[0].isFree, true, 'ladepunkt 1 urørt');
-  assert.strictEqual(next.connectors[1].isFree, true, 'ladepunkt 2 endret');
-  assert.strictEqual(next.connectors[1].maxCurrent, '32', 'øvrige felter beholdt');
+  assert.strictEqual(next.connectors[0].isFree, true, 'charge point 1 untouched');
+  assert.strictEqual(next.connectors[1].isFree, true, 'charge point 2 changed');
+  assert.strictEqual(next.connectors[1].maxCurrent, '32', 'other fields kept');
   assert.strictEqual(next.distNetType, 'IT');
 });
 
@@ -103,7 +103,7 @@ test('readers return null rather than guessing on a bad config', () => {
   assert.strictEqual(chargeOfflineFromConfig({}), null);
 });
 
-// --- Klientens skrivevei ---------------------------------------------------
+// --- The client's write path -----------------------------------------------
 
 function stubClu(config = CONFIG) {
   const calls = [];
@@ -174,7 +174,7 @@ test('no write happens when the value already matches', async () => {
 
   assert.strictEqual(plug.changed, false);
   assert.strictEqual(offline.changed, false);
-  assert.strictEqual(written(calls), null, 'ingen skriving skal ha skjedd');
+  assert.strictEqual(written(calls), null, 'no write should have happened');
 });
 
 test('the installation guard blocks these writes too', async () => {

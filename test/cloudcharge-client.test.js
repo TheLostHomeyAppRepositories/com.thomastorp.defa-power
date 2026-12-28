@@ -5,7 +5,7 @@ const assert = require('node:assert');
 
 const { CloudChargeClient, CloudChargeError, classifyError } = require('../lib/cloudcharge-client');
 
-// Fanger opp forespørslene i stedet for å ringe CloudCharge.
+// Captures the requests instead of calling CloudCharge.
 function stubClient(responses, options = {}) {
   const calls = [];
   const queue = Array.isArray(responses) ? [...responses] : [responses];
@@ -98,7 +98,7 @@ test('reset only accepts soft and hard', async () => {
 });
 
 test('a 204 with no body resolves to null rather than throwing', async () => {
-  // /connector/{id}/loadBalancer svarer slik når lastbalansering ikke er satt opp.
+  // /connector/{id}/loadBalancer answers like this when load balancing is not set up.
   const { client } = stubClient({ status: 204, body: '' });
   client.setSession({ userId: 'user-1', token: 'token-1' });
 
@@ -148,7 +148,7 @@ test('classifyError recognizes the CloudCharge wordings', () => {
 });
 
 test('requests are spaced by the throttle interval', async () => {
-  // CloudCharge rate-limiter per token; uten pause begynner kall å time ut.
+  // CloudCharge rate limits per token; without a pause calls start to time out.
   let clock = 0;
   const slept = [];
 
@@ -170,7 +170,7 @@ test('requests are spaced by the throttle interval', async () => {
   await client.getOperationalData('b');
   await client.getOperationalData('c');
 
-  // Første kall går med én gang; de neste venter ut resten av intervallet.
+  // The first call goes at once; the next ones wait out the rest of the interval.
   assert.deepStrictEqual(slept, [995, 995]);
 });
 
@@ -198,12 +198,12 @@ test('concurrent callers are serialized instead of bursting', async () => {
   assert.deepStrictEqual(startedAt, [0, 1000, 2000]);
 });
 
-// --- INGRESSCOOKIE: hele innloggingen må treffe samme server -------------
+// --- INGRESSCOOKIE: the whole login must hit the same server -------------
 //
-// CloudCharge kjører på flere servere bak en lastbalanserer. loginAttempt-en
-// /prelogin oppretter, finnes bare på serveren som håndterte den, så treffer
-// /login en annen server svarer den «No loginAttempts found». Cookien er det
-// eneste som holder kallene på samme server.
+// CloudCharge runs on several servers behind a load balancer. The loginAttempt
+// that /prelogin creates only exists on the server that handled it, so if /login
+// hits another server it answers "No loginAttempts found". The cookie is the
+// only thing that keeps the calls on the same server.
 
 test('a Set-Cookie from prelogin is sent back on the next request', () => {
   const { client, calls } = stubClient([
@@ -215,9 +215,9 @@ test('a Set-Cookie from prelogin is sent back on the next request', () => {
     .then(() => client.loginWithCode('90000000', '123456'))
     .then(() => {
       assert.strictEqual(calls.length, 2);
-      assert.ok(!calls[0].headers.Cookie, 'første kall har ingen cookie ennå');
+      assert.ok(!calls[0].headers.Cookie, 'the first call has no cookie yet');
       assert.strictEqual(calls[1].headers.Cookie, 'INGRESSCOOKIE=abc123',
-        'andre kall må bære cookien, ellers treffer /login en annen server');
+        'the second call must carry the cookie, otherwise /login hits another server');
     });
 });
 
@@ -234,7 +234,7 @@ test('several cookies are kept, and a re-issued one replaces the old value', asy
   await client.getMyChargers();
 
   assert.strictEqual(calls[1].headers.Cookie, 'A=1; B=2');
-  assert.strictEqual(calls[2].headers.Cookie, 'A=9; B=2', 'A skal være oppdatert, B beholdt');
+  assert.strictEqual(calls[2].headers.Cookie, 'A=9; B=2', 'A should be updated, B kept');
 });
 
 test('a response without Set-Cookie does not wipe what we already have', async () => {
@@ -252,7 +252,7 @@ test('a response without Set-Cookie does not wipe what we already have', async (
   assert.strictEqual(calls[2].headers.Cookie, 'INGRESSCOOKIE=keep');
 });
 
-// --- Skybasert ladestrøm -------------------------------------------------
+// --- Cloud-based charging current ----------------------------------------
 
 test('the cloud current endpoints use the shapes the API expects', async () => {
   const { client, calls } = stubClient({ status: 200, body: '{}' });
@@ -262,17 +262,17 @@ test('the cloud current endpoints use the shapes the API expects', async () => {
   assert.ok(calls[0].url.endsWith('/connector/conn-1/maxcurrent/alternatives'));
   assert.strictEqual(calls[0].method, 'GET');
 
-  // Ampere går som query-parameter, ikke i kroppen.
+  // Amperes go as a query parameter, not in the body.
   await client.setMaxCurrent('conn-1', 16);
   assert.ok(calls[1].url.endsWith('/connector/conn-1/maxcurrent?current=16'), calls[1].url);
   assert.strictEqual(calls[1].method, 'POST');
 
-  // Desimaler avrundes — API-et vil ha et heltall.
+  // Decimals are rounded: the API wants an integer.
   await client.setMaxCurrent('conn-1', 15.6);
   assert.ok(calls[2].url.endsWith('?current=16'), calls[2].url);
 
-  // chargePointId sendes som «token», som er navnet API-et bruker. Det er en
-  // ladepunkt-id, ikke et sikkerhetstoken.
+  // chargePointId is sent as "token", which is the name the API uses. It is a
+  // charge point id, not a security token.
   await client.getChargePoint('cp-1');
   assert.strictEqual(calls[3].method, 'POST');
   assert.deepStrictEqual(JSON.parse(calls[3].body), { token: 'cp-1' });

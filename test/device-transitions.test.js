@@ -34,8 +34,8 @@ const CHARGING = values({ status: 'CHARGING', chargingState: 'Charging', session
 const ids = (events) => events.map((event) => event.id);
 
 test('the first poll after startup fires nothing', () => {
-  // Uten en forrige avlesning finnes det ingen endring — ellers ville hver
-  // omstart av appen sett ut som at bilen nettopp ble koblet til.
+  // Without a previous reading there is no change, otherwise every restart of
+  // the app would look like the car had just been plugged in.
   assert.deepStrictEqual(detectTransitions(null, CHARGING), []);
   assert.deepStrictEqual(detectTransitions(undefined, IDLE), []);
 });
@@ -80,12 +80,12 @@ test('the error token carries the code', () => {
 test('a cleared error fires the falling-edge event exactly once', () => {
   const faulted = values({ errorCode: 'GroundFailure' });
 
-  // Feilen forsvinner: én defa_error_cleared, så en flow kan rydde opp etter
-  // varselet sitt.
+  // The error disappears: one defa_error_cleared, so a Flow can clean up after
+  // its alert.
   assert.ok(ids(detectTransitions(faulted, IDLE)).includes('defa_error_cleared'));
-  // Og bare på selve overgangen — ikke på hver polling etterpå.
+  // And only on the transition itself, not on every poll afterwards.
   assert.ok(!ids(detectTransitions(IDLE, IDLE)).includes('defa_error_cleared'));
-  // En feil som bytter kode er fortsatt en feil, ikke en opprydding.
+  // An error that changes code is still an error, not a cleanup.
   const other = values({ errorCode: 'OverCurrent' });
   assert.ok(!ids(detectTransitions(faulted, other)).includes('defa_error_cleared'));
 });
@@ -95,12 +95,12 @@ test('a pause by the car does not read as unplugged', () => {
   const events = ids(detectTransitions(CHARGING, suspended));
 
   assert.ok(events.includes('defa_charging_stopped'));
-  assert.ok(!events.includes('defa_car_disconnected'), 'bilen står fortsatt i');
+  assert.ok(!events.includes('defa_car_disconnected'), 'the car is still plugged in');
 });
 
 test('session energy starts from what the charger already reports', () => {
-  // Feilen som var her før: en ny økt nullstilte til 0 og kastet den første
-  // avlesningen, som godt kan være over null.
+  // The bug that was here before: a new session reset to 0 and threw away the
+  // first reading, which may well be above zero.
   assert.strictEqual(nextSessionEnergy(99, PLUGGED, CHARGING), 4.2);
 });
 
@@ -110,8 +110,8 @@ test('session energy keeps climbing during a session', () => {
 });
 
 test('session energy survives the charger resetting it to zero', () => {
-  // transactionMeterValue faller til 0 når økten avsluttes, men flow-tokenet
-  // skal fortsatt kunne fortelle hvor mye som ble ladet.
+  // transactionMeterValue drops to 0 when the session ends, but the Flow token
+  // must still be able to tell how much was charged.
   assert.strictEqual(nextSessionEnergy(9.6, CHARGING, IDLE), 9.6);
 });
 
@@ -121,8 +121,8 @@ test('session energy never goes backwards mid-session', () => {
 });
 
 test('live consumption is needed whenever charging and not yet started', () => {
-  // Dette er poenget: restarter appen midt i en økt finnes ingen overgang,
-  // men live-forbruk må likevel vekkes, ellers står effekten på 0 W.
+  // This is the point: if the app restarts in the middle of a session there is no
+  // transition, but live consumption must still be woken, or the power stays at 0 W.
   assert.ok(needsLiveConsumption(false, CHARGING));
   assert.ok(!needsLiveConsumption(true, CHARGING));
   assert.ok(!needsLiveConsumption(false, IDLE));
@@ -160,22 +160,23 @@ test('backoff tolerates nonsense input', () => {
   assert.strictEqual(backoffSeconds(undefined, undefined), 60);
 });
 
-// --- «Feilen er borte» må ikke fyre på manglende data --------------------
+// --- "The error is gone" must not fire on missing data -------------------
 //
-// defa_error_code er null når CloudCharge svarte uten errorCode-feltet. Da vet
-// vi ingenting om feiltilstanden. En flow som varsler «feilen er borte» er et
-// varsel brukeren handler på, så den skal bare fyre når laderen faktisk sa det.
+// defa_error_code is null when CloudCharge answered without the errorCode field.
+// Then we know nothing about the fault state. A Flow that alerts "the error is
+// gone" is an alert the user acts on, so it should fire only when the charger
+// actually said so.
 
 test('a missing error code does not fire "error cleared"', () => {
   const withError = { defa_error_code: 'GroundFailure', defa_status: 'faulted' };
   const unknown = { defa_error_code: null, defa_status: 'faulted' };
 
   const ids = detectTransitions(withError, unknown).map((event) => event.id);
-  assert.ok(!ids.includes('defa_error_cleared'), `fyrte likevel: ${ids.join(', ')}`);
+  assert.ok(!ids.includes('defa_error_cleared'), `fired anyway: ${ids.join(', ')}`);
 
-  // Og feltet helt fraværende, ikke bare null.
+  // And the field entirely absent, not just null.
   const absent = detectTransitions(withError, { defa_status: 'faulted' }).map((e) => e.id);
-  assert.ok(!absent.includes('defa_error_cleared'), `fyrte likevel: ${absent.join(', ')}`);
+  assert.ok(!absent.includes('defa_error_cleared'), `fired anyway: ${absent.join(', ')}`);
 });
 
 test('a real recovery still fires "error cleared"', () => {
@@ -183,14 +184,14 @@ test('a real recovery still fires "error cleared"', () => {
   const recovered = { defa_error_code: 'NoError', defa_status: 'available' };
 
   const ids = detectTransitions(withError, recovered).map((event) => event.id);
-  assert.ok(ids.includes('defa_error_cleared'), `manglet: ${ids.join(', ')}`);
+  assert.ok(ids.includes('defa_error_cleared'), `missing: ${ids.join(', ')}`);
 });
 
 test('an error survives a poll that omitted the field, so recovery still fires', () => {
-  // Regresjon fra denne auditen: da defa_error_code ble null ved manglende
-  // felt, mistet _previous feiltilstanden, og «feilen er borte» fyrte aldri
-  // når laderen etterpå faktisk meldte NoError. Dette gjenskaper hvordan
-  // device.applyValues() nå bærer en null-verdi videre.
+  // Regression from this audit: when defa_error_code became null on a missing
+  // field, _previous lost the fault state, and "the error is gone" never fired
+  // when the charger later actually reported NoError. This reproduces how
+  // device.applyValues() now carries a null value forward.
   const carryForward = (previous, values) => {
     const applied = { ...values };
     for (const [key, value] of Object.entries(values)) {
@@ -203,21 +204,21 @@ test('an error survives a poll that omitted the field, so recovery still fires',
   const unknown = { defa_error_code: null, defa_status: 'faulted' };
   const recovered = { defa_error_code: 'NoError', defa_status: 'available' };
 
-  // Steg 1: feltet mangler. Ingen trigger, og feilen huskes.
+  // Step 1: the field is missing. No trigger, and the error is remembered.
   assert.ok(!detectTransitions(withError, unknown).some((e) => e.id === 'defa_error_cleared'));
   const previous = carryForward(withError, unknown);
-  assert.strictEqual(previous.defa_error_code, 'GroundFailure', 'feilen må huskes');
+  assert.strictEqual(previous.defa_error_code, 'GroundFailure', 'the error must be remembered');
 
-  // Steg 2: laderen melder faktisk at feilen er borte. Nå skal den fyre.
+  // Step 2: the charger actually reports that the error is gone. Now it should fire.
   assert.ok(detectTransitions(previous, recovered).some((e) => e.id === 'defa_error_cleared'));
 });
 
-// --- Plug & Charge: lading som ikke er registrert pa brukeren ------------
+// --- Plug & Charge: charging that is not registered to the user ----------
 //
-// Gjenskaper diagnoserapporten fra 30.11.2026. Tesla lader pa 11 kW, men
-// CloudCharge melder chargingState=idle og okt=0 fordi laderen startet selv
-// med Plug & Charge. /charging/start svarte 403 femten ganger. Det eneste
-// beviset pa at det lades er livstidsmaleren: 6260.6 -> 6261.8 kWh.
+// Reproduces the diagnostics report from 30.11.2026. A Tesla charges at 11 kW,
+// but CloudCharge reports chargingState=idle and session=0 because the charger
+// started by itself with Plug & Charge. /charging/start answered 403 fifteen
+// times. The only proof of charging is the lifetime meter: 6260.6 -> 6261.8 kWh.
 
 const plugAndCharge = (meter) => toCapabilityValues({
   ocpp: { status: 'OCCUPIED', chargingState: null, version: 'OCPP16' },
@@ -228,7 +229,7 @@ const plugAndCharge = (meter) => toCapabilityValues({
 });
 
 test('a Plug & Charge session reads as plugged in, not charging, on its own', () => {
-  // Utgangspunktet: dette er akkurat det brukeren sa.
+  // The starting point: this is exactly what the user said.
   const v = plugAndCharge(6261.8);
   assert.strictEqual(v.evcharger_charging_state, 'plugged_in');
   assert.strictEqual(v.evcharger_charging, false);
@@ -240,20 +241,20 @@ test('a rising lifetime meter is treated as charging', () => {
   const før = plugAndCharge(6260.6);
   const nå = plugAndCharge(6261.8);
 
-  assert.ok(meterRose(før, nå), 'maleren steg, sa laderen leverer');
+  assert.ok(meterRose(før, nå), 'the meter rose, so the charger is delivering');
 
   const rettet = withDeliveryEvidence(nå, true);
   assert.strictEqual(rettet.evcharger_charging_state, 'plugged_in_charging');
   assert.strictEqual(rettet.evcharger_charging, true);
 
-  // Og det er nettopp dette som bryter sirkelen: na ber appen om live-forbruk.
+  // And this is exactly what breaks the circle: now the app asks for live consumption.
   assert.ok(needsLiveConsumption(false, rettet));
-  assert.ok(!needsLiveConsumption(false, nå), 'uten beviset skjer ingenting');
+  assert.ok(!needsLiveConsumption(false, nå), 'without the evidence nothing happens');
 });
 
 test('the raw CloudCharge fields are left alone', () => {
-  // defa_status og defa_charging_state skal fortsatt vise hva skyen svarte.
-  // Mister man det, mister man sporet av at okten ikke er brukerens.
+  // defa_status and defa_charging_state should still show what the cloud answered.
+  // Lose that and you lose track of the session not being the user's.
   const rettet = withDeliveryEvidence(plugAndCharge(6261.8), true);
   assert.strictEqual(rettet.defa_status, 'occupied');
   assert.strictEqual(rettet.defa_charging_state, 'idle');
@@ -262,22 +263,22 @@ test('the raw CloudCharge fields are left alone', () => {
 
 test('a flat or falling meter is not charging', () => {
   const a = plugAndCharge(6261.8);
-  assert.ok(!meterRose(a, a), 'uendret maler');
-  assert.ok(!meterRose(a, plugAndCharge(6260.6)), 'maleren falt, f.eks. bytte');
-  assert.ok(!meterRose(null, a), 'forste avlesning har ingenting a sammenligne med');
+  assert.ok(!meterRose(a, a), 'unchanged meter');
+  assert.ok(!meterRose(a, plugAndCharge(6260.6)), 'the meter dropped, e.g. a swap');
+  assert.ok(!meterRose(null, a), 'the first reading has nothing to compare with');
 });
 
 test('the delivery window rides out a meter that only moves every few polls', () => {
-  // Maleren har en desimal. Ved 10 sekunders polling star den stille pa de
-  // fleste rundene selv under full lading, og uten vinduet ville tilstanden
-  // blafret og fyrt triggere hver gang.
+  // The meter has one decimal. At 10-second polling it stands still on most
+  // rounds even during full charging, and without the window the state would
+  // flicker and fire triggers every time.
   const nå = Date.now();
   const v = plugAndCharge(6261.8);
 
-  assert.ok(isDelivering(nå - 30 * 1000, nå, v), 'steg for 30 sekunder siden');
-  assert.ok(isDelivering(nå - 9 * 60 * 1000, nå, v), 'steg for ni minutter siden');
-  assert.ok(!isDelivering(nå - 11 * 60 * 1000, nå, v), 'elleve minutter er for lenge');
-  assert.ok(!isDelivering(0, nå, v), 'maleren har aldri steget');
+  assert.ok(isDelivering(nå - 30 * 1000, nå, v), 'rose 30 seconds ago');
+  assert.ok(isDelivering(nå - 9 * 60 * 1000, nå, v), 'rose nine minutes ago');
+  assert.ok(!isDelivering(nå - 11 * 60 * 1000, nå, v), 'eleven minutes is too long');
+  assert.ok(!isDelivering(0, nå, v), 'the meter has never risen');
 });
 
 test('an unplugged charger is never delivering, whatever the meter did', () => {
@@ -291,7 +292,7 @@ test('an unplugged charger is never delivering, whatever the meter did', () => {
 
   assert.strictEqual(frakoblet.evcharger_charging_state, 'plugged_out');
   assert.ok(!isDelivering(Date.now(), Date.now(), frakoblet));
-  assert.strictEqual(withDeliveryEvidence(frakoblet, true), frakoblet, 'skal stå urørt');
+  assert.strictEqual(withDeliveryEvidence(frakoblet, true), frakoblet, 'should stay untouched');
 });
 
 test('charging the app already recognises is left exactly as it was', () => {
@@ -303,6 +304,6 @@ test('charging the app already recognises is left exactly as it was', () => {
     powerConsumption: 11.0,
   });
 
-  assert.strictEqual(withDeliveryEvidence(lader, true), lader, 'ingen endring');
+  assert.strictEqual(withDeliveryEvidence(lader, true), lader, 'no change');
   assert.strictEqual(lader.measure_power, 11000);
 });

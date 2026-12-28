@@ -11,9 +11,9 @@ const {
 } = require('./lib/cloudcharge-config');
 const { pickConnectorsFrom } = require('./lib/connector-state');
 
-// Hvilken app-plass Homey skal okkupere. CloudCharge tillater én aktiv sesjon
-// per app, så velger man den appen man ikke bruker på mobilen, slutter de to å
-// sparke hverandre ut.
+// Which app slot Homey should occupy. CloudCharge allows one active session
+// per app, so if you pick the app you do not use on your phone, the two stop
+// kicking each other out.
 const SLOTS = {
   cloud_charge: DEV_TOKENS.cloud_charge,
   defa_power: DEV_TOKENS.defa_power,
@@ -26,8 +26,8 @@ const fail = (error) => ({
 });
 
 module.exports = {
-  // Innstillingssiden viser bare maskerte verdier — hele token-et forlater
-  // aldri appen.
+  // The settings page only shows masked values: the full token never leaves
+  // the app.
   async getSession({ homey }) {
     const { userId, token, devToken, source } = resolveSession(homey.settings);
 
@@ -51,9 +51,9 @@ module.exports = {
     }
 
     try {
-      // Begge endepunktene, samme oppdagelse som paringen bruker. Med bare
-      // /mychargers meldte denne «kontoen har ingen ladere» for en konto der
-      // paringen fant laderen helt fint.
+      // Both endpoints, the same discovery that pairing uses. With /mychargers
+      // alone this reported "the account has no chargers" for an account where
+      // pairing found the charger just fine.
       const chargers = await client.getMyChargers();
       const priv = await client.getPrivateChargers().catch(() => null);
       const connectors = pickConnectorsFrom(chargers, priv);
@@ -68,9 +68,9 @@ module.exports = {
     }
   },
 
-  // SMS-en sendes alltid som DEFA Power. Det er den eneste appen CloudCharge
-  // faktisk leverer koden for — CloudCharge-tokenet gir 200 OK og en gyldig
-  // loginAttempt, men meldingen kommer aldri fram.
+  // The SMS is always sent as DEFA Power. It is the only app CloudCharge
+  // actually delivers the code for: the CloudCharge token gives 200 OK and a
+  // valid loginAttempt, but the message never arrives.
   async sendCode({ homey, body }) {
     const phone = body && body.phone;
     if (!isValidPhoneNumber(phone)) return { ok: false, code: 'invalid_phone_number' };
@@ -86,9 +86,9 @@ module.exports = {
     }
   },
 
-  // Koden løses inn mot den valgte app-plassen. Om CloudCharge tillater at
-  // koden er bestilt som én app og innløst som en annen, er nettopp det som
-  // avgjør om Homey kan slutte å krangle med mobilappen.
+  // The code is redeemed against the chosen app slot. Whether CloudCharge
+  // allows the code to be requested as one app and redeemed as another is
+  // precisely what decides if Homey can stop fighting with the phone app.
   async login({ homey, body }) {
     const code = body && body.code;
     if (!isValidSmsCode(code)) return { ok: false, code: 'invalid_code' };

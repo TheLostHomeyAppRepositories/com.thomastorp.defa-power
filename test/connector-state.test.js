@@ -18,7 +18,7 @@ const {
   pickConnectors,
 } = require('../lib/connector-state');
 
-// Faktisk svar fra /connector/{id}/operationaldata, 2026-08-09.
+// Actual response from /connector/{id}/operationaldata, 2026-08-09.
 const IDLE_OPERATIONAL_DATA = {
   id: '11111111-1111-4111-8111-111111111111',
   ocpp: { chargingState: null, status: 'AVAILABLE', version: 'OCPP16' },
@@ -32,7 +32,7 @@ const IDLE_OPERATIONAL_DATA = {
   chargingBlocks: [],
 };
 
-// Faktisk svar fra /mychargers, forkortet til feltene appen bruker.
+// Actual response from /mychargers, shortened to the fields the app uses.
 const MY_CHARGERS = {
   timestamp: 1786264586852,
   receivingAccess: [
@@ -73,15 +73,15 @@ test('normalizeStatus lowercases known OCPP statuses', () => {
 });
 
 test('normalizeStatus falls back to unknown rather than inventing enum values', () => {
-  // Homey avviser en enum-verdi som ikke står i app.json, så alt ukjent
-  // må kollapse til unknown.
+  // Homey rejects an enum value that is not in app.json, so anything unknown
+  // must collapse to unknown.
   assert.strictEqual(normalizeStatus('SOMETHING_NEW'), 'unknown');
   assert.strictEqual(normalizeStatus(null), 'unknown');
   assert.strictEqual(normalizeStatus(''), 'unknown');
 });
 
 test('normalizeChargingState treats a missing state as idle', () => {
-  // chargingState er null når ingenting står tilkoblet.
+  // chargingState is null when nothing is connected.
   assert.strictEqual(normalizeChargingState(null), 'idle');
   assert.strictEqual(normalizeChargingState(undefined), 'idle');
 });
@@ -101,16 +101,16 @@ test('toEvChargerState maps onto the Homey EV charger states', () => {
 });
 
 test('a paused session uses Homey own paused state, not just plugged in', () => {
-  // Homey har plugged_in_paused. Å kollapse pause til «tilkoblet» kastet bort
-  // det brukeren faktisk vil se: at bilen står i, men ikke lader nå.
+  // Homey has plugged_in_paused. Collapsing a pause into "connected" threw away
+  // what the user actually wants to see: the car is plugged in but not charging.
   assert.strictEqual(toEvChargerState('suspended_ev', 'suspended_ev'), 'plugged_in_paused');
   assert.strictEqual(toEvChargerState('idle', 'suspended_evse'), 'plugged_in_paused');
-  // Lading vinner fortsatt over pause hvis laderen melder begge deler.
+  // Charging still wins over pause if the charger reports both.
   assert.strictEqual(toEvChargerState('suspended_evse', 'charging'), 'plugged_in_charging');
 });
 
 test('toCapabilityValues converts kW to W', () => {
-  // powerConsumption er kW hos CloudCharge, measure_power er W i Homey.
+  // powerConsumption is kW at CloudCharge, measure_power is W in Homey.
   const values = toCapabilityValues({ ...IDLE_OPERATIONAL_DATA, powerConsumption: 7.36 });
   assert.strictEqual(values.measure_power, 7360);
 });
@@ -158,8 +158,8 @@ test('hasError only fires on a real error code', () => {
 });
 
 test('pickConnectors keeps alias and connector id apart', () => {
-  // Dette er hele poenget: alias går til /charging/start, id går til
-  // /connector/{id}/…. Bytter man om, feiler begge stille.
+  // This is the whole point: alias goes to /charging/start, id goes to
+  // /connector/{id}/…. Swap them and both fail silently.
   const connectors = pickConnectors(MY_CHARGERS);
 
   assert.strictEqual(connectors.length, 1);
@@ -177,8 +177,8 @@ test('pickConnectors falls back to the location when no name is set', () => {
 });
 
 test('pickConnectors reports that this charger cannot set a current limit', () => {
-  // /connector/{id}/maxcurrent/alternatives svarer CAPABILITY_NOT_FOUND, og
-  // det speiles i capabilities.maxPower. Appen skal ikke tilby noe den ikke har.
+  // /connector/{id}/maxcurrent/alternatives answers CAPABILITY_NOT_FOUND, and
+  // that is mirrored in capabilities.maxPower. The app must not offer what it lacks.
   const connectors = pickConnectors(MY_CHARGERS);
   assert.strictEqual(connectors[0].capabilities.maxPower, false);
   assert.strictEqual(connectors[0].capabilities.ecoMode, true);
@@ -200,9 +200,9 @@ test('pickConnectors deduplicates a connector shared through both lists', () => 
 });
 
 test('pickConnectors finds a charger under a list name we have never seen', () => {
-  // En bruker meldte «kontoen har ingen ladere» på en konto med lader. Vi har
-  // bare sett receivingAccess/givingAccess på én konto, så letingen må ikke
-  // være låst til de to navnene.
+  // A user reported "the account has no chargers" on an account with a charger.
+  // We have only seen receivingAccess/givingAccess on one account, so the search
+  // must not be locked to those two names.
   const connectors = pickConnectors({ someOtherAccess: MY_CHARGERS.receivingAccess });
   assert.strictEqual(connectors.length, 1);
   assert.strictEqual(connectors[0].id, '11111111-1111-4111-8111-111111111111');
@@ -214,14 +214,14 @@ test('pickConnectors ignores top-level lists that are not charger entries', () =
 });
 
 test('pickConnectors accepts a bare top-level array of access entries', () => {
-  // /chargers/private-formen er ukjent — svaret kan være en array rett ut.
+  // The /chargers/private shape is unknown: the response may be a bare array.
   const connectors = pickConnectors(MY_CHARGERS.receivingAccess);
   assert.strictEqual(connectors.length, 1);
 });
 
 test('pickConnectors reads the /chargers/private wrapper', () => {
-  // /chargers/private pakker ladepunktet i `data`, ikke `chargePoint`.
-  // Bekreftet mot PrivateChargePoint i ha-defa-power sin models.py.
+  // /chargers/private wraps the charge point in `data`, not `chargePoint`.
+  // Confirmed against PrivateChargePoint in ha-defa-power's models.py.
   const priv = MY_CHARGERS.receivingAccess.map((entry) => ({
     access: 'OWNER',
     type: 'PRIVATE',
@@ -241,49 +241,50 @@ test('pickConnectors accepts charge points without an access wrapper', () => {
   assert.strictEqual(connectors[0].id, '11111111-1111-4111-8111-111111111111');
 });
 
-// --- Ugyldige 200-svar må ikke bli en falsk trygg tilstand ----------------
+// --- Invalid 200 responses must not become a falsely safe state -----------
 //
-// CloudCharge kan svare 200 med tom kropp (klienten returnerer null) eller med
-// en HTML-feilside fra en lastbalanserer (klienten returnerer råteksten).
-// Uten en vakt oversatte toCapabilityValues() begge til «frakoblet, 0 W,
-// ingen feil», og device.poll() fyrte da fire flow-triggere midt i en
-// pågående ladeøkt samtidig som en ekte feilkode ble borte.
+// CloudCharge can answer 200 with an empty body (the client returns null) or
+// with an HTML error page from a load balancer (the client returns the raw
+// text). Without a guard toCapabilityValues() translated both into
+// "disconnected, 0 W, no fault", and device.poll() then fired four Flow
+// triggers in the middle of an ongoing charging session while a real error code
+// disappeared.
 
 test('isOperationalData rejects the payloads a broken 200 actually produces', () => {
-  assert.strictEqual(isOperationalData(null), false, 'tom kropp');
+  assert.strictEqual(isOperationalData(null), false, 'empty body');
   assert.strictEqual(isOperationalData(undefined), false);
-  assert.strictEqual(isOperationalData('<html>502 Bad Gateway</html>'), false, 'ugyldig JSON');
+  assert.strictEqual(isOperationalData('<html>502 Bad Gateway</html>'), false, 'invalid JSON');
   assert.strictEqual(isOperationalData(''), false);
-  assert.strictEqual(isOperationalData([]), false, 'array er ikke operationaldata');
+  assert.strictEqual(isOperationalData([]), false, 'an array is not operationaldata');
   assert.strictEqual(isOperationalData(IDLE_OPERATIONAL_DATA), true);
-  // Et objekt uten ocpp er fortsatt et svar — vakten skal ikke være strengere
-  // enn nødvendig, ellers avvises gyldige svar med felter vi ikke kjenner.
+  // An object without ocpp is still a response: the guard must not be stricter
+  // than necessary, or valid responses with unknown fields get rejected.
   assert.strictEqual(isOperationalData({}), true);
 });
 
 test('a broken 200 would otherwise unplug the car, so the guard must reject it', () => {
-  // Dokumenterer hvorfor vakten finnes: dette er utfallet den forhindrer.
+  // Documents why the guard exists: this is the outcome it prevents.
   const values = toCapabilityValues(null);
   assert.strictEqual(values.evcharger_charging_state, 'plugged_out');
   assert.strictEqual(values.evcharger_charging, false);
-  // Derfor må device.poll() aldri mate dette inn i applyValues().
+  // That is why device.poll() must never feed this into applyValues().
   assert.strictEqual(isOperationalData(null), false);
 });
 
 test('a missing errorCode is unknown, not "no error"', () => {
-  // «Vet ingenting» skal ikke bli «ingen feil». null skrives ikke til
-  // kapabiliteten, så siste kjente feilkode står.
+  // "Knows nothing" must not become "no fault". null is not written to the
+  // capability, so the last known error code stays.
   const { errorCode, ...withoutErrorCode } = IDLE_OPERATIONAL_DATA;
   assert.strictEqual(toCapabilityValues(withoutErrorCode).defa_error_code, null);
-  // En tom streng fra API-et betyr derimot at laderen svarte, uten feil.
+  // An empty string from the API, however, means the charger answered, with no fault.
   assert.strictEqual(toCapabilityValues({ ...IDLE_OPERATIONAL_DATA, errorCode: '' }).defa_error_code, 'NoError');
   assert.strictEqual(toCapabilityValues(IDLE_OPERATIONAL_DATA).defa_error_code, 'NoError');
 });
 
-// --- Felles laderoppdagelse ----------------------------------------------
+// --- Shared charger discovery --------------------------------------------
 
 test('pickConnectorsFrom merges both charger lists without duplicating', () => {
-  // Samme lader i begge endepunktene skal gi én enhet, ikke to.
+  // The same charger in both endpoints should give one device, not two.
   const priv = MY_CHARGERS.receivingAccess.map((entry) => ({ data: entry.chargePoint }));
   const merged = pickConnectorsFrom(MY_CHARGERS, priv);
   assert.strictEqual(merged.length, 1);
@@ -291,25 +292,25 @@ test('pickConnectorsFrom merges both charger lists without duplicating', () => {
 });
 
 test('pickConnectorsFrom finds a charger present in only one list', () => {
-  // Eierens lader ligger i /chargers/private mens /mychargers er helt tom —
-  // nøyaktig tilfellet en bruker rapporterte.
+  // The owner's charger is in /chargers/private while /mychargers is completely
+  // empty: exactly the case a user reported.
   const empty = { timestamp: 1, receivingAccess: [], givingAccess: [] };
   const priv = MY_CHARGERS.receivingAccess.map((entry) => ({ data: entry.chargePoint }));
   assert.strictEqual(pickConnectorsFrom(empty, priv).length, 1);
-  // Og motsatt vei, når det private endepunktet feilet og ble null.
+  // And the other way round, when the private endpoint failed and became null.
   assert.strictEqual(pickConnectorsFrom(MY_CHARGERS, null).length, 1);
 });
 
-// --- Skybasert ladestrøm -------------------------------------------------
+// --- Cloud-based charging current ----------------------------------------
 
 test('currentAlternatives reads the amp keys and finds the range', () => {
-  // Svaret er { ampere: kW }, og nøklene kommer ikke nødvendigvis sortert.
+  // The response is { amperes: kW }, and the keys do not necessarily come sorted.
   const limits = currentAlternatives({ '20': 13.8, '6': 4.1, '16': 11.0 });
   assert.deepStrictEqual(limits, { min: 6, max: 20, values: [6, 16, 20] });
 });
 
 test('currentAlternatives refuses anything that is not a usable answer', () => {
-  // Skulle disse gitt {min:0,max:0} ville skyveknappen i Homey blitt ubrukelig.
+  // Had these given {min:0,max:0}, the slider in Homey would have been unusable.
   assert.strictEqual(currentAlternatives(null), null);
   assert.strictEqual(currentAlternatives({}), null);
   assert.strictEqual(currentAlternatives([]), null);
@@ -318,7 +319,7 @@ test('currentAlternatives refuses anything that is not a usable answer', () => {
 });
 
 test('currentFromChargePoint finds maxProfileCurrent for the right connector', () => {
-  // Gjeldende ladestrøm ligger her, ikke i /operationaldata.
+  // The current charging current is here, not in /operationaldata.
   const point = {
     id: 'cp-1',
     aliasMap: {
@@ -335,9 +336,9 @@ test('currentFromChargePoint finds maxProfileCurrent for the right connector', (
 test('currentFromChargePoint accepts every wrapper the API uses', () => {
   const point = { id: 'cp-1', aliasMap: { a1: { id: 'conn-1', maxProfileCurrent: 10 } } };
 
-  assert.strictEqual(currentFromChargePoint(point, 'conn-1'), 10, 'direkte');
-  assert.strictEqual(currentFromChargePoint({ data: point }, 'conn-1'), 10, 'private-innpakning');
-  assert.strictEqual(currentFromChargePoint({ chargePoint: point }, 'conn-1'), 10, 'access-innpakning');
-  assert.strictEqual(currentFromChargePoint({ receivingAccess: [{ chargePoint: point }] }, 'conn-1'), 10, 'liste');
+  assert.strictEqual(currentFromChargePoint(point, 'conn-1'), 10, 'direct');
+  assert.strictEqual(currentFromChargePoint({ data: point }, 'conn-1'), 10, 'private wrapper');
+  assert.strictEqual(currentFromChargePoint({ chargePoint: point }, 'conn-1'), 10, 'access wrapper');
+  assert.strictEqual(currentFromChargePoint({ receivingAccess: [{ chargePoint: point }] }, 'conn-1'), 10, 'list');
   assert.strictEqual(currentFromChargePoint(null, 'conn-1'), null);
 });

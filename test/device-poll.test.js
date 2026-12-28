@@ -1,15 +1,15 @@
 'use strict';
 
-// Hvorfor denne finnes: resten av testpakken dekker lib/, som er rene
-// funksjoner. drivers/charger/device.js er filen som faktisk kjører på Homey-en,
-// og den var helt utestet fordi `require('homey')` ikke finnes lokalt. 1.1.11
-// gikk ut med et kall til isPluggedIn som aldri var importert. Hver polling
-// kastet ReferenceError, enheten ble utilgjengelig, og de gamle verdiene sto
-// igjen i UI-et som om laderen fortsatt ladet. Validering og 154 andre tester
-// så ingenting.
+// Why this exists: the rest of the test suite covers lib/, which is pure
+// functions. drivers/charger/device.js is the file that actually runs on the
+// Homey, and it was completely untested because `require('homey')` does not
+// exist locally. 1.1.11 shipped with a call to isPluggedIn that was never
+// imported. Every poll threw a ReferenceError, the device became unavailable,
+// and the old values stayed in the UI as if the charger were still charging.
+// Validation and 154 other tests saw nothing.
 //
-// Her stubbes 'homey' i modulloaderen, slik at device.js kan lastes og
-// pollingen kjøres mot en falsk klient.
+// Here 'homey' is stubbed in the module loader, so device.js can be loaded and
+// the polling run against a fake client.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -54,8 +54,8 @@ const CAPABILITIES = [
   'evcharger_charging_state',
 ];
 
-// Et svar som ligner det CloudCharge faktisk gir for en lader med bilen
-// tilkoblet og en økt i gang.
+// A response resembling what CloudCharge actually gives for a charger with the
+// car connected and a session in progress.
 function operationalData({ ocpp = {}, ...overrides } = {}) {
   return {
     ocpp: {
@@ -136,25 +136,25 @@ function build({ data = operationalData(), fail = null } = {}) {
   };
 }
 
-test('en polling leser av laderen uten å kaste', async () => {
+test('a poll reads the charger without throwing', async () => {
   const { device, written, errors } = build();
 
   await device.poll();
 
-  assert.deepEqual(errors, [], `pollingen logget feil: ${errors.join(' | ')}`);
+  assert.deepEqual(errors, [], `the poll logged errors: ${errors.join(' | ')}`);
   assert.equal(written.get('defa_status'), 'preparing');
   assert.equal(written.get('meter_power'), 1234.5);
-  assert.ok(device._previous, '_previous skal være satt etter en vellykket polling');
+  assert.ok(device._previous, '_previous should be set after a successful poll');
 });
 
-test('måleren som stiger med bilen tilkoblet regnes som lading', async () => {
+test('a meter rising with the car connected counts as charging', async () => {
   const { device } = build();
 
-  // Første avlesning setter utgangspunktet.
+  // The first reading sets the baseline.
   await device.poll();
-  assert.equal(device._lastMeterRiseAt, 0, 'ingen stigning å måle ennå');
+  assert.equal(device._lastMeterRiseAt, 0, 'no rise to measure yet');
 
-  // Andre avlesning med høyere livstidsmåler: beviset på at laderen leverer.
+  // Second reading with a higher lifetime meter: proof the charger is delivering.
   device.homey.app.getClient = () => ({
     getOperationalData: async () => operationalData({ meterValue: 1235.0 }),
     startLiveConsumption: async () => {},
@@ -162,11 +162,11 @@ test('måleren som stiger med bilen tilkoblet regnes som lading', async () => {
   device._polling = false;
   await device.poll();
 
-  assert.ok(device._lastMeterRiseAt > 0, 'stigningen skal være registrert');
+  assert.ok(device._lastMeterRiseAt > 0, 'the rise should be recorded');
   assert.equal(device._previous.evcharger_charging, true);
 });
 
-test('bilen koblet fra nullstiller leveringsbeviset', async () => {
+test('a disconnected car resets the delivery evidence', async () => {
   const { device } = build();
   device._lastMeterRiseAt = Date.now();
 
@@ -182,17 +182,17 @@ test('bilen koblet fra nullstiller leveringsbeviset', async () => {
   assert.equal(device._lastMeterRiseAt, 0);
 });
 
-test('et 200-svar uten brukbar kropp behandles som feil, ikke som tilstand', async () => {
+test('a 200 response without a usable body is treated as an error, not as state', async () => {
   const { device, written, errors } = build({ data: 'OK' });
 
   await device.poll();
 
   assert.equal(device._consecutiveFailures, 1);
-  assert.equal(written.size, 0, 'ingen kapabiliteter skal skrives fra et ødelagt svar');
+  assert.equal(written.size, 0, 'no capabilities should be written from a broken response');
   assert.ok(errors.length > 0);
 });
 
-test('en feilende henting markerer enheten utilgjengelig etter nok forsøk', async () => {
+test('a failing fetch marks the device unavailable after enough attempts', async () => {
   const { device, availability } = build({ fail: new Error('ETIMEDOUT') });
 
   for (let i = 0; i < 5; i += 1) {
@@ -201,5 +201,5 @@ test('en feilende henting markerer enheten utilgjengelig etter nok forsøk', asy
   }
 
   assert.ok(device._consecutiveFailures >= 5);
-  assert.ok(availability.includes(false), 'enheten skal bli markert utilgjengelig');
+  assert.ok(availability.includes(false), 'the device should be marked unavailable');
 });

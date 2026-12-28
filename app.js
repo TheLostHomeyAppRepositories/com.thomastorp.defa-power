@@ -30,16 +30,17 @@ class DefaPowerApp extends Homey.App {
   async onInit() {
     this._client = null;
     this._triggers = new Map();
-    // Innloggingen fra innstillingssiden skjer over to kall — SMS, så kode —
-    // så nummeret må overleve mellom dem.
+    // Logging in from the settings page takes two calls (SMS, then code), so
+    // the number has to survive between them.
     this._pendingPhone = '';
 
     this.registerFlowCards();
 
-    // Ingen lytter på settings her med vilje. Appen er eneste skriver, og en
-    // lytter som river klienten ned midt i paringen tvinger neste kall til å
-    // lese sesjonen tilbake fra innstillingene før skrivningen er synlig.
-    // Sesjonen settes eksplisitt på klienten i stedet, se saveSession().
+    // Deliberately no listener on settings here. The app is the only writer, and
+    // a listener that tears the client down in the middle of pairing forces the
+    // next call to read the session back from settings before the write is
+    // visible. Instead the session is set explicitly on the client, see
+    // saveSession().
 
     const { userId, token, devToken, source } = resolveSession(this.homey.settings);
     this.log(
@@ -61,7 +62,7 @@ class DefaPowerApp extends Homey.App {
       });
 
       if (userId && token) this._client.setSession({ userId, token });
-      this.log(`CloudCharge-klient opprettet — ${userId ? 'med' : 'uten'} lagret sesjon`);
+      this.log(`CloudCharge client created, ${userId ? 'with' : 'without'} a stored session`);
     }
     return this._client;
   }
@@ -69,18 +70,18 @@ class DefaPowerApp extends Homey.App {
   resetClient() {
     if (!this._client) return;
     this._client = null;
-    this.log('Sesjonen endret — bygger CloudCharge-klienten på nytt ved neste kall');
+    this.log('Session changed, rebuilding the CloudCharge client on the next call');
   }
 
-  // Sesjonen må overleve omstart, og env.json leveres ikke på Homey Pro,
-  // så den lagres i appinnstillingene. Men den settes også rett på klienten:
-  // resten av paringen skjer i løpet av millisekunder, og skal ikke være
-  // avhengig av at skrivningen kan leses tilbake med én gang.
+  // The session must survive a restart, and env.json is not delivered on Homey
+  // Pro, so it is stored in the app settings. But it is also set directly on
+  // the client: the rest of pairing happens within milliseconds and must not
+  // depend on the write being readable right away.
   saveSession({ userId, token }) {
     this.homey.settings.set(SETTING_USER_ID, userId);
     this.homey.settings.set(SETTING_TOKEN, token);
     this.getClient().setSession({ userId, token });
-    this.log(`Sesjon lagret — user ${maskSecret(userId)}, token ${maskSecret(token)}`);
+    this.log(`Session saved: user ${maskSecret(userId)}, token ${maskSecret(token)}`);
   }
 
   clearStoredSession() {
@@ -97,12 +98,12 @@ class DefaPowerApp extends Homey.App {
     return this._pendingPhone;
   }
 
-  // Hvilken app Homey utgir seg for å være. CloudCharge tillater én sesjon per
-  // app, så dette avgjør om mobilappen din sparker Homey ut eller ikke.
+  // Which app Homey pretends to be. CloudCharge allows one session per app, so
+  // this decides whether your phone app kicks Homey out or not.
   setDevToken(devToken) {
     this.homey.settings.set(SETTING_DEV_TOKEN, devToken);
     this.resetClient();
-    this.log(`devToken byttet til ${maskSecret(devToken)}`);
+    this.log(`devToken changed to ${maskSecret(devToken)}`);
   }
 
   async logout() {
@@ -110,16 +111,16 @@ class DefaPowerApp extends Homey.App {
     try {
       if (client.hasSession()) await client.logout();
     } catch (error) {
-      // Sesjonen ryddes lokalt uansett — en feil her betyr som regel bare at
-      // token-et allerede var dødt, og skal ikke vises som mislykket utlogging.
-      this.log('Utlogging mot CloudCharge feilet — rydder lokalt likevel:', error.message);
+      // The session is cleared locally regardless: an error here usually just
+      // means the token was already dead, and should not show as a failed logout.
+      this.log('Logout against CloudCharge failed, clearing locally anyway:', error.message);
     } finally {
       this.clearStoredSession();
       this.resetClient();
     }
   }
 
-  // Enhetene kaller denne; kortene hentes én gang ved oppstart.
+  // The devices call this; the cards are fetched once at startup.
   async triggerDeviceFlow(id, device, tokens = {}) {
     const card = this._triggers.get(id);
     if (!card) return;
@@ -127,7 +128,7 @@ class DefaPowerApp extends Homey.App {
     try {
       await card.trigger(device, tokens);
     } catch (error) {
-      this.error(`Flow-kortet ${id} feilet`, error);
+      this.error(`Flow card ${id} failed`, error);
     }
   }
 
@@ -149,9 +150,9 @@ class DefaPowerApp extends Homey.App {
       .getConditionCard('defa_condition_eco_mode')
       .registerRunListener(({ device }) => Boolean(device.getCapabilityValue('defa_eco_mode')));
 
-    // Enheten svarer på denne selv, fra råverdien. Kapabiliteten inneholder den
-    // oversatte teksten, så sammenligningen som lå her traff aldri 'NoError' og
-    // betingelsen svarte sant også på en feilfri lader.
+    // The device answers this itself, from the raw value. The capability holds
+    // the translated text, so the comparison that used to be here never matched
+    // 'NoError' and the condition returned true even for a fault-free charger.
     this.homey.flow
       .getConditionCard('defa_condition_error')
       .registerRunListener(({ device }) => device.hasActiveError());

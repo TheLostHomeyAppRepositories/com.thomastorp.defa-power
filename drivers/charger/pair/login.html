@@ -27,8 +27,8 @@
     #message { margin-top: 16px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
     .bad { color: #b3261e; }
     .ok { color: #157a3c; }
-    /* Diagnoselinja når kontoen ser tom ut. Monospace fordi den skal leses av
-       et skjermbilde, og user-select så den også kan kopieres. */
+    /* The diagnostics line when the account looks empty. Monospace because it is
+       meant to be read from a screenshot, and user-select so it can be copied. */
     .shape { display: block; margin-top: 14px; padding: 8px 10px; border-radius: 6px;
              background: #f2f2f2; color: #555; font-size: 12px;
              font-family: ui-monospace, Menlo, Consolas, monospace;
@@ -39,32 +39,32 @@
 </head>
 <body>
 
-  <!-- Ingen manuell <script src="/homey.js"> her. Homey injiserer sin egen i
-       pairing-visninger, og en ekstra kopi overskriver den globale Homey med
-       en variant som mangler emit(). -->
+  <!-- No manual <script src="/homey.js"> here. Homey injects its own into
+       pairing views, and an extra copy overwrites the global Homey with a
+       variant that lacks emit(). -->
 
   <div id="step-phone" class="step active">
-    <h2 id="phoneTitle">Logg inn på CloudCharge</h2>
+    <h2 id="phoneTitle">Log in to CloudCharge</h2>
     <p class="hint" id="phoneHint"></p>
-    <label id="phoneLabel">Mobilnummer</label>
+    <label id="phoneLabel">Mobile number</label>
     <input type="tel" id="phone" placeholder="+47 900 00 000" autocomplete="tel" />
-    <button id="send">Send kode</button>
+    <button id="send">Send code</button>
   </div>
 
   <div id="step-code" class="step">
-    <h2 id="codeTitle">Skriv inn koden</h2>
+    <h2 id="codeTitle">Enter the code</h2>
     <p class="hint" id="codeHint"></p>
-    <label id="codeLabel">Kode fra SMS-en</label>
+    <label id="codeLabel">Code from the SMS</label>
     <input type="text" id="code" inputmode="numeric" maxlength="8" placeholder="000000" />
-    <button id="verify">Logg inn</button>
-    <button id="back" class="secondary">Bruk et annet nummer</button>
+    <button id="verify">Log in</button>
+    <button id="back" class="secondary">Use another number</button>
   </div>
 
   <div id="step-devices" class="step">
-    <h2 id="devicesTitle">Velg lader</h2>
+    <h2 id="devicesTitle">Choose a charger</h2>
     <p class="hint" id="devicesHint"></p>
     <div id="devices"></div>
-    <button id="reload" class="secondary">Hent listen på nytt</button>
+    <button id="reload" class="secondary">Reload the list</button>
   </div>
 
   <div id="message"></div>
@@ -145,7 +145,7 @@
     function onHomeyReady(instance) {
       onReadyFired = true;
       if (instance) api = instance;
-      try { if (api && api.ready) api.ready(); } catch (error) { /* ikke fatalt */ }
+      try { if (api && api.ready) api.ready(); } catch (error) { /* not fatal */ }
       boot();
     }
 
@@ -199,8 +199,8 @@
       $('reload').textContent = t('reload');
     }
 
-    // emit() og createDevice() svarer med promise i nyere SDK og med callback
-    // i eldre. Vi tar imot begge.
+    // emit() and createDevice() answer with a promise in newer SDKs and with a
+    // callback in older ones. We accept both.
     function bridge(name, arg, missingMessage) {
       return new Promise(function (resolve, reject) {
         var target = resolveApi();
@@ -228,8 +228,8 @@
       });
     }
 
-    // bridge() sender bare ett argument videre, så emit trenger sin egen vei
-    // fordi den tar både hendelsesnavn og data.
+    // bridge() passes only one argument on, so emit needs its own path because
+    // it takes both an event name and data.
     function emitEvent(event, data) {
       return new Promise(function (resolve, reject) {
         var target = resolveApi();
@@ -264,7 +264,7 @@
           var result = target.done();
           if (result && typeof result.catch === 'function') result.catch(function () {});
         }
-      } catch (error) { /* visningen lukkes uansett av brukeren */ }
+      } catch (error) { /* the user closes the view anyway */ }
     }
 
     function sendCode() {
@@ -317,8 +317,8 @@
       });
     }
 
-    // Enhetslisten hentes hit i stedet for gjennom list_devices-malen, som
-    // aldri kaller handleren sin når man navigerer til den herfra.
+    // The device list is fetched here instead of through the list_devices
+    // template, which never calls its handler when navigated to from here.
     function loadDevices() {
       showStep('step-devices');
       say(t('loading'));
@@ -331,15 +331,15 @@
         if (!list.length) {
           say(t('none'), 'bad');
 
-          // Vis hva CloudCharge faktisk svarte, rett på skjermen. Da holder det
-          // med et skjermbilde — brukeren slipper å lete opp en diagnoserapport.
+          // Show what CloudCharge actually answered, right on the screen. Then a
+          // screenshot is enough: the user need not look up a diagnostics report.
           emitEvent('empty_reason', {}).then(function (shape) {
             if (!shape) return;
             var note = document.createElement('small');
             note.className = 'shape';
             note.textContent = 'CloudCharge: ' + shape;
             $('devices').appendChild(note);
-          }).catch(function () { /* detaljen er en bonus, ikke et krav */ });
+          }).catch(function () { /* the detail is a bonus, not a requirement */ });
 
           return;
         }
@@ -374,7 +374,7 @@
 
       try {
         if (target && target.getLanguage && target.getLanguage() === 'no') lang = 'no';
-      } catch (error) { /* beholder engelsk */ }
+      } catch (error) { /* keeps English */ }
 
       applyStrings();
       showStep('step-phone');
@@ -403,7 +403,7 @@
           return;
         }
         loadDevices();
-      }).catch(function () { /* logger inn på vanlig måte */ });
+      }).catch(function () { /* logs in the normal way */ });
 
       try { if (target && target.ready && !onReadyFired) target.ready(); } catch (error) { /* ok */ }
     }

@@ -9,10 +9,11 @@ const {
   normalizePhoneNumber,
 } = require('../../lib/cloudcharge-config');
 
-// Formen på et API-svar for diagnostikk: nøkkelnavn og antall, aldri verdier,
-// siden svarene inneholder tokens. Vises i paringsskjermen ved tomt resultat.
-// Teksten her er teknisk og med vilje engelsk: den vises i paringsvisningen på
-// alle språk, og skal kopieres inn i en feilrapport. «(ingenting)» hjalp ingen.
+// The shape of an API response for diagnostics: key names and counts, never
+// values, since the responses contain tokens. Shown on the pairing screen on an
+// empty result. The text here is technical and deliberately English: it appears
+// in the pairing view in all languages and is meant to be copied into a bug
+// report. "(nothing)" helped no one.
 function describeShape(payload) {
   if (payload === null || payload === undefined) return '(empty)';
   if (Array.isArray(payload)) return `[${payload.length}]`;
@@ -23,7 +24,7 @@ function describeShape(payload) {
   return shape || '(no fields)';
 }
 
-// CloudCharge-feilkoder oversatt til noe paringsdialogen kan vise.
+// CloudCharge error codes translated to something the pairing dialog can show.
 const ERROR_KEYS = {
   invalid_phone_number: 'pair.errors.invalid_phone',
   invalid_code: 'pair.errors.invalid_code',
@@ -37,29 +38,29 @@ class DefaChargerDriver extends Homey.Driver {
     this.registerPairHandlers(session, 'pair');
   }
 
-  // Ingen onRepair her med vilje. Innloggingen er app-global og deles av alle
-  // ladere, så den hører hjemme i appinnstillingene — ikke i en reparasjon av
-  // én enhet. Enhetene blir tilgjengelige igjen av seg selv ved neste
-  // vellykkede polling.
+  // Deliberately no onRepair here. The login is app-global and shared by all
+  // chargers, so it belongs in the app settings, not in a repair of a single
+  // device. The devices become available again by themselves on the next
+  // successful poll.
 
   registerPairHandlers(session, mode) {
     let phoneNumber = '';
 
-    // Er vi allerede innlogget, hopper visningen rett til enhetsvalget.
+    // If we are already logged in, the view jumps straight to device selection.
     session.setHandler('check_session', async () => {
       const client = this.homey.app.getClient();
 
       if (!client.hasSession()) {
-        this.log('check_session: ingen lagret sesjon');
+        this.log('check_session: no stored session');
         return { ready: false, mode };
       }
 
       try {
         await client.getMyChargers();
-        this.log('check_session: lagret sesjon er gyldig');
+        this.log('check_session: the stored session is valid');
         return { ready: true, mode };
       } catch (error) {
-        this.log('check_session: lagret sesjon virker ikke lenger:', error.message);
+        this.log('check_session: the stored session no longer works:', error.message);
         return { ready: false, mode };
       }
     });
@@ -72,17 +73,17 @@ class DefaChargerDriver extends Homey.Driver {
       phoneNumber = normalizePhoneNumber(phone);
 
       try {
-        // Alltid DEFA Power-tokenet, aldri det lagrede. CloudCharge-tokenet
-        // svarer 200 OK og oppretter en gyldig loginAttempt, men SMS-en kommer
-        // aldri fram — så en bruker som hadde valgt CloudCharge-plassen fikk
-        // «kode sendt» og ventet forgjeves. Innløsningen under bruker fortsatt
-        // den valgte plassen; det er hele poenget med å skille de to.
+        // Always the DEFA Power token, never the stored one. The CloudCharge
+        // token answers 200 OK and creates a valid loginAttempt, but the SMS
+        // never arrives, so a user who had chosen the CloudCharge slot got
+        // "code sent" and waited in vain. The redemption below still uses the
+        // chosen slot; that is the whole point of keeping the two apart.
         await this.homey.app.getClient().sendSmsCode(phoneNumber, DEFAULT_DEV_TOKEN);
       } catch (error) {
         throw this.translate(error);
       }
 
-      this.log(`SMS-kode bestilt for ${phoneNumber.slice(0, 4)}…`);
+      this.log(`SMS code requested for ${phoneNumber.slice(0, 4)}…`);
       return { phone: phoneNumber };
     });
 
@@ -98,18 +99,18 @@ class DefaChargerDriver extends Homey.Driver {
       }
 
       this.homey.app.saveSession(credentials);
-      this.log('Innlogget på CloudCharge');
+      this.log('Logged in to CloudCharge');
       return { ok: true, mode };
     });
 
-    // Enhetslisten hentes hit i stedet for gjennom list_devices-malen. Malen
-    // kaller aldri handleren sin når man navigerer til den fra en egen
-    // visning, og visningen ble bare stående blank.
+    // The device list is fetched here instead of through the list_devices
+    // template. The template never calls its handler when you navigate to it
+    // from a custom view, and the view just stayed blank.
     session.setHandler('list_connectors', async () => this.listConnectors());
 
-    // Vises i paringsskjermen når lista er tom. Uten dette må brukeren finne
-    // fram til en diagnoserapport for å fortelle hva som skjedde, og da kommer
-    // rapporten sjelden. Kun formen på svaret — nøkkelnavn og antall.
+    // Shown on the pairing screen when the list is empty. Without this the user
+    // has to dig up a diagnostics report to say what happened, and then the
+    // report rarely comes. Only the shape of the response: key names and counts.
     session.setHandler('empty_reason', async () => this._lastEmptyShape || '');
   }
 
@@ -124,19 +125,19 @@ class DefaChargerDriver extends Homey.Driver {
 
   async listConnectors() {
     const client = this.homey.app.getClient();
-    this.log(`list_connectors kjører — sesjon: ${client.hasSession() ? 'ja' : 'nei'}`);
+    this.log(`list_connectors running, session: ${client.hasSession() ? 'yes' : 'no'}`);
 
-    // En lader kan ligge i én av to lister, og ikke nødvendigvis i begge:
-    //   /mychargers       — ladere du har fått tilgang til
-    //   /chargers/private — dine egne private ladepunkt
-    // ha-defa-power slår sammen begge for å finne ladere, og en bruker har
-    // meldt om en lader som er usynlig i /mychargers. Derfor spørres begge, og
-    // bare /mychargers får velte paringen hvis den feiler.
+    // A charger can be in one of two lists, and not necessarily in both:
+    //   /mychargers       : chargers you have been given access to
+    //   /chargers/private : your own private charge points
+    // ha-defa-power merges both to find chargers, and a user has reported a
+    // charger that is invisible in /mychargers. So both are queried, and only
+    // /mychargers is allowed to fail the pairing.
     let chargers;
     try {
       chargers = await client.getMyChargers();
     } catch (error) {
-      this.error('list_connectors: /mychargers feilet', error.code || '', error.message);
+      this.error('list_connectors: /mychargers failed', error.code || '', error.message);
       throw this.translate(error);
     }
 
@@ -146,30 +147,30 @@ class DefaChargerDriver extends Homey.Driver {
       priv = await client.getPrivateChargers();
       privShape = describeShape(priv);
     } catch (error) {
-      this.error('/chargers/private feilet', error.code || '', error.message);
+      this.error('/chargers/private failed', error.code || '', error.message);
     }
 
     const found = pickConnectorsFrom(chargers, priv);
 
-    // Homeys egen list_devices-mal filtrerer bort alt som alt er lagt til. Vi
-    // bygger lista selv, så filtreringen må gjøres her — ellers kan samme lader
-    // legges til to ganger.
+    // Homey's own list_devices template filters out everything already added.
+    // We build the list ourselves, so the filtering has to happen here,
+    // otherwise the same charger can be added twice.
     const paired = new Set(this.getDevices().map((device) => device.getData().id));
     const connectors = found.filter((connector) => !paired.has(connector.id));
 
     this.log(
-      `Fant ${found.length} ladepunkt(er), ${connectors.length} ikke lagt til ennå — `
+      `Found ${found.length} charge point(s), ${connectors.length} not yet added, `
       + `mychargers: ${describeShape(chargers)}, private: ${privShape}`,
     );
 
-    // Formen tas bare vare på når kontoen faktisk ikke ga noen ladere. Var det
-    // filtreringen over som tømte lista, er det ikke noe galt å diagnostisere.
+    // The shape is only kept when the account really yielded no chargers. If the
+    // filtering above emptied the list, there is nothing wrong to diagnose.
     this._lastEmptyShape = found.length === 0
       ? `mychargers: ${describeShape(chargers)} | private: ${privShape}`
       : null;
 
-    // «Kontoen har ingen ladere» ville vært direkte feil her. Visningen viser
-    // feilmeldinger i rødt allerede, så den sanne beskjeden går den veien.
+    // "The account has no chargers" would be plain wrong here. The view already
+    // shows error messages in red, so the true message goes that way.
     if (found.length > 0 && connectors.length === 0) {
       throw new Error(this.homey.__('pair.errors.all_paired'));
     }
@@ -177,12 +178,12 @@ class DefaChargerDriver extends Homey.Driver {
     return connectors.map((connector) => ({
       name: connector.name,
       data: {
-        // connector.id er det stabile ID-et og brukes i /connector/{id}/…
+        // connector.id is the stable ID and is used in /connector/{id}/…
         id: connector.id,
       },
       store: {
-        // alias er en annen verdi enn id, og den eneste som virker mot
-        // /charging/start og /charging/stop.
+        // alias is a different value from id, and the only one that works with
+        // /charging/start and /charging/stop.
         alias: connector.alias,
         chargePointId: connector.chargePointId,
       },

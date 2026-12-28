@@ -211,10 +211,10 @@
         result.className = className || '';
       }
 
-      // Feilmeldingene fra appen er på norsk — de er skrevet for loggen, ikke
-      // for et engelsk UI. Derfor oversettes den stabile koden, og faller vi
-      // gjennom, viser vi koden selv. Den er språknøytral og nyttig i en
-      // feilrapport; den norske setningen var ingen av delene.
+      // The error messages from the app are written for the log, not for a UI in
+      // the user's language. So the stable code is translated, and if we fall
+      // through we show the code itself. It is language-neutral and useful in a
+      // bug report; the log sentence was neither.
       function describe(response) {
         const code = response && response.code;
         const key = ERROR_KEYS[code];
