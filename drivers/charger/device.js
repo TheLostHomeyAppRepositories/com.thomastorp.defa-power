@@ -1,6 +1,8 @@
 'use strict';
 
 const Homey = require('homey');
+const { stepMeter, raiseFloor } = require('../../lib/meter-baseline');
+
 const {
   toCapabilityValues,
   isCharging,
@@ -46,6 +48,13 @@ const CLU_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
 // just because the CLU is off.
 const CLU_ONLY_CAPABILITIES = ['defa_plug_and_charge', 'defa_charge_offline'];
 
+// Homey's language codes are valid BCP 47 tags on their own, so they go straight
+// to Intl. Only two need help: "no" is not a formatting locale (nb is), and
+// English is pinned to en-GB for a day-first date. This used to be a choice
+// between those two alone, which left the other eleven languages reading an
+// English date once the app was translated.
+const DATE_LOCALES = { no: 'nb-NO', en: 'en-GB' };
+
 class DefaChargerDevice extends Homey.Device {
   async onInit() {
     const store = this.getStore();
@@ -55,6 +64,8 @@ class DefaChargerDevice extends Homey.Device {
     this._pollTimer = null;
     this._stopped = false;
     this._previous = null;
+    this._meterState = this.getStoreValue('meterFloor') || null;
+    this._meterFloorChecked = false;
     this._lastSessionEnergy = 0;
     this._liveConsumptionStarted = false;
     // When the lifetime meter last rose. The only independent proof that the
@@ -201,6 +212,11 @@ class DefaChargerDevice extends Homey.Device {
 
       const raw = toCapabilityValues(data);
 
+      // Before anything downstream looks at the meter. Everything from here on,
+      // including the rise detection that decides whether the charger is
+      // delivering, must see one consistent number.
+      await this.guardMeter(raw);
+
       // The lifetime meter decides when the session-based fields are empty. See
       // lib/device-transitions.js for why this is necessary.
       if (meterRose(this._previous, raw)) this._lastMeterRiseAt = Date.now();
@@ -230,6 +246,75 @@ class DefaChargerDevice extends Homey.Device {
       this._polling = false;
       this.schedulePoll(nextInterval);
     }
+  }
+
+  // CloudCharge can report a lifetime meter of 0 for a charger whose own meter
+  // is fine: measured here, 0 from the cloud against 7367.79 kWh on the
+  // charger's EM111. Writing that 0 would throw away the user's history and
+  // skew Homey's energy statistics, so the reading is kept from falling below
+  // what we already know. See lib/meter-baseline.js for why this is a floor and
+  // never an offset.
+  async guardMeter(raw) {
+    let result = stepMeter(this._meterState, raw.meter_power);
+
+    if (result.held) {
+      // Loud on purpose. Quietly rewriting someone's meter is worse than the
+      // bug it works around.
+      this.log(
+        `CloudCharge reported ${result.held.raw} kWh against a known `
+        + `${result.held.floor} kWh: keeping the higher figure`,
+      );
+    }
+
+    // A plain 0 matters as much as a drop. A Homey that was set up after the
+    // cloud lost the meter has no floor to fall from, so nothing would ever
+    // look wrong and the history would never be consulted.
+    if (result.held || result.reported === 0) {
+      const raised = await this.recoverMeterFloor();
+
+      if (raised) {
+        await this.rememberMeterState(raised);
+        result = stepMeter(raised, raw.meter_power);
+      }
+    }
+
+    if (result.reported !== null) raw.meter_power = result.reported;
+
+    await this.rememberMeterState(result.state);
+  }
+
+  // The charger's own meter survives in the session history, so a Homey that
+  // has been showing 0 since before it was installed can still be put right.
+  // Once per start: 421 sessions is not a request for a polling loop.
+  async recoverMeterFloor() {
+    if (this._meterFloorChecked) return null;
+    this._meterFloorChecked = true;
+
+    try {
+      const transactions = await this.client().getTransactions();
+      const raised = raiseFloor(this._meterState, transactions);
+
+      if (raised) {
+        this.log(`The session history puts the meter at ${raised.floor} kWh — restoring it`);
+      }
+
+      return raised;
+    } catch (error) {
+      // Never fatal: whatever floor we already have still beats a 0.
+      this.error('Could not read the session history', error.message);
+      return null;
+    }
+  }
+
+  async rememberMeterState(state) {
+    const before = this._meterState && this._meterState.floor;
+    this._meterState = state;
+
+    if (before === state.floor) return;
+
+    await this.setStoreValue('meterFloor', state).catch((error) => {
+      this.error('Could not store the meter floor', error.message);
+    });
   }
 
   async applyValues(values) {
@@ -414,7 +499,8 @@ class DefaChargerDevice extends Homey.Device {
       // The full stop in the Norwegian month abbreviation is removed, since the
       // comma takes that role here.
       if (!this._dateFormatter) {
-        const locale = this.homey.i18n.getLanguage() === 'no' ? 'nb-NO' : 'en-GB';
+        const language = this.homey.i18n.getLanguage();
+        const locale = DATE_LOCALES[language] || language || 'en-GB';
         const timeZone = this.homey.clock.getTimezone();
 
         this._dateFormatter = new Intl.DateTimeFormat(locale, {

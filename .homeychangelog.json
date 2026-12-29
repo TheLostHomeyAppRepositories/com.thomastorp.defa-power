@@ -116,5 +116,20 @@
     "pl": "Aplikacja sprawdza teraz, czy pod adresem naprawdę jest Twoja ładowarka, zanim wyśle kod PIN konfiguratora, więc błędnie wpisany adres go nie otrzyma.",
     "ko": "이제 앱은 구성 도구 PIN을 보내기 전에 해당 주소가 실제로 내 충전기인지 확인합니다. 잘못 입력한 주소는 PIN을 받을 수 없습니다.",
     "ar": "يتحقق التطبيق الآن من أن العنوان هو شاحنك فعلاً قبل إرسال رمز PIN الخاص بأداة الإعداد، حتى لا يصل العنوان المكتوب خطأً إليه."
+  },
+  "1.1.16": {
+    "en": "The lifetime meter no longer drops to zero when CloudCharge loses it. The reading is kept from falling below what the charger has already delivered, and the total is restored from the session history.",
+    "no": "Levetidsmåleren faller ikke lenger til null når CloudCharge mister den. Avlesningen holdes fra å synke under det laderen allerede har levert, og totalen hentes tilbake fra ladehistorikken.",
+    "nl": "De levensduurmeter valt niet meer terug naar nul wanneer CloudCharge hem kwijtraakt. De meterstand kan niet lager worden dan wat de lader al heeft geleverd, en het totaal wordt hersteld uit de laadgeschiedenis.",
+    "de": "Der Gesamtzähler fällt nicht mehr auf null, wenn CloudCharge ihn verliert. Der Wert kann nicht unter das sinken, was die Wallbox bereits geliefert hat, und die Summe wird aus dem Ladeverlauf wiederhergestellt.",
+    "fr": "Le compteur total ne retombe plus à zéro quand CloudCharge le perd. La valeur ne peut pas descendre sous ce que la borne a déjà délivré, et le total est rétabli à partir de l'historique des sessions.",
+    "it": "Il contatore totale non scende più a zero quando CloudCharge lo perde. La lettura non può scendere sotto quanto la stazione ha già erogato e il totale viene recuperato dallo storico delle ricariche.",
+    "sv": "Livstidsmätaren faller inte längre till noll när CloudCharge tappar bort den. Avläsningen kan inte sjunka under det laddaren redan levererat, och totalen hämtas tillbaka från laddhistoriken.",
+    "es": "El contador total ya no cae a cero cuando CloudCharge lo pierde. La lectura no puede bajar de lo que el cargador ya ha entregado, y el total se recupera del historial de cargas.",
+    "da": "Levetidsmåleren falder ikke længere til nul, når CloudCharge mister den. Aflæsningen kan ikke komme under det, laderen allerede har leveret, og totalen hentes tilbage fra opladningshistorikken.",
+    "ru": "Счётчик за всё время больше не обнуляется, когда CloudCharge теряет его значение. Показание не может опуститься ниже того, что станция уже отдала, а итог восстанавливается из истории зарядок.",
+    "pl": "Licznik całkowity nie spada już do zera, gdy CloudCharge go gubi. Odczyt nie może zejść poniżej tego, co ładowarka już wydała, a suma jest odtwarzana z historii ładowań.",
+    "ko": "CloudCharge가 값을 잃어도 누적 계량기가 0으로 떨어지지 않습니다. 충전기가 이미 공급한 양보다 낮아지지 않으며, 충전 기록에서 총량을 복구합니다.",
+    "ar": "لم يعد العداد التراكمي يسقط إلى الصفر عندما تفقده CloudCharge. لا يمكن للقراءة أن تنخفض دون ما سلّمه الشاحن فعلاً، ويُستعاد الإجمالي من سجل جلسات الشحن."
   }
 }

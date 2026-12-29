@@ -125,6 +125,13 @@ function build({ data = operationalData(), fail = null } = {}) {
   device.getSettings = () => ({});
   device.hasCapability = (id) => CAPABILITIES.includes(id);
   device.setCapabilityValue = async (id, value) => { written.set(id, value); };
+
+  // The device keeps the meter floor in its store. Without these the poll
+  // throws before it ever reaches the values it is meant to apply.
+  const store = new Map();
+  device.getStoreValue = (key) => (store.has(key) ? store.get(key) : null);
+  device.setStoreValue = async (key, value) => { store.set(key, value); };
+  device.unsetStoreValue = async (key) => { store.delete(key); };
   device.getCapabilityValue = (id) => written.get(id);
   device.getAvailable = () => true;
   device.setAvailable = async () => { availability.push(true); };
@@ -202,4 +209,128 @@ test('a failing fetch marks the device unavailable after enough attempts', async
 
   assert.ok(device._consecutiveFailures >= 5);
   assert.ok(availability.includes(false), 'the device should be marked unavailable');
+});
+
+// --- The displayed timestamp -----------------------------------------------
+//
+// "Last update" is the one string the app formats itself. The language used to
+// be a choice between Norwegian and English, which meant the other eleven
+// languages read an English date once the app was translated. Verified against
+// Homey Pro: its Node carries the full locale data, so these tags really do
+// produce localised months and not a silent English fallback.
+
+function timestampIn(language, timeZone = 'Europe/Oslo') {
+  const device = new DefaChargerDevice();
+
+  device.homey = {
+    i18n: { getLanguage: () => language },
+    clock: { getTimezone: () => timeZone },
+  };
+
+  return device.timestamp();
+}
+
+test('every supported language gets its own date, not an English one', () => {
+  const english = timestampIn('en');
+
+  for (const language of ['no', 'nl', 'de', 'fr', 'it', 'sv', 'es', 'da', 'ru', 'pl', 'ko', 'ar']) {
+    assert.notStrictEqual(timestampIn(language), english,
+      `${language} fell back to the English date`);
+  }
+});
+
+test('the non-latin languages are really translated', () => {
+  assert.match(timestampIn('ko'), /\uc6d4/, 'Korean should name the month with 월');
+  assert.match(timestampIn('ru'), /[\u0400-\u04FF]/, 'Russian should be Cyrillic');
+  assert.match(timestampIn('ar'), /[\u0600-\u06FF]/, 'Arabic should be Arabic script');
+});
+
+test('"no" is mapped to nb: it is a language, not a formatting locale', () => {
+  // Intl silently falls back on "no" in some builds, which would quietly undo
+  // the Norwegian formatting this app has always had.
+  const expected = new Intl.DateTimeFormat('nb-NO', {
+    timeZone: 'Europe/Oslo', day: 'numeric', month: 'short',
+  }).format(new Date()).replace(/\.$/, '');
+
+  assert.ok(timestampIn('no').startsWith(expected));
+});
+
+test('an unknown language degrades to a readable date instead of throwing', () => {
+  const stamp = timestampIn('zz');
+  assert.strictEqual(typeof stamp, 'string');
+  assert.ok(stamp.length > 0);
+});
+
+test('the timezone follows the Homey, not the machine the app runs on', () => {
+  const oslo = timestampIn('en', 'Europe/Oslo');
+  const auckland = timestampIn('en', 'Pacific/Auckland');
+
+  // Same instant, two clocks: if the timezone were ignored these would match
+  // for all but a sliver of the day.
+  assert.notStrictEqual(oslo, auckland);
+});
+
+// --- The meter floor, through a real poll ----------------------------------
+
+test('a poll does not write a cloud zero over a known meter', async () => {
+  const { device, written, logged } = build({ data: operationalData({ meterValue: 0 }) });
+
+  device._meterState = { floor: 7367.7 };
+  device.client = () => ({
+    getOperationalData: async () => operationalData({ meterValue: 0 }),
+    startLiveConsumption: async () => {},
+    getTransactions: async () => [{ meterEnd: 7367.7 }],
+  });
+
+  await device.poll();
+
+  assert.equal(written.get('meter_power'), 7367.7, 'the total must survive the cloud forgetting it');
+  assert.ok(logged.some((line) => line.includes('keeping the higher figure')),
+    'rewriting the meter has to be logged, not silent');
+});
+
+test('a poll follows the meter back up the moment the cloud recovers', async () => {
+  const { device, written } = build({ data: operationalData({ meterValue: 7400 }) });
+
+  device._meterState = { floor: 7367.7 };
+
+  await device.poll();
+
+  assert.equal(written.get('meter_power'), 7400, 'no offset is ever added');
+  assert.equal(device._meterState.floor, 7400);
+});
+
+test('the session history lifts a Homey that has been showing zero', async () => {
+  const { device, written } = build({ data: operationalData({ meterValue: 0 }) });
+
+  device._meterState = { floor: 0 };
+  device.client = () => ({
+    getOperationalData: async () => operationalData({ meterValue: 0 }),
+    startLiveConsumption: async () => {},
+    getTransactions: async () => [{ meterEnd: 132.8 }, { meterEnd: 7367.7 }],
+  });
+
+  // The floor starts at 0, so the first poll has nothing to hold on to and the
+  // history is never consulted. The second one has.
+  await device.poll();
+  await device.poll();
+
+  assert.equal(device._meterState.floor, 7367.7);
+  assert.equal(written.get('meter_power'), 7367.7);
+});
+
+test('a failing history lookup never breaks the poll', async () => {
+  const { device, errors } = build({ data: operationalData({ meterValue: 0 }) });
+
+  device._meterState = { floor: 7367.7 };
+  device.client = () => ({
+    getOperationalData: async () => operationalData({ meterValue: 0 }),
+    startLiveConsumption: async () => {},
+    getTransactions: async () => { throw new Error('CloudCharge is down'); },
+  });
+
+  await device.poll();
+
+  assert.ok(errors.some((line) => line.includes('Could not read the session history')));
+  assert.ok(!errors.some((line) => line.includes('in a row')), 'the poll itself must still succeed');
 });
