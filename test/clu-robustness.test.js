@@ -44,7 +44,7 @@ function statefulClu({ sessionValidator } = {}) {
         return { status: 200, headers: {}, body: JSON.stringify(state) };
       }
       if (key === 'GET /get-status') {
-        return { status: 200, headers: {}, body: JSON.stringify([{ id: 'name', value: 'T' }, { id: 'company', value: 'G' }]) };
+        return { status: 200, headers: {}, body: JSON.stringify([{ id: 'CLUType', value: 'homeCLU' }, { id: 'name', value: 'T' }, { id: 'company', value: 'G' }]) };
       }
       if (key === 'POST /set-homeCLU') {
         if (sessionValidator && !sessionValidator(request.headers.Cookie, session)) {
@@ -161,11 +161,19 @@ test('a login without a session cookie fails loudly instead of sending Cookie: n
   const client = new CluClient({
     host: '192.168.10.60',
     pin: '123456',
-    request: async () => ({
-      status: 200,
-      headers: {}, // no set-cookie
-      body: JSON.stringify({ success: true, user: { name: 'T', company: 'G' } }),
-    }),
+    request: async (request) => {
+      // The identity probe runs before the login, so it needs a real answer:
+      // this test is about the missing cookie, not about the probe.
+      if (request.path === '/get-status') {
+        return { status: 200, headers: {}, body: JSON.stringify([{ id: 'CLUType', value: 'homeCLU' }]) };
+      }
+
+      return {
+        status: 200,
+        headers: {}, // no set-cookie
+        body: JSON.stringify({ success: true, user: { name: 'T', company: 'G' } }),
+      };
+    },
   });
 
   await assert.rejects(
@@ -190,7 +198,7 @@ test('a wrong PIN still surfaces as bad_pin, not an infinite retry', async () =>
         return { status: 200, headers: {}, body: JSON.stringify(BASE_CONFIG) };
       }
       if (request.path === '/get-status') {
-        return { status: 200, headers: {}, body: JSON.stringify([{ id: 'name', value: 'T' }]) };
+        return { status: 200, headers: {}, body: JSON.stringify([{ id: 'CLUType', value: 'homeCLU' }, { id: 'name', value: 'T' }]) };
       }
       return { status: 403, headers: {}, body: '' };
     },

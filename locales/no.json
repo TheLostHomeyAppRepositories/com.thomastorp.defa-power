@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "Laderen har flere ladepunkter, og appen vet ikke hvilket som hører til denne enheten.",
     "clu_bad_pin": "Laderen godtok ikke PIN-koden. Sjekk PIN for konfiguratoren i enhetsinnstillingene.",
     "clu_unreachable": "Får ikke kontakt med laderen på det lokale nettverket. Sjekk IP-adressen i enhetsinnstillingene.",
+    "clu_not_a_charger": "Adressen svarte ikke som en DEFA-lader, så PIN-koden ble ikke sendt. Sjekk IP-adressen i enhetsinnstillingene.",
     "start_forbidden": "CloudCharge avviste å starte lading. Står bilen tilkoblet og lader allerede, ble økten sannsynligvis startet av laderen selv gjennom Plug & Charge. Da regner ikke CloudCharge den som din, og lar deg ikke overta den. Ellers: sjekk at laderen er delt med kontoen din og at bilen står tilkoblet.",
     "eco_read_failed": "Kunne ikke lese gjeldende eco-oppsett fra CloudCharge, så ingenting ble endret. Prøv igjen om litt.",
     "clu_refused": "Laderen avviste forespørselen. Prøv igjen om litt, og sjekk PIN for konfiguratoren hvis det gjentar seg.",

@@ -101,5 +101,20 @@
   "0.1.0": {
     "en": "First version. Monitor and control a DEFA Power charger through the CloudCharge API.",
     "no": "Første versjon. Overvåk og styr en DEFA Power-lader gjennom CloudCharge-API-et."
+  },
+  "1.1.15": {
+    "en": "The app now checks that the address really is your charger before it sends the configurator PIN, so a mistyped address cannot receive it.",
+    "no": "Appen sjekker nå at adressen faktisk er laderen din før den sender PIN-koden til konfiguratoren, så en feilskrevet adresse ikke kan få den.",
+    "nl": "De app controleert nu of het adres echt je lader is voordat de pincode van de configurator wordt verzonden, zodat een verkeerd getypt adres die niet kan ontvangen.",
+    "de": "Die App prüft jetzt, ob die Adresse wirklich deine Wallbox ist, bevor sie die PIN des Konfigurators sendet. So kann eine vertippte Adresse sie nicht erhalten.",
+    "fr": "L'app vérifie maintenant que l'adresse est bien votre borne avant d'envoyer le code PIN du configurateur, pour qu'une adresse mal saisie ne puisse pas le recevoir.",
+    "it": "L'app ora verifica che l'indirizzo sia davvero la tua stazione prima di inviare il PIN del configuratore, così un indirizzo digitato male non può riceverlo.",
+    "sv": "Appen kontrollerar nu att adressen verkligen är din laddare innan den skickar konfiguratorns PIN-kod, så att en felskriven adress inte kan få den.",
+    "es": "La app ahora comprueba que la dirección sea realmente tu cargador antes de enviar el PIN del configurador, para que una dirección mal escrita no pueda recibirlo.",
+    "da": "Appen tjekker nu, at adressen virkelig er din lader, før den sender konfiguratorens pinkode, så en forkert indtastet adresse ikke kan få den.",
+    "ru": "Приложение теперь проверяет, что по адресу действительно находится ваша станция, прежде чем отправить PIN-код конфигуратора, чтобы ошибочно введённый адрес не мог его получить.",
+    "pl": "Aplikacja sprawdza teraz, czy pod adresem naprawdę jest Twoja ładowarka, zanim wyśle kod PIN konfiguratora, więc błędnie wpisany adres go nie otrzyma.",
+    "ko": "이제 앱은 구성 도구 PIN을 보내기 전에 해당 주소가 실제로 내 충전기인지 확인합니다. 잘못 입력한 주소는 PIN을 받을 수 없습니다.",
+    "ar": "يتحقق التطبيق الآن من أن العنوان هو شاحنك فعلاً قبل إرسال رمز PIN الخاص بأداة الإعداد، حتى لا يصل العنوان المكتوب خطأً إليه."
   }
 }

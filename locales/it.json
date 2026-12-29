@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "La stazione ha più punti di ricarica e l'app non riesce a capire quale appartenga a questo dispositivo.",
     "clu_bad_pin": "La stazione non ha accettato il PIN. Controlla il PIN del configuratore nelle impostazioni del dispositivo.",
     "clu_unreachable": "La stazione non è raggiungibile sulla tua rete locale. Controlla l'indirizzo IP nelle impostazioni del dispositivo.",
+    "clu_not_a_charger": "Questo indirizzo non ha risposto come una stazione DEFA, quindi il PIN non è stato inviato. Controlla l'indirizzo IP nelle impostazioni del dispositivo.",
     "start_forbidden": "CloudCharge ha rifiutato di avviare la carica. Se un'auto è collegata e sta già caricando, con ogni probabilità la sessione è stata avviata dalla stazione stessa tramite Plug & Charge: CloudCharge non la considera tua e non ti permette di prenderne il controllo. Altrimenti verifica che la stazione sia condivisa con il tuo account e che l'auto sia collegata.",
     "eco_read_failed": "Non è stato possibile leggere da CloudCharge la configurazione attuale della modalità eco, quindi non è stato cambiato nulla. Riprova tra poco.",
     "clu_refused": "La stazione ha rifiutato la richiesta. Riprova tra poco e controlla il PIN del configuratore se continua a succedere.",

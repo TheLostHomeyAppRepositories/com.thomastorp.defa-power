@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "Die Wallbox hat mehrere Ladepunkte und die App kann nicht erkennen, welcher zu diesem Gerät gehört.",
     "clu_bad_pin": "Die Wallbox hat die PIN nicht akzeptiert. Prüfe die Konfigurator-PIN in den Geräteeinstellungen.",
     "clu_unreachable": "Die Wallbox ist in deinem lokalen Netzwerk nicht erreichbar. Prüfe die IP-Adresse in den Geräteeinstellungen.",
+    "clu_not_a_charger": "Diese Adresse hat nicht wie eine DEFA-Wallbox geantwortet, deshalb wurde die PIN nicht gesendet. Prüfe die IP-Adresse in den Geräteeinstellungen.",
     "start_forbidden": "CloudCharge hat den Start des Ladevorgangs abgelehnt. Ist ein Fahrzeug angeschlossen und lädt bereits, wurde die Ladung höchstwahrscheinlich von der Wallbox selbst über Plug & Charge gestartet; CloudCharge zählt sie dann nicht als deine und lässt dich sie nicht übernehmen. Prüfe sonst, ob die Wallbox mit deinem Konto geteilt ist und das Fahrzeug angeschlossen ist.",
     "eco_read_failed": "Die aktuelle Eco-Modus-Konfiguration konnte nicht von CloudCharge gelesen werden, daher wurde nichts geändert. Versuche es gleich noch einmal.",
     "clu_refused": "Die Wallbox hat die Anfrage abgelehnt. Versuche es gleich noch einmal und prüfe die Konfigurator-PIN, wenn es weiterhin auftritt.",

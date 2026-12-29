@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "La borne comporte plusieurs points de charge et l'application ne peut pas déterminer lequel correspond à cet appareil.",
     "clu_bad_pin": "La borne n'a pas accepté le code PIN. Vérifiez le code PIN du configurateur dans les réglages de l'appareil.",
     "clu_unreachable": "La borne est injoignable sur votre réseau local. Vérifiez l'adresse IP dans les réglages de l'appareil.",
+    "clu_not_a_charger": "Cette adresse n'a pas répondu comme une borne DEFA, le code PIN n'a donc pas été envoyé. Vérifiez l'adresse IP dans les réglages de l'appareil.",
     "start_forbidden": "CloudCharge a refusé de démarrer la charge. Si une voiture est branchée et charge déjà, la session a très probablement été lancée par la borne elle-même via Plug & Charge : CloudCharge ne la compte pas comme la vôtre et ne vous laisse pas la reprendre. Sinon, vérifiez que la borne est partagée avec votre compte et que la voiture est branchée.",
     "eco_read_failed": "Impossible de lire la configuration actuelle du mode éco depuis CloudCharge : rien n'a été modifié. Réessayez dans un instant.",
     "clu_refused": "La borne a refusé la demande. Réessayez dans un instant et vérifiez le code PIN du configurateur si cela persiste.",

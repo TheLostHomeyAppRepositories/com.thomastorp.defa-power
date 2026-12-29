@@ -126,7 +126,7 @@ function stubClu(config = CONFIG) {
         return {
           status: 200,
           headers: {},
-          body: JSON.stringify([{ id: 'name', value: 'Ola Nordmann' }, { id: 'company', value: 'Eksempel AS' }]),
+          body: JSON.stringify([{ id: 'CLUType', value: 'homeCLU' }, { id: 'name', value: 'Ola Nordmann' }, { id: 'company', value: 'Eksempel AS' }]),
         };
       }
       if (key === 'POST /set-homeCLU') return { status: 200, headers: {}, body: '' };

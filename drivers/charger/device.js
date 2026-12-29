@@ -874,6 +874,7 @@ class DefaChargerDevice extends Homey.Device {
       connector_not_found: 'errors.clu_ambiguous_connector',
       bad_pin: 'errors.clu_bad_pin',
       no_cookie: 'errors.clu_bad_pin',
+      not_a_clu: 'errors.clu_not_a_charger',
       no_host: 'errors.clu_unreachable',
       invalid_json: 'errors.clu_unreachable',
       unreachable: 'errors.clu_unreachable',

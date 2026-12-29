@@ -17,6 +17,9 @@ const CONFIG = {
 };
 
 const STATUS = [
+  // A real CLU identifies itself here, verified against firmware v3.4.0. This is
+  // what authenticate() checks before it sends the PIN anywhere.
+  { id: 'CLUType', value: 'homeCLU' },
   { id: 'serial', value: '00.00.00.0000.00000000.00.00.00.00.0000' },
   { id: 'name', value: 'Ola Nordmann' },
   { id: 'company', value: 'Eksempel AS' },
@@ -58,7 +61,10 @@ test('authenticate posts the pin and keeps the session cookie', async () => {
   const { client, calls } = stubClu();
   const user = await client.authenticate();
 
-  assert.deepStrictEqual(JSON.parse(calls[0].body), { password: '123456' });
+  // Not calls[0]: the identity probe on /get-status comes first, before the PIN
+  // is allowed anywhere near the wire.
+  assert.deepStrictEqual(JSON.parse(find(calls, 'POST', '/auth-user').body), { password: '123456' });
+  assert.strictEqual(calls[0].path, '/get-status', 'the probe must come before the login');
   assert.strictEqual(user.name, 'Ola Nordmann');
 
   // Only name=value should be reused, not Path/HttpOnly.
@@ -165,4 +171,88 @@ test('changing the pin drops the cached cookie', async () => {
 test('no host configured fails before any request', async () => {
   const client = new CluClient({ pin: '123456', request: async () => { throw new Error('should not be called'); } });
   await assert.rejects(() => client.getConfig(), (error) => error.code === 'no_host');
+});
+
+// --- The identity probe ----------------------------------------------------
+//
+// The PIN goes over plain HTTP, so the address has to prove it is a charger
+// before it sees it. The rule is asymmetric on purpose: only an answer that
+// proves it is NOT a charger may block. Everything we cannot tell has to behave
+// exactly as it did before the probe existed, or a slow charger loses local
+// control it has today.
+
+function probeClu(statusRoute) {
+  const calls = [];
+
+  const client = new CluClient({
+    host: '192.168.10.60',
+    pin: '123456',
+    request: async (request) => {
+      calls.push(request);
+      if (request.path === '/get-status') return statusRoute();
+
+      return {
+        status: 200,
+        headers: { 'set-cookie': ['session=abc123'] },
+        body: JSON.stringify({ success: true, user: { name: 'T', company: 'G' } }),
+      };
+    },
+  });
+
+  return { client, calls };
+}
+
+test('the pin is never sent to an address that answers as something else', async () => {
+  const { client, calls } = probeClu(() => ({
+    status: 200,
+    headers: {},
+    body: JSON.stringify({ hello: 'I am a printer' }),
+  }));
+
+  await assert.rejects(() => client.authenticate(), (error) => error.code === 'not_a_clu');
+  assert.strictEqual(calls.filter((call) => call.path === '/auth-user').length, 0,
+    'the PIN must not have left the machine');
+});
+
+test('an HTML page is also proof it is not a charger', async () => {
+  const { client, calls } = probeClu(() => ({
+    status: 200,
+    headers: {},
+    body: '<!doctype html><html><body>Router admin</body></html>',
+  }));
+
+  await assert.rejects(() => client.authenticate(), (error) => error.code === 'not_a_clu');
+  assert.strictEqual(calls.filter((call) => call.path === '/auth-user').length, 0);
+});
+
+test('a timeout does not block the login: unknown is not a reason to refuse', async () => {
+  const { client, calls } = probeClu(() => { throw new Error('socket hang up'); });
+
+  const user = await client.authenticate();
+  assert.strictEqual(user.name, 'T');
+  assert.strictEqual(calls.filter((call) => call.path === '/auth-user').length, 1,
+    'a charger that is briefly unreachable must still work as before');
+});
+
+test('a 401 on the probe counts as confirmation, not as refusal', async () => {
+  const { client, calls } = probeClu(() => ({ status: 401, headers: {}, body: 'Unauthorized' }));
+
+  await client.authenticate();
+  assert.strictEqual(calls.filter((call) => call.path === '/auth-user').length, 1,
+    'something is guarding the address, so something is there');
+});
+
+test('the identity is checked once per client, not before every login', async () => {
+  const { client, calls } = probeClu(() => ({
+    status: 200,
+    headers: {},
+    body: JSON.stringify([{ id: 'CLUType', value: 'homeCLU' }, { id: 'name', value: 'T' }]),
+  }));
+
+  await client.authenticate();
+  client.setPin('999999');
+  await client.authenticate();
+
+  assert.strictEqual(calls.filter((call) => call.path === '/get-status').length, 1);
+  assert.strictEqual(calls.filter((call) => call.path === '/auth-user').length, 2);
 });

@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "De lader heeft meerdere laadpunten en de app kan niet bepalen welk punt bij dit apparaat hoort.",
     "clu_bad_pin": "De lader heeft de pincode niet geaccepteerd. Controleer de pincode van de configurator bij de apparaatinstellingen.",
     "clu_unreachable": "De lader is niet bereikbaar op je lokale netwerk. Controleer het IP-adres bij de apparaatinstellingen.",
+    "clu_not_a_charger": "Dit adres antwoordde niet als een DEFA-lader, dus de pincode is niet verzonden. Controleer het IP-adres bij de apparaatinstellingen.",
     "start_forbidden": "CloudCharge heeft het starten van het laden geweigerd. Staat er een auto aangesloten die al laadt, dan is de sessie waarschijnlijk door de lader zelf gestart via Plug & Charge; CloudCharge telt hem dan niet als die van jou en laat je hem niet overnemen. Controleer anders of de lader met je account is gedeeld en of de auto is aangesloten.",
     "eco_read_failed": "Kon de huidige eco-modusconfiguratie niet van CloudCharge lezen, dus er is niets gewijzigd. Probeer het zo meteen opnieuw.",
     "clu_refused": "De lader heeft het verzoek geweigerd. Probeer het zo meteen opnieuw en controleer de pincode van de configurator als het blijft gebeuren.",

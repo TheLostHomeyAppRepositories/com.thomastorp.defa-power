@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "Ładowarka ma kilka punktów ładowania i aplikacja nie potrafi ustalić, który należy do tego urządzenia.",
     "clu_bad_pin": "Ładowarka nie przyjęła PIN-u. Sprawdź PIN konfiguratora w ustawieniach urządzenia.",
     "clu_unreachable": "Nie można połączyć się z ładowarką w sieci lokalnej. Sprawdź adres IP w ustawieniach urządzenia.",
+    "clu_not_a_charger": "Ten adres nie odpowiedział jak ładowarka DEFA, więc kod PIN nie został wysłany. Sprawdź adres IP w ustawieniach urządzenia.",
     "start_forbidden": "CloudCharge odmówił rozpoczęcia ładowania. Jeśli samochód jest podłączony i już się ładuje, sesję najpewniej uruchomiła sama ładowarka przez Plug & Charge, więc CloudCharge nie liczy jej jako twojej i nie pozwoli jej przejąć. W przeciwnym razie sprawdź, czy ładowarka jest udostępniona twojemu kontu i czy samochód jest podłączony.",
     "eco_read_failed": "Nie udało się odczytać z CloudCharge bieżącej konfiguracji trybu eco, więc nic nie zmieniono. Spróbuj ponownie za chwilę.",
     "clu_refused": "Ładowarka odrzuciła żądanie. Spróbuj ponownie za chwilę, a jeśli to się powtarza, sprawdź PIN konfiguratora.",

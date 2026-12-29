@@ -15,6 +15,7 @@
     "clu_ambiguous_connector": "El cargador tiene varios puntos de carga y la app no puede saber cuál corresponde a este dispositivo.",
     "clu_bad_pin": "El cargador no aceptó el PIN. Revisa el PIN del configurador en los ajustes del dispositivo.",
     "clu_unreachable": "No se puede contactar con el cargador en tu red local. Revisa la dirección IP en los ajustes del dispositivo.",
+    "clu_not_a_charger": "Esa dirección no respondió como un cargador DEFA, así que no se envió el PIN. Revisa la dirección IP en los ajustes del dispositivo.",
     "start_forbidden": "CloudCharge se negó a iniciar la carga. Si hay un coche conectado y ya cargando, lo más probable es que la sesión la haya iniciado el propio cargador mediante Plug & Charge, por lo que CloudCharge no la cuenta como tuya ni te deja tomar el control. Si no, comprueba que el cargador esté compartido con tu cuenta y que el coche esté conectado.",
     "eco_read_failed": "No se pudo leer de CloudCharge la configuración actual del modo eco, así que no se cambió nada. Inténtalo de nuevo en un momento.",
     "clu_refused": "El cargador rechazó la petición. Inténtalo de nuevo en un momento y revisa el PIN del configurador si sigue ocurriendo.",
