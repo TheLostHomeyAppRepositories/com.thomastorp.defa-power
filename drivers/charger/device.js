@@ -292,7 +292,7 @@ class DefaChargerDevice extends Homey.Device {
 
     try {
       const transactions = await this.client().getTransactions();
-      const raised = raiseFloor(this._meterState, transactions);
+      const raised = raiseFloor(this._meterState, transactions, this._connectorId);
 
       if (raised) {
         this.log(`The session history puts the meter at ${raised.floor} kWh — restoring it`);

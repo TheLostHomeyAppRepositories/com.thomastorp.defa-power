@@ -279,7 +279,7 @@ test('a poll does not write a cloud zero over a known meter', async () => {
   device.client = () => ({
     getOperationalData: async () => operationalData({ meterValue: 0 }),
     startLiveConsumption: async () => {},
-    getTransactions: async () => [{ meterEnd: 7367.7 }],
+    getTransactions: async () => [{ connectorUuid: 'c1', meterEnd: 7367.7 }],
   });
 
   await device.poll();
@@ -307,7 +307,7 @@ test('the session history lifts a Homey that has been showing zero', async () =>
   device.client = () => ({
     getOperationalData: async () => operationalData({ meterValue: 0 }),
     startLiveConsumption: async () => {},
-    getTransactions: async () => [{ meterEnd: 132.8 }, { meterEnd: 7367.7 }],
+    getTransactions: async () => [{ connectorUuid: 'c1', meterEnd: 132.8 }, { connectorUuid: 'c1', meterEnd: 7367.7 }, { connectorUuid: 'another-charger', meterEnd: 90000 }],
   });
 
   // The floor starts at 0, so the first poll has nothing to hold on to and the

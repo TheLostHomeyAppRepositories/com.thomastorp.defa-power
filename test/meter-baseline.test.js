@@ -114,3 +114,36 @@ test('the recovered floor restores exactly what was lost', () => {
   const result = stepMeter(state, 0);
   assert.strictEqual(result.reported, 7367.7);
 });
+
+// --- More than one charger on the account ----------------------------------
+//
+// The history covers the whole account. connectorUuid is the field that carries
+// the id a device is paired on; connectorId and chargePointId are other numbers
+// entirely, verified against the real response.
+
+test('another charger on the account never becomes this one\'s floor', () => {
+  const transactions = [
+    { connectorUuid: 'mine', meterEnd: 1200 },
+    { connectorUuid: 'the-other-one', meterEnd: 90000 },
+    { connectorUuid: 'mine', meterEnd: 1500 },
+  ];
+
+  assert.strictEqual(baselineFromTransactions(transactions, 'mine'), 1500);
+  assert.strictEqual(baselineFromTransactions(transactions, 'the-other-one'), 90000);
+});
+
+test('a history with no sessions for this charger lifts nothing', () => {
+  const transactions = [{ connectorUuid: 'somebody-else', meterEnd: 90000 }];
+
+  assert.strictEqual(baselineFromTransactions(transactions, 'mine'), null);
+  assert.strictEqual(raiseFloor({ floor: 0 }, transactions, 'mine'), null);
+});
+
+test('an unfamiliar response shape is left alone rather than guessed at', () => {
+  // No connectorUuid anywhere: the ids cannot be checked, so the account's
+  // highest meter must not be adopted on trust.
+  const transactions = [{ meterEnd: 90000 }, { meterEnd: 1200 }];
+
+  assert.strictEqual(baselineFromTransactions(transactions, 'mine'), null);
+  assert.strictEqual(baselineFromTransactions(transactions), 90000, 'unfiltered still works');
+});
