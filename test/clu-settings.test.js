@@ -27,8 +27,8 @@ const CONFIG = {
   ],
   distNetType: 'IT',
   chargePointType: 'Single-phase only',
-  homeFuseSize: '63A',
-  connector1Phase: 'L1-L2',
+  homeFuseSize: '50A',
+  connector1Phase: 'L2-L3',
   homeCluSensor: 'None',
   maxTotalChargeCurrent: '32',
   chargeOffline: false,
@@ -73,8 +73,8 @@ test('applyPlugAndCharge leaves the rest of the installation alone', () => {
   const next = applyPlugAndCharge(CONFIG, 1, false);
 
   assert.strictEqual(next.connectors[0].isFree, false);
-  assert.strictEqual(next.homeFuseSize, '63A');
-  assert.strictEqual(next.connector1Phase, 'L1-L2');
+  assert.strictEqual(next.homeFuseSize, '50A');
+  assert.strictEqual(next.connector1Phase, 'L2-L3');
   assert.strictEqual(next.maxTotalChargeCurrent, '32');
 });
 
@@ -108,7 +108,7 @@ test('readers return null rather than guessing on a bad config', () => {
 function stubClu(config = CONFIG) {
   const calls = [];
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '123456',
     request: async (request) => {
       calls.push(request);

@@ -18,23 +18,23 @@ const {
   pickConnectors,
 } = require('../lib/connector-state');
 
-// Actual response from /connector/{id}/operationaldata, 2026-08-09.
+// Response shape from /connector/{id}/operationaldata, with example values.
 const IDLE_OPERATIONAL_DATA = {
   id: '11111111-1111-4111-8111-111111111111',
   ocpp: { chargingState: null, status: 'AVAILABLE', version: 'OCPP16' },
   errorCode: 'NoError',
   info: 'A',
-  hbLastAlive: 'Sun Aug 09 07:51:25 GMT 2026',
+  hbLastAlive: 'Thu Jan 01 12:00:00 GMT 2026',
   hbTimeout: false,
-  meterValue: 7367.7,
+  meterValue: 4218.3,
   transactionMeterValue: 0.0,
   powerConsumption: 0.0,
   chargingBlocks: [],
 };
 
-// Actual response from /mychargers, shortened to the fields the app uses.
+// Response shape from /mychargers, shortened to the fields the app uses.
 const MY_CHARGERS = {
-  timestamp: 1786264586852,
+  timestamp: 1767268800000,
   receivingAccess: [
     {
       chargePoint: {
@@ -49,7 +49,7 @@ const MY_CHARGERS = {
             displayName: null,
             nickname: null,
             power: 7.4,
-            meterValue: 7367.7,
+            meterValue: 4218.3,
             connectorType: 'TYPE2_SOCKET',
             status: 'AVAILABLE',
             vendor: 'DEFA',
@@ -115,11 +115,11 @@ test('toCapabilityValues converts kW to W', () => {
   assert.strictEqual(values.measure_power, 7360);
 });
 
-test('toCapabilityValues maps the real idle payload', () => {
+test('toCapabilityValues maps the idle payload', () => {
   const values = toCapabilityValues(IDLE_OPERATIONAL_DATA);
 
   assert.strictEqual(values.measure_power, 0);
-  assert.strictEqual(values.meter_power, 7367.7);
+  assert.strictEqual(values.meter_power, 4218.3);
   assert.strictEqual(values.defa_session_energy, 0);
   assert.strictEqual(values.defa_status, 'available');
   assert.strictEqual(values.defa_charging_state, 'idle');
@@ -201,8 +201,8 @@ test('pickConnectors deduplicates a connector shared through both lists', () => 
 
 test('pickConnectors finds a charger under a list name we have never seen', () => {
   // A user reported "the account has no chargers" on an account with a charger.
-  // We have only seen receivingAccess/givingAccess on one account, so the search
-  // must not be locked to those two names.
+  // receivingAccess/givingAccess may not be the only names, so the search must
+  // not be locked to those two.
   const connectors = pickConnectors({ someOtherAccess: MY_CHARGERS.receivingAccess });
   assert.strictEqual(connectors.length, 1);
   assert.strictEqual(connectors[0].id, '11111111-1111-4111-8111-111111111111');
@@ -292,8 +292,8 @@ test('pickConnectorsFrom merges both charger lists without duplicating', () => {
 });
 
 test('pickConnectorsFrom finds a charger present in only one list', () => {
-  // The owner's charger is in /chargers/private while /mychargers is completely
-  // empty: exactly the case a user reported.
+  // An owned charger can be in /chargers/private while /mychargers is completely
+  // empty.
   const empty = { timestamp: 1, receivingAccess: [], givingAccess: [] };
   const priv = MY_CHARGERS.receivingAccess.map((entry) => ({ data: entry.chargePoint }));
   assert.strictEqual(pickConnectorsFrom(empty, priv).length, 1);

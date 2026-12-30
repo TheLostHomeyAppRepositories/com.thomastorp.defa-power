@@ -9,8 +9,8 @@ const CONFIG = {
   connectors: [{ address: 1, maxCurrent: '32', evccType: 'Gen2', isFree: true, priority: true }],
   distNetType: 'IT',
   chargePointType: 'Single-phase only',
-  homeFuseSize: '63A',
-  connector1Phase: 'L1-L2',
+  homeFuseSize: '50A',
+  connector1Phase: 'L2-L3',
   homeCluSensor: 'None',
   maxTotalChargeCurrent: '32',
   chargeOffline: false,
@@ -41,7 +41,7 @@ function stubClu(overrides = {}) {
   }, overrides);
 
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '123456',
     request: async (request) => {
       calls.push(request);
@@ -101,8 +101,8 @@ test('setChargeCurrent reads first and writes the whole config back', async () =
   const written = JSON.parse(find(calls, 'POST', '/set-homeCLU').body);
   assert.strictEqual(written.settings.maxTotalChargeCurrent, 10);
   assert.strictEqual(written.settings.distNetType, 'IT');
-  assert.strictEqual(written.settings.homeFuseSize, '63A');
-  assert.strictEqual(written.settings.connector1Phase, 'L1-L2');
+  assert.strictEqual(written.settings.homeFuseSize, '50A');
+  assert.strictEqual(written.settings.connector1Phase, 'L2-L3');
   assert.deepStrictEqual(written.settings.connectors, CONFIG.connectors);
 });
 
@@ -185,7 +185,7 @@ function probeClu(statusRoute) {
   const calls = [];
 
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '123456',
     request: async (request) => {
       calls.push(request);

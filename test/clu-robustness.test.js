@@ -9,8 +9,8 @@ const BASE_CONFIG = {
   connectors: [{ address: 1, maxCurrent: '32', evccType: 'Gen2', isFree: true, priority: true }],
   distNetType: 'IT',
   chargePointType: 'Single-phase only',
-  homeFuseSize: '63A',
-  connector1Phase: 'L1-L2',
+  homeFuseSize: '50A',
+  connector1Phase: 'L2-L3',
   homeCluSensor: 'None',
   maxTotalChargeCurrent: '32',
   chargeOffline: false,
@@ -25,7 +25,7 @@ function statefulClu({ sessionValidator } = {}) {
   const calls = [];
 
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '123456',
     request: async (request) => {
       calls.push(request);
@@ -146,7 +146,7 @@ test('the installer identity is cached after the first write', async () => {
 
 test('a truncated JSON response becomes a classified error, not a SyntaxError', async () => {
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '123456',
     request: async () => ({ status: 200, headers: {}, body: '{"connectors":[{"addr' }),
   });
@@ -159,7 +159,7 @@ test('a truncated JSON response becomes a classified error, not a SyntaxError', 
 
 test('a login without a session cookie fails loudly instead of sending Cookie: null', async () => {
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '123456',
     request: async (request) => {
       // The identity probe runs before the login, so it needs a real answer:
@@ -185,7 +185,7 @@ test('a login without a session cookie fails loudly instead of sending Cookie: n
 test('a wrong PIN still surfaces as bad_pin, not an infinite retry', async () => {
   let attempts = 0;
   const client = new CluClient({
-    host: '192.168.10.60',
+    host: '192.168.1.45',
     pin: '000000',
     request: async (request) => {
       if (request.path === '/auth-user') {

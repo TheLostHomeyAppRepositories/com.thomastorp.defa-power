@@ -93,7 +93,7 @@ The limits come from the configurator's own schema:
 | `connectors[].maxCurrent` | integer, 6–32 A |
 
 The effective limit is the lower of the two, and the slider is ranged
-accordingly at startup. On a 63 A installation with one Gen2 charge point that
+accordingly at startup. On a 50 A installation with one Gen2 charge point that
 comes out to 7–32 A.
 
 **This is a commissioning endpoint, not a runtime knob.** `/set-homeCLU` takes

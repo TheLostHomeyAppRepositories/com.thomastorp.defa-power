@@ -22,7 +22,7 @@ const values = ({ status = 'AVAILABLE', chargingState = null, session = 0, error
   toCapabilityValues({
     ocpp: { status, chargingState, version: 'OCPP16' },
     errorCode,
-    meterValue: 7367.7,
+    meterValue: 4218.3,
     transactionMeterValue: session,
     powerConsumption: chargingState === 'Charging' ? 7.4 : 0,
   });
@@ -215,10 +215,10 @@ test('an error survives a poll that omitted the field, so recovery still fires',
 
 // --- Plug & Charge: charging that is not registered to the user ----------
 //
-// Reproduces the diagnostics report from 30.11.2026. A Tesla charges at 11 kW,
-// but CloudCharge reports chargingState=idle and session=0 because the charger
-// started by itself with Plug & Charge. /charging/start answered 403 fifteen
-// times. The only proof of charging is the lifetime meter: 6260.6 -> 6261.8 kWh.
+// Reproduces a reported case: a car charges at 11 kW, but CloudCharge reports
+// chargingState=idle and session=0 because the charger started by itself with
+// Plug & Charge, and /charging/start answers 403. The only proof of charging is
+// the lifetime meter: 5120.4 -> 5121.6 kWh.
 
 const plugAndCharge = (meter) => toCapabilityValues({
   ocpp: { status: 'OCCUPIED', chargingState: null, version: 'OCPP16' },
@@ -229,8 +229,8 @@ const plugAndCharge = (meter) => toCapabilityValues({
 });
 
 test('a Plug & Charge session reads as plugged in, not charging, on its own', () => {
-  // The starting point: this is exactly what the user said.
-  const v = plugAndCharge(6261.8);
+  // The starting point: this is what CloudCharge alone gives.
+  const v = plugAndCharge(5121.6);
   assert.strictEqual(v.evcharger_charging_state, 'plugged_in');
   assert.strictEqual(v.evcharger_charging, false);
   assert.strictEqual(v.defa_session_energy, 0);
@@ -238,8 +238,8 @@ test('a Plug & Charge session reads as plugged in, not charging, on its own', ()
 });
 
 test('a rising lifetime meter is treated as charging', () => {
-  const før = plugAndCharge(6260.6);
-  const nå = plugAndCharge(6261.8);
+  const før = plugAndCharge(5120.4);
+  const nå = plugAndCharge(5121.6);
 
   assert.ok(meterRose(før, nå), 'the meter rose, so the charger is delivering');
 
@@ -255,16 +255,16 @@ test('a rising lifetime meter is treated as charging', () => {
 test('the raw CloudCharge fields are left alone', () => {
   // defa_status and defa_charging_state should still show what the cloud answered.
   // Lose that and you lose track of the session not being the user's.
-  const rettet = withDeliveryEvidence(plugAndCharge(6261.8), true);
+  const rettet = withDeliveryEvidence(plugAndCharge(5121.6), true);
   assert.strictEqual(rettet.defa_status, 'occupied');
   assert.strictEqual(rettet.defa_charging_state, 'idle');
   assert.strictEqual(rettet.defa_session_energy, 0);
 });
 
 test('a flat or falling meter is not charging', () => {
-  const a = plugAndCharge(6261.8);
+  const a = plugAndCharge(5121.6);
   assert.ok(!meterRose(a, a), 'unchanged meter');
-  assert.ok(!meterRose(a, plugAndCharge(6260.6)), 'the meter dropped, e.g. a swap');
+  assert.ok(!meterRose(a, plugAndCharge(5120.4)), 'the meter dropped, e.g. a swap');
   assert.ok(!meterRose(null, a), 'the first reading has nothing to compare with');
 });
 
@@ -273,7 +273,7 @@ test('the delivery window rides out a meter that only moves every few polls', ()
   // rounds even during full charging, and without the window the state would
   // flicker and fire triggers every time.
   const nå = Date.now();
-  const v = plugAndCharge(6261.8);
+  const v = plugAndCharge(5121.6);
 
   assert.ok(isDelivering(nå - 30 * 1000, nå, v), 'rose 30 seconds ago');
   assert.ok(isDelivering(nå - 9 * 60 * 1000, nå, v), 'rose nine minutes ago');
@@ -285,7 +285,7 @@ test('an unplugged charger is never delivering, whatever the meter did', () => {
   const frakoblet = toCapabilityValues({
     ocpp: { status: 'AVAILABLE', chargingState: null },
     errorCode: 'NoError',
-    meterValue: 6261.8,
+    meterValue: 5121.6,
     transactionMeterValue: 0,
     powerConsumption: 0,
   });
@@ -299,7 +299,7 @@ test('charging the app already recognises is left exactly as it was', () => {
   const lader = toCapabilityValues({
     ocpp: { status: 'CHARGING', chargingState: 'Charging' },
     errorCode: 'NoError',
-    meterValue: 6261.8,
+    meterValue: 5121.6,
     transactionMeterValue: 3.2,
     powerConsumption: 11.0,
   });

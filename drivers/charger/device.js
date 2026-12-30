@@ -249,7 +249,7 @@ class DefaChargerDevice extends Homey.Device {
   }
 
   // CloudCharge can report a lifetime meter of 0 for a charger whose own meter
-  // is fine: measured here, 0 from the cloud against 7367.79 kWh on the
+  // is fine: for example 0 from the cloud against 4218.36 kWh on the
   // charger's EM111. Writing that 0 would throw away the user's history and
   // skew Homey's energy statistics, so the reading is kept from falling below
   // what we already know. See lib/meter-baseline.js for why this is a floor and
@@ -285,7 +285,7 @@ class DefaChargerDevice extends Homey.Device {
 
   // The charger's own meter survives in the session history, so a Homey that
   // has been showing 0 since before it was installed can still be put right.
-  // Once per start: 421 sessions is not a request for a polling loop.
+  // Once per start: hundreds of sessions is not a request for a polling loop.
   async recoverMeterFloor() {
     if (this._meterFloorChecked) return null;
     this._meterFloorChecked = true;
@@ -493,9 +493,9 @@ class DefaChargerDevice extends Homey.Device {
       // expensive allocations in Node, and this runs on every change. The
       // language follows Homey, not a hardcoded Norwegian locale.
       //
-      // In Norwegian: "18. aug, 20:32". Date and time are formatted separately,
+      // In Norwegian: "1. jan, 12:00". Date and time are formatted separately,
       // because Intl otherwise inserts its own separator and gives
-      // "18. aug., 20:32" with a full stop and a comma right after each other.
+      // "1. jan., 12:00" with a full stop and a comma right after each other.
       // The full stop in the Norwegian month abbreviation is removed, since the
       // comma takes that role here.
       if (!this._dateFormatter) {
@@ -830,8 +830,8 @@ class DefaChargerDevice extends Homey.Device {
   //
   // Some chargers can set the charging current via CloudCharge. Then the user
   // needs neither an IP address nor a PIN, and the slider works right after
-  // pairing. The owner's own charger answers CAPABILITY_NOT_FOUND, and falls
-  // back to the CLU.
+  // pairing. Others answer CAPABILITY_NOT_FOUND, and then the app falls back
+  // to the CLU.
 
   async syncCloudCurrent() {
     // The CLU owns the charging current when it is set up: it is more direct,

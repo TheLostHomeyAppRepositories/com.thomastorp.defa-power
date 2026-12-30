@@ -275,16 +275,16 @@ test('the timezone follows the Homey, not the machine the app runs on', () => {
 test('a poll does not write a cloud zero over a known meter', async () => {
   const { device, written, logged } = build({ data: operationalData({ meterValue: 0 }) });
 
-  device._meterState = { floor: 7367.7 };
+  device._meterState = { floor: 4218.3 };
   device.client = () => ({
     getOperationalData: async () => operationalData({ meterValue: 0 }),
     startLiveConsumption: async () => {},
-    getTransactions: async () => [{ connectorUuid: 'c1', meterEnd: 7367.7 }],
+    getTransactions: async () => [{ connectorUuid: 'c1', meterEnd: 4218.3 }],
   });
 
   await device.poll();
 
-  assert.equal(written.get('meter_power'), 7367.7, 'the total must survive the cloud forgetting it');
+  assert.equal(written.get('meter_power'), 4218.3, 'the total must survive the cloud forgetting it');
   assert.ok(logged.some((line) => line.includes('keeping the higher figure')),
     'rewriting the meter has to be logged, not silent');
 });
@@ -292,7 +292,7 @@ test('a poll does not write a cloud zero over a known meter', async () => {
 test('a poll follows the meter back up the moment the cloud recovers', async () => {
   const { device, written } = build({ data: operationalData({ meterValue: 7400 }) });
 
-  device._meterState = { floor: 7367.7 };
+  device._meterState = { floor: 4218.3 };
 
   await device.poll();
 
@@ -307,7 +307,7 @@ test('the session history lifts a Homey that has been showing zero', async () =>
   device.client = () => ({
     getOperationalData: async () => operationalData({ meterValue: 0 }),
     startLiveConsumption: async () => {},
-    getTransactions: async () => [{ connectorUuid: 'c1', meterEnd: 132.8 }, { connectorUuid: 'c1', meterEnd: 7367.7 }, { connectorUuid: 'another-charger', meterEnd: 90000 }],
+    getTransactions: async () => [{ connectorUuid: 'c1', meterEnd: 127.4 }, { connectorUuid: 'c1', meterEnd: 4218.3 }, { connectorUuid: 'another-charger', meterEnd: 90000 }],
   });
 
   // The floor starts at 0, so the first poll has nothing to hold on to and the
@@ -315,14 +315,14 @@ test('the session history lifts a Homey that has been showing zero', async () =>
   await device.poll();
   await device.poll();
 
-  assert.equal(device._meterState.floor, 7367.7);
-  assert.equal(written.get('meter_power'), 7367.7);
+  assert.equal(device._meterState.floor, 4218.3);
+  assert.equal(written.get('meter_power'), 4218.3);
 });
 
 test('a failing history lookup never breaks the poll', async () => {
   const { device, errors } = build({ data: operationalData({ meterValue: 0 }) });
 
-  device._meterState = { floor: 7367.7 };
+  device._meterState = { floor: 4218.3 };
   device.client = () => ({
     getOperationalData: async () => operationalData({ meterValue: 0 }),
     startLiveConsumption: async () => {},

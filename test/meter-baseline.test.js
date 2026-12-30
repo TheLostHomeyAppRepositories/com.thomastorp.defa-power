@@ -10,9 +10,9 @@ const {
   raiseFloor,
 } = require('../lib/meter-baseline');
 
-// The numbers here are the real ones, measured on 29 December 2026: the charger
-// read 7367.79 kWh on its own EM111 meter while CloudCharge answered 0, and the
-// highest meterEnd in the account's 421 sessions was 7367.7.
+// Example values: the charger reads 4218.36 kWh on its own EM111 meter while
+// CloudCharge answers 0, and the highest meterEnd in the session history is
+// 4218.3.
 
 test('a normal climbing meter passes through untouched', () => {
   let state = emptyMeterState();
@@ -27,43 +27,43 @@ test('a normal climbing meter passes through untouched', () => {
 });
 
 test('a cloud that forgets the meter does not drag the total down', () => {
-  let state = { floor: 7367.7 };
+  let state = { floor: 4218.3 };
 
   const result = stepMeter(state, 0);
   state = result.state;
 
-  assert.strictEqual(result.reported, 7367.7, 'the user keeps their total');
-  assert.deepStrictEqual(result.held, { raw: 0, floor: 7367.7 });
-  assert.strictEqual(state.floor, 7367.7, 'the floor does not move');
+  assert.strictEqual(result.reported, 4218.3, 'the user keeps their total');
+  assert.deepStrictEqual(result.held, { raw: 0, floor: 4218.3 });
+  assert.strictEqual(state.floor, 4218.3, 'the floor does not move');
 });
 
 test('the floor never adds to a reading, so the total cannot double', () => {
   // This is the whole reason the guard is a floor and not an offset. The cloud
-  // forgets the meter, then remembers it. An offset would report 14735 forever.
-  let state = { floor: 7367.7 };
+  // forgets the meter, then remembers it. An offset would report 8437 forever.
+  let state = { floor: 4218.3 };
 
   state = stepMeter(state, 0).state;
   state = stepMeter(state, 0).state;
 
-  const recovered = stepMeter(state, 7367.79);
+  const recovered = stepMeter(state, 4218.36);
 
-  assert.strictEqual(recovered.reported, 7367.79, 'the real reading wins the moment it returns');
+  assert.strictEqual(recovered.reported, 4218.36, 'the real reading wins the moment it returns');
   assert.strictEqual(recovered.held, null);
-  assert.strictEqual(recovered.state.floor, 7367.79);
+  assert.strictEqual(recovered.state.floor, 4218.36);
 });
 
 test('silence from the charger decides nothing', () => {
-  const state = { floor: 7367.7 };
+  const state = { floor: 4218.3 };
 
   for (const nothing of [null, undefined, NaN, 'abc']) {
     const result = stepMeter(state, nothing);
     assert.strictEqual(result.reported, null);
-    assert.strictEqual(result.state.floor, 7367.7, 'a missing reading must not lower the floor');
+    assert.strictEqual(result.state.floor, 4218.3, 'a missing reading must not lower the floor');
   }
 });
 
 test('a meter that keeps climbing past the floor is followed again', () => {
-  let state = { floor: 7367.7 };
+  let state = { floor: 4218.3 };
 
   state = stepMeter(state, 0).state;
   state = stepMeter(state, 7400).state;
@@ -75,14 +75,14 @@ test('a meter that keeps climbing past the floor is followed again', () => {
 
 test('the highest meterEnd is the baseline, not the sum of the sessions', () => {
   // Summing would undercount: Plug & Charge sessions never appear in this list.
-  // Measured here: the sessions summed to 6665 while the meter stood at 7367.7.
+  // Example: the sessions sum to 3905 while the meter stands at 4218.3.
   const transactions = [
-    { meterStart: 7334.9, meterEnd: 7367.7 },
-    { meterStart: 100, meterEnd: 132.8 },
-    { meterStart: 7300, meterEnd: 7334.9 },
+    { meterStart: 4191.2, meterEnd: 4218.3 },
+    { meterStart: 100, meterEnd: 127.4 },
+    { meterStart: 4150, meterEnd: 4191.2 },
   ];
 
-  assert.strictEqual(baselineFromTransactions(transactions), 7367.7);
+  assert.strictEqual(baselineFromTransactions(transactions), 4218.3);
 });
 
 test('rubbish in the history is ignored rather than trusted', () => {
@@ -94,9 +94,9 @@ test('rubbish in the history is ignored rather than trusted', () => {
 });
 
 test('history can raise a floor but never lower one', () => {
-  assert.deepStrictEqual(raiseFloor({ floor: 0 }, [{ meterEnd: 7367.7 }]), { floor: 7367.7 });
-  assert.strictEqual(raiseFloor({ floor: 9000 }, [{ meterEnd: 7367.7 }]), null);
-  assert.strictEqual(raiseFloor({ floor: 7367.7 }, [{ meterEnd: 7367.7 }]), null);
+  assert.deepStrictEqual(raiseFloor({ floor: 0 }, [{ meterEnd: 4218.3 }]), { floor: 4218.3 });
+  assert.strictEqual(raiseFloor({ floor: 9000 }, [{ meterEnd: 4218.3 }]), null);
+  assert.strictEqual(raiseFloor({ floor: 4218.3 }, [{ meterEnd: 4218.3 }]), null);
   assert.strictEqual(raiseFloor({ floor: 0 }, []), null);
 });
 
@@ -108,18 +108,18 @@ test('the recovered floor restores exactly what was lost', () => {
   state = stepMeter(state, 0).state;
   assert.strictEqual(state.floor, 0);
 
-  const raised = raiseFloor(state, [{ meterEnd: 7367.7 }, { meterEnd: 132.8 }]);
+  const raised = raiseFloor(state, [{ meterEnd: 4218.3 }, { meterEnd: 127.4 }]);
   state = raised;
 
   const result = stepMeter(state, 0);
-  assert.strictEqual(result.reported, 7367.7);
+  assert.strictEqual(result.reported, 4218.3);
 });
 
 // --- More than one charger on the account ----------------------------------
 //
 // The history covers the whole account. connectorUuid is the field that carries
 // the id a device is paired on; connectorId and chargePointId are other numbers
-// entirely, verified against the real response.
+// entirely.
 
 test('another charger on the account never becomes this one\'s floor', () => {
   const transactions = [

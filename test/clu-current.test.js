@@ -15,7 +15,7 @@ const {
   assertMatchesExpected,
 } = require('../lib/clu-current');
 
-// Actual response from /get-homeCLU on the charger, 2026-08-09.
+// Example /get-homeCLU response.
 const CONFIG = {
   connectors: [
     {
@@ -31,28 +31,28 @@ const CONFIG = {
   ],
   distNetType: 'IT',
   chargePointType: 'Single-phase only',
-  homeFuseSize: '63A',
-  connector1Phase: 'L1-L2',
+  homeFuseSize: '50A',
+  connector1Phase: 'L2-L3',
   homeCluSensor: 'None',
   maxTotalChargeCurrent: '32',
   chargeOffline: false,
 };
 
 test('parseFuseSize reads the number out of the label', () => {
-  assert.strictEqual(parseFuseSize('63A'), 63);
+  assert.strictEqual(parseFuseSize('50A'), 50);
   assert.strictEqual(parseFuseSize('100A'), 100);
   assert.strictEqual(parseFuseSize(''), null);
   assert.strictEqual(parseFuseSize(null), null);
 });
 
 test('resolveCurrentLimits is capped by the connector, not just the fuse', () => {
-  // The main fuse is 63 A, but the charge point takes 32 A. Offering 63 A in
+  // The main fuse is 50 A, but the charge point takes 32 A. Offering 50 A in
   // Homey would be a lie: it has no effect.
   const limits = resolveCurrentLimits(CONFIG, 32);
   // The floor is 6, not 7: below the total field's minimum the connector field is used.
   assert.strictEqual(limits.min, CONNECTOR_MIN_AMPS);
   assert.strictEqual(limits.max, 32);
-  assert.strictEqual(limits.fuse, 63);
+  assert.strictEqual(limits.fuse, 50);
   assert.strictEqual(limits.connectorMax, 32);
 });
 
@@ -90,8 +90,8 @@ test('applyCurrent changes only the charging current', () => {
 
   assert.strictEqual(next.maxTotalChargeCurrent, 10);
   assert.strictEqual(next.distNetType, 'IT');
-  assert.strictEqual(next.homeFuseSize, '63A');
-  assert.strictEqual(next.connector1Phase, 'L1-L2');
+  assert.strictEqual(next.homeFuseSize, '50A');
+  assert.strictEqual(next.connector1Phase, 'L2-L3');
   assert.strictEqual(next.chargePointType, 'Single-phase only');
 
   assert.strictEqual(next.connectors.length, CONFIG.connectors.length);
@@ -168,8 +168,8 @@ test('assertMatchesExpected blocks a write when the installation changed', () =>
   const expected = {
     distNetType: 'IT',
     chargePointType: 'Single-phase only',
-    homeFuseSize: '63A',
-    connector1Phase: 'L1-L2',
+    homeFuseSize: '50A',
+    connector1Phase: 'L2-L3',
   };
 
   assert.doesNotThrow(() => assertMatchesExpected(CONFIG, expected));
